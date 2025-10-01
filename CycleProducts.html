@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+     <!-- Search Bar -->
+    <div id="vehicleSearchContainer" style="margin-bottom: 20px; text-align: center; display: flex; justify-content: center; align-items: center; gap: 10px;">
+        <div style="flex: 1; display: flex; justify-content: center;">
+            <input type="text" id="vehicleSearch" placeholder="Search bicycles, models..." 
+                   style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+                   onfocus="this.style.borderColor='#1e90ff'" 
+                   onblur="this.style.borderColor='#ccc'"
+                   oninput="searchVehicle()">
+        </div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+
+<body style="background: #f2f2f2; min-height: 100vh; padding: 20px; margin: 0; font-family: Arial, sans-serif; box-sizing: border-box;">
+
+    <!-- Bicycle Cards Container -->
+    <div id="vehicleContainer" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 15px;">
+        <div onclick="openVehiclePopup('Hero Sprint Pro', 'Bicycle', 'Hero', 'Sprint Pro', 'BC001', '8000', 'Lightweight city bike, 50 hours used', 'Hero Sprint Pro image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Hero Sprint Pro image.jpeg" alt="Hero Sprint Pro" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Hero Sprint Pro</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹8,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Btwin Rockrider', 'Bicycle', 'Btwin', 'Rockrider', 'BC002', '25000', 'Mountain bike, 40 hours used', 'Btwin Rockrider image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Btwin Rockrider image.jpeg" alt="Btwin Rockrider" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Btwin Rockridge</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹25,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Avon City Rider', 'Bicycle', 'Avon', 'City Rider', 'BC003', '7500', 'Urban commuter bike, 60 hours used', 'Avon City Rider image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Avon City Rider image.jpeg" alt="Avon City Rider" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Avon City Rider</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹7,500</p>
+        </div>
+        <div onclick="openVehiclePopup('Atlas Peak', 'Bicycle', 'Atlas', 'Peak', 'BC004', '6000', 'Affordable city bike, 70 hours used', 'Atlas Peak image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Atlas Peak image.jpeg" alt="Atlas Peak" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Atlas Peak</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹6,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Montra Madrock', 'Bicycle', 'Montra', 'Madrock', 'BC005', '19000', 'Hybrid bike, 45 hours used', 'Montra Madrock image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Montra Madrock image.jpeg" alt="Montra Madrock" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Montra Madrock</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹19,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Firefox Raptor', 'Bicycle', 'Firefox', 'Raptor', 'BC006', '15000', 'Mountain bike, 50 hours used', 'Firefox Raptor image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Firefox Raptor image.jpeg" alt="Firefox Raptor" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Firefox Raptor</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹15,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Mach City iBike', 'Bicycle', 'Mach City', 'iBike', 'BC007', '10500', 'City commuter bike, 55 hours used', 'Mach City iBike image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Mach City iBike image.jpeg" alt="Mach City iBike" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Mach City iBike</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹10,500</p>
+        </div>
+        <div onclick="openVehiclePopup('Hercules Roadeo', 'Bicycle', 'Hercules', 'Roadeo', 'BC008', '12000', 'Youth mountain bike, 60 hours used', 'Hercules Roadeo image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Hercules Roadeo image.jpeg" alt="Hercules Roadeo" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Hercules Roadeo</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹12,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Schwinn Super Sport', 'Bicycle', 'Schwinn', 'Super Sport', 'BC009', '28000', 'Hybrid bike, 40 hours used', 'Schwinn Super Sport image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Schwinn Super Sport image.jpeg" alt="Schwinn Super Sport" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Schwinn Super Sport</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹28,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Giant Escape 3', 'Bicycle', 'Giant', 'Escape 3', 'BC010', '30000', 'Hybrid bike, 35 hours used', 'Giant Escape 3 image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Giant Escape 3 image.jpeg" alt="Giant Escape 3" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Giant Escape 3</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹30,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Urban Terrain UT1000', 'Bicycle', 'Urban Terrain', 'UT1000', 'BC011', '18000', 'Mountain bike, 50 hours used', 'Urban Terrain UT1000 image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Urban Terrain UT1000 image.jpeg" alt="Urban Terrain UT1000" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Urban Terrain UT1000</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹18,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Polygon Premier', 'Bicycle', 'Polygon', 'Premier', 'BC012', '27000', 'Hybrid bike, 40 hours used', 'Polygon Premier image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Polygon Premier image.jpeg" alt="Polygon Premier" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Polygon Premier</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹27,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Omobikes Hampi', 'Bicycle', 'Omobikes', 'Hampi', 'BC013', '16000', 'City bike, 55 hours used', 'Omobikes Hampi image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Omobikes Hampi image.jpeg" alt="Omobikes Hampi" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Omobikes Hampi</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹16,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Trinx M100', 'Bicycle', 'Trinx', 'M100', 'BC014', '22000', 'Mountain bike, 45 hours used', 'Trinx M100 image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Trinx M100 image.jpeg" alt="Trinx M100" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Trinx M100</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹22,000</p>
+        </div>
+        <div onclick="openVehiclePopup('Merida Big Seven 20', 'Bicycle', 'Merida', 'Big Seven 20', 'BC015', '53000', 'Premium mountain bike, 30 hours used', 'Merida Big Seven 20 image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;">
+            <img src="finance/Merida Big Seven 20 image.jpeg" alt="Merida Big Seven 20" style="width: 100%; height: 120px; object-fit: contain;">
+            <h4 style="margin: 10px 0 5px; color: #333;">Merida Big Seven 20</h4>
+            <p style="color: #007BFF; font-weight: bold;">₹53,000</p>
+        </div>
+    </div>
+
+    <!-- Bicycle Details Modal -->
+    <div id="vehicleModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 1000; overflow-y: auto; padding: 20px;">
+        <div style="background: white; margin: 5% auto; width: 85%; max-width: 900px; border-radius: 15px; box-shadow: 0 15px 50px rgba(0,0,0,0.3); position: relative; overflow: hidden; animation: modalOpen 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+            <span class="close" onclick="closeModal()" style="position: absolute; top: 20px; right: 25px; color: #aaa; font-size: 32px; font-weight: bold; cursor: pointer; transition: all 0.3s; z-index: 10;">×</span>
+            <div style="display: flex; flex-direction: column; padding: 0;">
+                <div style="display: flex; padding: 40px; background: linear-gradient(135deg, #1a2a6c, #b21f1f); color: white;">
+                    <img id="modalVehicleImage" src="" alt="" style="flex: 1; max-width: 450px; height: 300px; object-fit: contain; border-radius: 10px; background: white; padding: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
+                    <div style="flex: 1; padding: 0 30px;">
+                        <h2 id="modalVehicleName" style="font-size: 2.5rem; margin-bottom: 15px;"></h2>
+                        <div id="modalVehiclePrice" style="font-size: 2rem; font-weight: bold; color: #ffd700; margin-bottom: 20px;"></div>
+                        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0;">
+                            <div style="background: rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 8px; display: flex; align-items: center;">
+                                <i class="fas fa-cogs" style="margin-right: 10px; font-size: 1.2rem;"></i>
+                                <span id="modalFrameMaterial"></span>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 8px; display: flex; align-items: center;">
+                                <i class="fas fa-cog" style="margin-right: 10px; font-size: 1.2rem;"></i>
+                                <span id="modalGears"></span>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 8px; display: flex; align-items: center;">
+                                <i class="fas fa-anchor" style="margin-right: 10px; font-size: 1.2rem;"></i>
+                                <span id="modalBrakes"></span>
+                            </div>
+                            <div style="background: rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 8px; display: flex; align-items: center;">
+                                <i class="fas fa-bicycle" style="margin-right: 10px; font-size: 1.2rem;"></i>
+                                <span id="modalTireSize"></span>
+                            </div>
+                        </div>
+                        <p id="modalVehicleDescription" style="line-height: 1.6;"></p>
+                    </div>
+                </div>
+                <div style="padding: 30px 40px;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 20px; color: #1a2a6c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px;">Key Features</h3>
+                    <div id="modalFeatures" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;"></div>
+                </div>
+                <div style="padding: 30px 40px; background: #f8f9fa;">
+                    <h3 style="font-size: 1.8rem; margin-bottom: 25px; color: #1a2a6c;">Apply to Purchase Bicycle</h3>
+                    <form id="buyForm" onsubmit="handleFormSubmit(event)">
+                        <div style="display: flex; gap: 25px; margin-bottom: 20px;">
+                            <div style="flex: 1;">
+                                <label for="name" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Full Name</label>
+                                <input type="text" id="name" name="name" required placeholder="Enter your full name" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                            </div>
+                            <div style="flex: 1;">
+                                <label for="email" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Email Address</label>
+                                <input type="email" id="email" name="email" required placeholder="Enter your email" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 25px; margin-bottom: 20px;">
+                            <div style="flex: 1;">
+                                <label for="phone" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                            </div>
+                            <div style="flex: 1;">
+                                <label for="location" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Location</label>
+                                <select id="location" name="location" required style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                                    <option value="">Select your city</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="mumbai">Mumbai</option>
+                                    <option value="bangalore">Bangalore</option>
+                                    <option value="chennai">Chennai</option>
+                                    <option value="kolkata">Kolkata</option>
+                                    <option value="hyderabad">Hyderabad</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="message" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Additional Information</label>
+                            <textarea id="message" name="message" placeholder="Any special requests or requirements..." style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s; min-height: 120px; resize: vertical;"></textarea>
+                        </div>
+                        <div style="background: white; border-radius: 10px; padding: 25px; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e9ecef; max-height: 400px; overflow-y: auto;">
+                            <h4 style="font-size: 1.4rem; margin-bottom: 20px; color: #1a2a6c; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-lock" style="color: #28a745;"></i> Secure Payment Details
+                            </h4>
+                            <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                                <div class="payment-method active" data-method="card" style="flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                                    <i class="fas fa-credit-card" style="font-size: 2rem; margin-bottom: 10px; color: #495057;"></i>
+                                    <span style="display: block; font-weight: 600;">Credit/Debit Card</span>
+                                </div>
+                                <div class="payment-method" data-method="netbanking" style="flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                                    <i class="fas fa-university" style="font-size: 2rem; margin-bottom: 10px; color: #495057;"></i>
+                                    <span style="display: block; font-weight: 600;">Net Banking</span>
+                                </div>
+                                <div class="payment-method" data-method="upi" style="flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                                    <i class="fas fa-mobile-alt" style="font-size: 2rem; margin-bottom: 10px; color: #495057;"></i>
+                                    <span style="display: block; font-weight: 600;">UPI</span>
+                                </div>
+                            </div>
+                            <div id="cardForm" class="payment-form" style="display: block; padding: 20px; background: #f8f9fa; border-radius: 8px; margin-top: 15px; animation: fadeIn 0.4s ease;">
+                                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa" style="height: 30px; object-fit: contain;">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" style="height: 30px; object-fit: contain;">
+                                    <img src="finance/rupay image.jpeg" alt="RuPay" style="height: 30px; object-fit: contain;">
+                                </div>
+                                <div style="flex: 1;">
+                                    <label for="cardNumber" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Card Number</label>
+                                    <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                                </div>
+                                <div style="display: flex; gap: 15px;">
+                                    <div style="flex: 2;">
+                                        <label for="cardName" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Name on Card</label>
+                                        <input type="text" id="cardName" name="cardName" placeholder="John Doe" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <label for="expiryDate" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Expiry Date</label>
+                                        <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <label for="cvv" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">CVV</label>
+                                        <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="netbankingForm" class="payment-form" style="display: none; padding: 20px; background: #f8f9fa; border-radius: 8px; margin-top: 15px; animation: fadeIn 0.4s ease;">
+                                <div style="flex: 1;">
+                                    <label for="bank" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Select Bank</label>
+                                    <select id="bank" name="bank" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                                        <option value="">Select your bank</option>
+                                        <option value="sbi">State Bank of India</option>
+                                        <option value="hdfc">HDFC Bank</option>
+                                        <option value="icici">ICICI Bank</option>
+                                        <option value="axis">Axis Bank</option>
+                                        <option value="kotak">Kotak Mahindra Bank</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="upiForm" class="payment-form" style="display: none; padding: 20px; background: #f8f9fa; border-radius: 8px; margin-top: 15px; animation: fadeIn 0.4s ease;">
+                                <div style="flex: 1;">
+                                    <label for="upiId" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">UPI ID</label>
+                                    <input type="text" id="upiId" name="upiId" placeholder="yourname@upi" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                                </div>
+                            </div>
+                            <div style="background: #e8f4ff; border-left: 4px solid #007BFF; padding: 12px 15px; border-radius: 4px; margin-top: 15px; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-shield-alt" style="color: #007BFF; font-size: 1.2rem;"></i>
+                                <span>Your payment details are securely encrypted and processed</span>
+                            </div>
+                        </div>
+                        <div id="errorMessage" style="color: #e74c3c; font-size: 0.9rem; margin-top: 10px; text-align: center; font-weight: 600;"></div>
+                        <button type="submit" style="background: linear-gradient(135deg, #1a2a6c, #b21f1f); color: white; border: none; padding: 16px 35px; font-size: 1.1rem; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-weight: bold; display: block; width: 100%; margin-top: 20px;">Complete Purchase</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Bicycle Popup Modal -->
+    <div id="newVehiclePopup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000;">
+        <div style="background: #fff; width: 90%; max-width: 500px; border-radius: 10px; padding: 20px; animation: fadeIn 0.3s;">
+            <span onclick="closeNewVehiclePopup()" style="position: absolute; top: 10px; right: 15px; font-size: 20px; cursor: pointer; color: #333;">×</span>
+            <h2 style="margin: 0 0 15px; color: #007BFF; text-align: center;">Add New Bicycle</h2>
+            <form id="newVehicleForm">
+                <label for="newVehicleName" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Bicycle Name</label>
+                <input type="text" id="newVehicleName" required placeholder="E.g. Hero Sprint Pro" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase;">
+                <label for="newVehicleBrand" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Brand</label>
+                <input type="text" id="newVehicleBrand" required placeholder="E.g. Hero" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase;">
+                <label for="newVehicleModel" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Model</label>
+                <input type="text" id="newVehicleModel" required placeholder="E.g. Sprint Pro" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase;">
+                <label for="newVehicleNumber" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Bicycle Number</label>
+                <input type="text" id="newVehicleNumber" required placeholder="E.g. BC001" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase;">
+                <label for="newVehiclePrice" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Price (INR)</label>
+                <input type="number" id="newVehiclePrice" required placeholder="E.g. 8000" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px;">
+                <label for="newVehicleDetails" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Details</label>
+                <textarea id="newVehicleDetails" rows="2" required placeholder="E.g. Lightweight city bike, 50 hours used" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase; resize: vertical;"></textarea>
+                <button type="submit" style="background: #007BFF; color: #fff; border: none; padding: 10px; margin-top: 15px; border-radius: 5px; font-size: 14px; cursor: pointer; width: 100%;">Add Bicycle</button>
+            </form>
+            <div id="newVehicleResultMessage" style="margin-top: 15px; font-weight: bold; text-align: center; color: #28a745;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sample bicycle data for modal population
+        const vehicleData = {
+            "Hero Sprint Pro": {
+                image: "Hero Sprint Pro image.jpeg",
+                frameMaterial: "Steel",
+                gears: "7-speed",
+                brakes: "V-Brakes",
+                tireSize: "26-inch",
+                description: "The Hero Sprint Pro is a lightweight city bike for daily commuting.",
+                features: [
+                    "Steel frame",
+                    "7-speed Shimano gears",
+                    "V-brakes",
+                    "Comfortable saddle",
+                    "Side stand"
+                ]
+            },
+            "Btwin Rockrider": {
+                image: "Btwin Rockrider image.jpeg",
+                frameMaterial: "Aluminum",
+                gears: "21-speed",
+                brakes: "Disc Brakes",
+                tireSize: "27.5-inch",
+                description: "The Btwin Rockrider is built for rugged mountain trails.",
+                features: [
+                    "Lightweight aluminum frame",
+                    "21-speed gears",
+                    "Disc brakes",
+                    "Front suspension",
+                    "Traction tires"
+                ]
+            },
+            "Avon City Rider": {
+                image: "Avon City Rider image.jpeg",
+                frameMaterial: "Steel",
+                gears: "Single-speed",
+                brakes: "Caliper Brakes",
+                tireSize: "26-inch",
+                description: "The Avon City Rider is perfect for urban commuting.",
+                features: [
+                    "Steel frame",
+                    "Single-speed",
+                    "Caliper brakes",
+                    "Comfortable saddle",
+                    "Side stand"
+                ]
+            },
+            "Atlas Peak": {
+                image: "Atlas Peak image.jpeg",
+                frameMaterial: "Steel",
+                gears: "Single-speed",
+                brakes: "V-Brakes",
+                tireSize: "26-inch",
+                description: "The Atlas Peak is an affordable bike for city rides.",
+                features: [
+                    "Durable steel frame",
+                    "Single-speed",
+                    "V-brakes",
+                    "Basic saddle",
+                    "Side stand"
+                ]
+            },
+            "Montra Madrock": {
+                image: "Montra Madrock image.jpeg",
+                frameMaterial: "Aluminum",
+                gears: "21-speed",
+                brakes: "Disc Brakes",
+                tireSize: "27.5-inch",
+                description: "The Montra Madrock is a versatile hybrid bike for city and trails.",
+                features: [
+                    "Aluminum frame",
+                    "21-speed Shimano gears",
+                    "Disc brakes",
+                    "Front suspension",
+                    "Ergonomic grips"
+                ]
+            },
+            "Firefox Raptor": {
+                image: "Firefox Raptor image.jpeg",
+                frameMaterial: "Aluminum",
+                gears: "21-speed",
+                brakes: "Disc Brakes",
+                tireSize: "27.5-inch",
+                description: "The Firefox Raptor is designed for mountain biking enthusiasts.",
+                features: [
+                    "Lightweight aluminum frame",
+                    "21-speed gears",
+                    "Disc brakes",
+                    "Front suspension",
+                    "Traction tires"
+                ]
+            },
+            "Mach City iBike": {
+                image: "Mach City iBike image.jpeg",
+                frameMaterial: "Steel",
+                gears: "Single-speed",
+                brakes: "V-Brakes",
+                tireSize: "26-inch",
+                description: "The Mach City iBike is ideal for city commuting.",
+                features: [
+                    "Steel frame",
+                    "Single-speed",
+                    "V-brakes",
+                    "Comfortable saddle",
+                    "Side stand"
+                ]
+            },
+            "Hercules Roadeo": {
+                image: "Hercules Roadeo image.jpeg",
+                frameMaterial: "Steel",
+                gears: "18-speed",
+                brakes: "Disc Brakes",
+                tireSize: "26-inch",
+                description: "The Hercules Roadeo is a youth-oriented mountain bike.",
+                features: [
+                    "Steel frame",
+                    "18-speed gears",
+                    "Disc brakes",
+                    "Front suspension",
+                    "Sporty design"
+                ]
+            },
+            "Schwinn Super Sport": {
+                image: "Schwinn Super Sport image.jpeg",
+                frameMaterial: "Aluminum",
+                gears: "21-speed",
+                brakes: "Disc Brakes",
+                tireSize: "27.5-inch",
+                description: "The Schwinn Super Sport is a premium hybrid bike for versatile use.",
+                features: [
+                    "Lightweight aluminum frame",
+                    "21-speed Shimano gears",
+                    "Disc brakes",
+                    "Front suspension",
+                    "Ergonomic saddle"
+                ]
+            },
+            "Giant Escape 3": {
+                image: "Giant Escape 3 image.jpeg",
+                frameMaterial: "Aluminum",
+                gears: "24-speed",
+                brakes: "V-Brakes",
+                tireSize: "28-inch",
+                description: "The Giant Escape 3 is a high-performance hybrid bike.",
+                features: [
+                    "Aluminum frame",
+                    "24-speed Shimano gears",
+                    "V-brakes",
+                    "Lightweight design",
+                    "Comfortable saddle"
+                ]
+            },
+            "Urban Terrain UT1000": {
+                image: "Urban Terrain UT1000 image.jpeg",
+                frameMaterial: "Steel",
+                gears: "21-speed",
+                brakes: "Disc Brakes",
+                tireSize: "27.5-inch",
+                description: "The Urban Terrain UT1000 is built for mountain and city rides.",
+                features: [
+                    "Steel frame",
+                    "21-speed gears",
+                    "Disc brakes",
+                    "Front suspension",
+                    "Traction tires"
+                ]
+            },
+            "Polygon Premier": {
+                image: "Polygon Premier image.jpeg",
+                frameMaterial: "Aluminum",
+                gears: "24-speed",
+                brakes: "Disc Brakes",
+                tireSize: "27.5-inch",
+                description: "The Polygon Premier is a versatile bike for trails and roads.",
+                features: [
+                    "Lightweight aluminum frame",
+                    "24-speed Shimano gears",
+                    "Disc brakes",
+                    "Front suspension",
+                    "Ergonomic grips"
+                ]
+            },
+            "Omobikes Hampi": {
+                image: "Omobikes Hampi image.jpeg",
+                frameMaterial: "Steel",
+                gears: "7-speed",
+                brakes: "V-Brakes",
+                tireSize: "26-inch",
+                description: "The Omobikes Hampi is a reliable city bike.",
+                features: [
+                    "Steel frame",
+                    "7-speed gears",
+                    "V-brakes",
+                    "Comfortable saddle",
+                    "Side stand"
+                ]
+            },
+            "Trinx M100": {
+                image: "Trinx M100 image.jpeg",
+                frameMaterial: "Aluminum",
+                gears: "21-speed",
+                brakes: "Disc Brakes",
+                tireSize: "26-inch",
+                description: "The Trinx M100 is a sturdy mountain bike for rugged trails.",
+                features: [
+                    "Aluminum frame",
+                    "21-speed gears",
+                    "Disc brakes",
+                    "Front suspension",
+                    "Traction tires"
+                ]
+            },
+            "Merida Big Seven 20": {
+                image: "Merida Big Seven 20 image.jpeg",
+                frameMaterial: "Aluminum",
+                gears: "24-speed",
+                brakes: "Hydraulic Disc Brakes",
+                tireSize: "27.5-inch",
+                description: "The Merida Big Seven 20 is a premium mountain bike for advanced riders.",
+                features: [
+                    "Lightweight aluminum frame",
+                    "24-speed Shimano gears",
+                    "Hydraulic disc brakes",
+                    "Front suspension",
+                    "High-traction tires"
+                ]
+            }
+        };
+
+        function toUppercase(el) {
+            el.value = el.value.toUpperCase();
+        }
+
+        function searchVehicle() {
+            const input = document.getElementById("vehicleSearch").value.toLowerCase();
+            const cards = document.querySelectorAll("#vehicleContainer > div");
+            cards.forEach(card => {
+                const name = card.querySelector("h4").textContent.toLowerCase();
+                card.style.display = name.includes(input) ? "block" : "none";
+            });
+        }
+
+        function openVehiclePopup(name, type, brand, model, number, price, features, image) {
+            const vehicle = vehicleData[name] || {
+                image: image,
+                frameMaterial: "Unknown",
+                gears: "Unknown",
+                brakes: "Unknown",
+                tireSize: "Unknown",
+                description: features,
+                features: features.split(", ").map(f => f.trim())
+            };
+
+            document.getElementById('vehicleModal').style.display = 'block';
+            document.getElementById('modalVehicleName').textContent = name;
+            document.getElementById('modalVehicleImage').src = vehicle.image;
+            document.getElementById('modalVehicleImage').alt = name;
+            document.getElementById('modalVehiclePrice').textContent = `₹${(parseInt(price)).toLocaleString('en-IN')}`;
+            document.getElementById('modalFrameMaterial').textContent = vehicle.frameMaterial;
+            document.getElementById('modalGears').textContent = vehicle.gears;
+            document.getElementById('modalBrakes').textContent = vehicle.brakes;
+            document.getElementById('modalTireSize').textContent = vehicle.tireSize;
+            document.getElementById('modalVehicleDescription').textContent = vehicle.description;
+
+            const featureList = document.getElementById('modalFeatures');
+            featureList.innerHTML = '';
+            vehicle.features.forEach(feature => {
+                const div = document.createElement('div');
+                div.style.cssText = 'display: flex; align-items: center; margin-bottom: 10px;';
+                div.innerHTML = `<i class="fas fa-check-circle" style="color: #007BFF; margin-right: 10px; font-size: 1.1rem;"></i> ${feature}`;
+                featureList.appendChild(div);
+            });
+
+            document.getElementById('buyForm').reset();
+            document.getElementById('errorMessage').textContent = '';
+            const cardMethod = document.querySelector('.payment-method[data-method="card"]');
+            cardMethod.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #007BFF; border-radius: 8px; cursor: pointer; transition: all 0.3s; background: rgba(0, 123, 255, 0.05);';
+            cardMethod.querySelector('i').style.color = '#007BFF';
+            document.querySelectorAll('.payment-method:not([data-method="card"])').forEach(m => {
+                m.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;';
+                m.querySelector('i').style.color = '#495057';
+            });
+            document.getElementById('cardForm').style.display = 'block';
+            document.getElementById('netbankingForm').style.display = 'none';
+            document.getElementById('upiForm').style.display = 'none';
+        }
+
+        function closeModal() {
+            console.log('Closing modal');
+            document.getElementById('vehicleModal').style.display = 'none';
+        }
+
+        function openNewVehiclePopup() {
+            document.getElementById('newVehiclePopup').style.display = 'flex';
+            document.getElementById('newVehicleForm').reset();
+            document.getElementById('newVehicleResultMessage').textContent = '';
+        }
+
+        function closeNewVehiclePopup() {
+            const popup = document.getElementById('newVehiclePopup');
+            popup.style.animation = 'fadeOut 0.3s';
+            setTimeout(() => {
+                popup.style.display = 'none';
+                popup.style.animation = 'fadeIn 0.3s';
+            }, 300);
+        }
+
+        function formatCardNumber(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 16) value = value.slice(0, 16);
+            let formatted = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) formatted += ' ';
+                formatted += value[i];
+            }
+            e.target.value = formatted;
+        }
+
+        function formatExpiryDate(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 4) value = value.slice(0, 4);
+            if (value.length > 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2);
+            }
+            e.target.value = value;
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            console.log('Submit button clicked');
+            alert('Submit button clicked');
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const location = document.getElementById('location').value;
+            const errorMessage = document.getElementById('errorMessage');
+            const activeMethod = document.querySelector('.payment-method.active').getAttribute('data-method');
+            const vehicleName = document.getElementById('modalVehicleName').textContent;
+
+            errorMessage.textContent = '';
+
+            if (!name || !email || !phone || !location) {
+                errorMessage.textContent = 'Please fill in all required fields!';
+                console.log('Validation failed: Missing fields');
+                alert('Error: Please fill in all required fields');
+                return;
+            }
+
+            if (!email.includes('@') || !email.includes('.')) {
+                errorMessage.textContent = 'Please enter a valid email address!';
+                console.log('Validation failed: Invalid email');
+                alert('Error: Please enter a valid email address');
+                return;
+            }
+
+            if (!/^\d{10}$/.test(phone)) {
+                errorMessage.textContent = 'Please enter a valid 10-digit phone number!';
+                console.log('Validation failed: Invalid phone number');
+                alert('Error: Please enter a valid 10-digit phone number');
+                return;
+            }
+
+            if (activeMethod === 'card') {
+                const cardNumber = document.getElementById('cardNumber').value.replace(/\D/g, '');
+                const cardName = document.getElementById('cardName').value.trim();
+                const expiryDate = document.getElementById('expiryDate').value;
+                const cvv = document.getElementById('cvv').value.trim();
+
+                if (!cardNumber || cardNumber.length !== 16) {
+                    errorMessage.textContent = 'Please enter a valid 16-digit card number!';
+                    console.log('Validation failed: Invalid card number');
+                    alert('Error: Please enter a valid 16-digit card number');
+                    return;
+                }
+
+                if (!cardName) {
+                    errorMessage.textContent = 'Please enter the name on the card!';
+                    console.log('Validation failed: Missing card name');
+                    alert('Error: Please enter the name on the card');
+                    return;
+                }
+
+                if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiryDate)) {
+                    errorMessage.textContent = 'Please enter a valid expiry date (MM/YY)!';
+                    console.log('Validation failed: Invalid expiry date');
+                    alert('Error: Please enter a valid expiry date (MM/YY)');
+                    return;
+                }
+
+                if (!/^\d{3}$/.test(cvv)) {
+                    errorMessage.textContent = 'Please enter a valid 3-digit CVV!';
+                    console.log('Validation failed: Invalid CVV');
+                    alert('Error: Please enter a valid 3-digit CVV');
+                    return;
+                }
+            } else if (activeMethod === 'netbanking') {
+                const bank = document.getElementById('bank').value;
+                if (!bank) {
+                    errorMessage.textContent = 'Please select a bank!';
+                    console.log('Validation failed: Missing bank selection');
+                    alert('Error: Please select a bank');
+                    return;
+                }
+            } else if (activeMethod === 'upi') {
+                const upiId = document.getElementById('upiId').value.trim();
+                if (!upiId || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+$/.test(upiId)) {
+                    errorMessage.textContent = 'Please enter a valid UPI ID!';
+                    console.log('Validation failed: Invalid UPI ID');
+                    alert('Error: Please enter a valid UPI ID');
+                    return;
+                }
+            }
+
+            const currentDate = new Date('2025-07-09T09:43:00+05:30');
+            const formattedDateTime = currentDate.toLocaleString('en-IN', {
+                timeZone: 'Asia/Kolkata',
+                hour12: true,
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            alert(`Thank you ${name}! Your purchase of the ${vehicleName} bicycle has been confirmed. Your order details will be emailed to you shortly. Confirmation sent at ${formattedDateTime} IST.`);
+            console.log('Form submitted successfully:', { name, email, phone, location, paymentMethod: activeMethod, vehicle: vehicleName });
+            document.getElementById('buyForm').reset();
+            const cardMethod = document.querySelector('.payment-method[data-method="card"]');
+            cardMethod.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #007BFF; border-radius: 8px; cursor: pointer; transition: all 0.3s; background: rgba(0, 123, 255, 0.05);';
+            cardMethod.querySelector('i').style.color = '#007BFF';
+            document.querySelectorAll('.payment-method:not([data-method="card"])').forEach(m => {
+                m.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;';
+                m.querySelector('i').style.color = '#495057';
+            });
+            document.getElementById('cardForm').style.display = 'block';
+            document.getElementById('netbankingForm').style.display = 'none';
+            document.getElementById('upiForm').style.display = 'none';
+            errorMessage.textContent = '';
+            closeModal();
+        }
+
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                console.log('Payment method selected:', this.getAttribute('data-method'));
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;';
+                    m.querySelector('i').style.color = '#495057';
+                });
+                this.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #007BFF; border-radius: 8px; cursor: pointer; transition: all 0.3s; background: rgba(0, 123, 255, 0.05);';
+                this.querySelector('i').style.color = '#007BFF';
+                document.querySelectorAll('.payment-form').forEach(form => form.style.display = 'none');
+                const methodType = this.getAttribute('data-method');
+                document.getElementById(`${methodType}Form`).style.display = 'block';
+            });
+        });
+
+        document.getElementById('cardNumber').addEventListener('input', formatCardNumber);
+        document.getElementById('expiryDate').addEventListener('input', formatExpiryDate);
+
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('vehicleModal');
+            if (event.target === modal) {
+                console.log('Clicked outside modal');
+                closeModal();
+            }
+        });
+
+        document.getElementById('newVehicleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            let name = document.getElementById('newVehicleName').value.trim();
+            let brand = document.getElementById('newVehicleBrand').value.trim();
+            let model = document.getElementById('newVehicleModel').value.trim();
+            let number = document.getElementById('newVehicleNumber').value.trim();
+            let price = document.getElementById('newVehiclePrice').value.trim();
+            let details = document.getElementById('newVehicleDetails').value.trim();
+
+            if (!name || !brand || !model || !number || !price || !details) {
+                document.getElementById('newVehicleResultMessage').style.cssText = 'margin-top: 15px; font-weight: bold; text-align: center; color: #dc3545;';
+                document.getElementById('newVehicleResultMessage').textContent = 'PLEASE FILL IN ALL REQUIRED FIELDS!';
+                return;
+            }
+
+            const vehicleContainer = document.getElementById('vehicleContainer');
+            const newCard = document.createElement('div');
+            newCard.setAttribute('onclick', `openVehiclePopup('${name}', 'Bicycle', '${brand}', '${model}', '${number}', '${price}', '${details}', '${name.toLowerCase().replace(/ /g, '-')}-image.jpeg')`);
+            newCard.style.cssText = 'cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); text-align: center; transition: transform 0.2s;';
+            newCard.innerHTML = `
+                <img src="${name.toLowerCase().replace(/ /g, '-')}-image.jpeg" alt="${name}" style="width: 100%; height: 120px; object-fit: contain;">
+                <h4 style="margin: 10px 0 5px; color: #333;">${name}</h4>
+                <p style="color: #007BFF; font-weight: bold;">₹${(parseInt(price)).toLocaleString('en-IN')}</p>
+            `;
+            vehicleContainer.appendChild(newCard);
+
+            newCard.addEventListener('mouseover', () => {
+                newCard.style.transform = 'scale(1.05)';
+            });
+            newCard.addEventListener('mouseout', () => {
+                newCard.style.transform = 'scale(1)';
+            });
+
+            document.getElementById('newVehicleResultMessage').style.cssText = 'margin-top: 15px; font-weight: bold; text-align: center; color: #28a745;';
+            document.getElementById('newVehicleResultMessage').textContent = `${name} added successfully at ${new Date('2025-07-09T09:43:00+05:30').toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true, hour: '2-digit', minute: '2-digit' })} IST!`;
+            setTimeout(closeNewVehiclePopup, 2000);
+        });
+
+        document.querySelectorAll('#vehicleContainer > div').forEach(card => {
+            card.addEventListener('mouseover', () => {
+                card.style.transform = 'scale(1.05)';
+            });
+            card.addEventListener('mouseout', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+
+        // Apply focus styles for inputs and selects
+        document.querySelectorAll('input, textarea, select').forEach(element => {
+            element.addEventListener('focus', () => {
+                element.style.borderColor = '#007BFF';
+                element.style.boxShadow = '0 0 0 3px rgba(0, 123, 255, 0.25)';
+                element.style.outline = 'none';
+            });
+            element.addEventListener('blur', () => {
+                element.style.borderColor = '#dee2e6';
+                element.style.boxShadow = 'none';
+            });
+        });
+
+        // Apply hover styles for payment methods
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('mouseover', () => {
+                if (!method.classList.contains('active')) {
+                    method.style.borderColor = '#007BFF';
+                    method.style.background = 'rgba(0, 123, 255, 0.05)';
+                }
+            });
+            method.addEventListener('mouseout', () => {
+                if (!method.classList.contains('active')) {
+                    method.style.borderColor = '#dee2e6';
+                    method.style.background = 'none';
+                }
+            });
+        });
+
+        // Apply hover style for submit button
+        const submitBtn = document.querySelector('button[type="submit"]');
+        submitBtn.addEventListener('mouseover', () => {
+            submitBtn.style.transform = 'translateY(-3px)';
+            submitBtn.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
+            submitBtn.style.background = 'linear-gradient(135deg, #22318f, #c72525)';
+        });
+        submitBtn.addEventListener('mouseout', () => {
+            submitBtn.style.transform = 'translateY(0)';
+            submitBtn.style.boxShadow = 'none';
+            submitBtn.style.background = 'linear-gradient(135deg, #1a2a6c, #b21f1f)';
+        });
+
+        // Apply hover style for close button
+        const closeBtn = document.querySelector('.close');
+        closeBtn.addEventListener('mouseover', () => {
+            closeBtn.style.color = '#e74c3c';
+            closeBtn.style.transform = 'rotate(90deg)';
+        });
+        closeBtn.addEventListener('mouseout', () => {
+            closeBtn.style.color = '#aaa';
+            closeBtn.style.transform = 'rotate(0)';
+        });
+
+        // Apply responsive styles
+        function applyResponsiveStyles() {
+            const width = window.innerWidth;
+            const modalTop = document.querySelector('#vehicleModal > div > div > div:first-child');
+            const modalInfo = document.querySelector('#vehicleModal > div > div > div:first-child > div:nth-child(2)');
+            const formRows = document.querySelectorAll('#buyForm > div:nth-child(1), #buyForm > div:nth-child(2)');
+            const specs = document.querySelector('#vehicleModal > div > div > div:first-child > div:nth-child(2) > div:nth-child(3)');
+            const cardRow = document.querySelector('#cardForm > div:nth-child(2)');
+            const modalContent = document.querySelector('#vehicleModal > div');
+            const modalSections = document.querySelectorAll('#vehicleModal > div > div > div:nth-child(1), #vehicleModal > div > div > div:nth-child(2), #vehicleModal > div > div > div:nth-child(3)');
+            const vehicleSearch = document.getElementById('vehicleSearch');
+            const addVehicleBtn = document.querySelector('#vehicleSearchContainer > button');
+
+            if (width <= 900) {
+                modalTop.style.flexDirection = 'column';
+                modalTop.style.alignItems = 'center';
+                modalInfo.style.padding = '30px 0 0 0';
+            } else {
+                modalTop.style.flexDirection = 'row';
+                modalTop.style.alignItems = '';
+                modalInfo.style.padding = '0 30px';
+            }
+
+            if (width <= 768) {
+                formRows.forEach(row => row.style.flexDirection = 'column');
+                formRows.forEach(row => row.style.gap = '15px');
+                specs.style.gridTemplateColumns = '1fr';
+                cardRow.style.flexDirection = 'column';
+            } else {
+                formRows.forEach(row => row.style.flexDirection = 'row');
+                formRows.forEach(row => row.style.gap = '25px');
+                specs.style.gridTemplateColumns = 'repeat(2, 1fr)';
+                cardRow.style.flexDirection = 'row';
+            }
+
+            if (width <= 480) {
+                modalContent.style.width = '95%';
+                modalSections.forEach(section => section.style.padding = '25px');
+                vehicleSearch.style.width = '100%';
+                addVehicleBtn.style.marginTop = '10px';
+                addVehicleBtn.style.marginLeft = '0';
+                document.querySelectorAll('#vehicleContainer > div').forEach(card => {
+                    card.style.width = '100%';
+                });
+            } else {
+                modalContent.style.width = '85%';
+                modalSections[0].style.padding = '40px';
+                modalSections[1].style.padding = '30px 40px';
+                modalSections[2].style.padding = '30px 40px';
+                vehicleSearch.style.width = '420px';
+                addVehicleBtn.style.marginTop = '0';
+                addVehicleBtn.style.marginLeft = '10px';
+                document.querySelectorAll('#vehicleContainer > div').forEach(card => {
+                    card.style.width = '200px';
+                });
+            }
+        }
+
+        window.addEventListener('resize', applyResponsiveStyles);
+        applyResponsiveStyles();
+    </script>
+
+
+        <footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+    
+</body>
+</html>

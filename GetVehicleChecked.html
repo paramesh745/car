@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+
+
+<body style="font-family: 'Poppins', Arial, sans-serif; margin: 0; padding: 0; color: #333; line-height: 1.6;">
+    <!-- Header Section -->
+    <header style="background-color: #1a5276; color: white; padding: 30px 0; text-align: center;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <h1 style="margin: 0; font-size: 2.5rem; font-weight: 600;">AutoCheck Vehicle Inspection</h1>
+            <p style="font-size: 1.2rem; margin-top: 10px; opacity: 0.9;">India's Most Trusted Pre-Delivery Inspection Service</p>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1489824904134-891ab64532f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; color: white; padding: 80px 20px; text-align: center;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="font-size: 2.2rem; margin-bottom: 20px;">Buy With Confidence</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">Our comprehensive 200-point inspection ensures you know exactly what you're buying, saving you from costly surprises.</p>
+            <a href="#inspection" style="display: inline-block; background-color: #e74c3c; color: white; padding: 12px 30px; border-radius: 4px; text-decoration: none; font-weight: 500; font-size: 1.1rem; transition: all 0.3s;">Book Inspection Now</a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section style="padding: 60px 20px; background-color: #f8f9fa;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 50px; color: #2c3e50;">Why Choose Our Inspection Service?</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+                <div style="flex: 1; min-width: 250px; background: white; border-radius: 8px; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; transition: transform 0.3s;">
+                    <div style="font-size: 3rem; color: #e74c3c; font-weight: 700; margin-bottom: 15px;">75%</div>
+                    <h3 style="color: #2c3e50; margin-top: 0;">Issues Found</h3>
+                    <p style="color: #7f8c8d;">3 out of 4 vehicles we inspect have at least one significant issue that buyers should know about</p>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; background: white; border-radius: 8px; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; transition: transform 0.3s;">
+                    <div style="font-size: 3rem; color: #3498db; font-weight: 700; margin-bottom: 15px;">200+</div>
+                    <h3 style="color: #2c3e50; margin-top: 0;">Quality Checks</h3>
+                    <p style="color: #7f8c8d;">Comprehensive inspection covering engine, transmission, suspension, electrical systems, and more</p>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; background: white; border-radius: 8px; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; transition: transform 0.3s;">
+                    <div style="font-size: 3rem; color: #2ecc71; font-weight: 700; margin-bottom: 15px;">10+</div>
+                    <h3 style="color: #2c3e50; margin-top: 0;">Years Experience</h3>
+                    <p style="color: #7f8c8d;">Our certified inspectors have decades of combined experience in automotive diagnostics</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inspection Process -->
+    <section id="inspection" style="padding: 60px 20px; background-color: white;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 50px; color: #2c3e50;">Our 3-Step Inspection Process</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px;">
+                <div style="flex: 1; min-width: 300px; position: relative; padding-left: 40px;">
+                    <div style="position: absolute; left: 0; top: 0; width: 30px; height: 30px; background-color: #3498db; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">1</div>
+                    <h3 style="color: #3498db; margin-top: 0;">Schedule Inspection</h3>
+                    <p>Book online or via phone. We'll coordinate with the seller or dealership for access to the vehicle.</p>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px; position: relative; padding-left: 40px;">
+                    <div style="position: absolute; left: 0; top: 0; width: 30px; height: 30px; background-color: #3498db; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">2</div>
+                    <h3 style="color: #3498db; margin-top: 0;">Thorough Examination</h3>
+                    <p>Our certified inspector performs 200+ checks, including test drive and diagnostic scans when needed.</p>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px; position: relative; padding-left: 40px;">
+                    <div style="position: absolute; left: 0; top: 0; width: 30px; height: 30px; background-color: #3498db; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">3</div>
+                    <h3 style="color: #3498db; margin-top: 0;">Detailed Report</h3>
+                    <p>Receive a comprehensive digital report with photos and repair estimates within 24 hours.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#contact" style="display: inline-block; background-color: #1a5276; color: white; padding: 12px 30px; border-radius: 4px; text-decoration: none; font-weight: 500; font-size: 1.1rem; transition: all 0.3s;">Schedule Your Inspection Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- What We Check -->
+    <section style="padding: 60px 20px; background-color: #f8f9fa;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 50px; color: #2c3e50;">What's Included in Our Inspection</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+                <div style="flex: 1; min-width: 250px; background: white; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <h3 style="color: #e74c3c; margin-top: 0;">Exterior Inspection</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>Body condition and paintwork</li>
+                        <li>Glass and mirrors</li>
+                        <li>Tires and wheels</li>
+                        <li>Lights and signals</li>
+                        <li>Frame and undercarriage</li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; background: white; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <h3 style="color: #3498db; margin-top: 0;">Interior Inspection</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>Upholstery and trim</li>
+                        <li>Dashboard and controls</li>
+                        <li>Climate control system</li>
+                        <li>Entertainment system</li>
+                        <li>Safety features</li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; background: white; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <h3 style="color: #2ecc71; margin-top: 0;">Mechanical Inspection</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>Engine performance</li>
+                        <li>Transmission</li>
+                        <li>Braking system</li>
+                        <li>Suspension</li>
+                        <li>Exhaust system</li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 250px; background: white; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <h3 style="color: #9b59b6; margin-top: 0;">Road Test</h3>
+                    <ul style="padding-left: 20px;">
+                        <li>Acceleration</li>
+                        <li>Braking performance</li>
+                        <li>Steering response</li>
+                        <li>Transmission shifting</li>
+                        <li>Noise and vibration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section style="padding: 60px 20px; background-color: #1a5276; color: white;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 50px;">Trusted by Customers Across India</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+                <div style="flex: 1; min-width: 300px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 25px; backdrop-filter: blur(5px);">
+                    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background-color: #ccc; margin-right: 15px; overflow: hidden;">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div>
+                            <h4 style="margin: 0; font-weight: 500;">Rajesh Kumar</h4>
+                            <div style="color: #f1c40f; font-size: 0.9rem;">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>"The inspection revealed several hidden issues with the used car I was considering. The detailed report helped me negotiate ₹85,000 off the price!"</p>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 25px; backdrop-filter: blur(5px);">
+                    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background-color: #ccc; margin-right: 15px; overflow: hidden;">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div>
+                            <h4 style="margin: 0; font-weight: 500;">Priya Sharma</h4>
+                            <div style="color: #f1c40f; font-size: 0.9rem;">★★★★★</div>
+                        </div>
+                    </div>
+                    <p>"As a first-time car buyer, I was nervous about getting scammed. AutoCheck's inspection gave me the confidence to make an informed decision."</p>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 25px; backdrop-filter: blur(5px);">
+                    <div style="display: flex; align-items: center; margin-bottom: 15px;">
+                        <div style="width: 50px; height: 50px; border-radius: 50%; background-color: #ccc; margin-right: 15px; overflow: hidden;">
+                            <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Customer" style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div>
+                            <h4 style="margin: 0; font-weight: 500;">Amit Patel</h4>
+                            <div style="color: #f1c40f; font-size: 0.9rem;">★★★★☆</div>
+                        </div>
+                    </div>
+                    <p>"The inspector was extremely thorough and even pointed out some maintenance items I should address soon. Worth every rupee!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section style="padding: 60px 20px; background-color: white;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 50px; color: #2c3e50;">Simple, Transparent Pricing</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+                <div style="flex: 1; min-width: 300px; background: white; border-radius: 8px; padding: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 5px solid #3498db;">
+                    <div style="padding: 30px; border-bottom: 1px solid #eee;">
+                        <h3 style="margin-top: 0; color: #3498db;">Basic Inspection</h3>
+                        <div style="font-size: 2rem; font-weight: 700; margin: 15px 0;">₹1,499</div>
+                        <p>For vehicles under 5 years old</p>
+                    </div>
+                    <div style="padding: 30px;">
+                        <ul style="padding-left: 20px; margin-bottom: 30px;">
+                            <li>150-point inspection</li>
+                            <li>Exterior and interior check</li>
+                            <li>Basic mechanical inspection</li>
+                            <li>Digital report with photos</li>
+                        </ul>
+                        <a href="#contact" style="display: block; text-align: center; background-color: #3498db; color: white; padding: 12px; border-radius: 4px; text-decoration: none; font-weight: 500; transition: all 0.3s;">Book Basic</a>
+                    </div>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px; background: white; border-radius: 8px; padding: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 5px solid #e74c3c; transform: scale(1.05); z-index: 1;">
+                    <div style="padding: 30px; border-bottom: 1px solid #eee; position: relative;">
+                        <div style="position: absolute; top: -15px; right: 20px; background-color: #e74c3c; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; font-weight: 500;">MOST POPULAR</div>
+                        <h3 style="margin-top: 0; color: #e74c3c;">Comprehensive Inspection</h3>
+                        <div style="font-size: 2rem; font-weight: 700; margin: 15px 0;">₹2,999</div>
+                        <p>For all vehicles (recommended)</p>
+                    </div>
+                    <div style="padding: 30px;">
+                        <ul style="padding-left: 20px; margin-bottom: 30px;">
+                            <li>200+ point inspection</li>
+                            <li>Complete mechanical diagnostics</li>
+                            <li>Road test included</li>
+                            <li>Detailed digital report with repair estimates</li>
+                            <li>30-minute consultation with inspector</li>
+                        </ul>
+                        <a href="#contact" style="display: block; text-align: center; background-color: #e74c3c; color: white; padding: 12px; border-radius: 4px; text-decoration: none; font-weight: 500; transition: all 0.3s;">Book Comprehensive</a>
+                    </div>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px; background: white; border-radius: 8px; padding: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border-top: 5px solid #2ecc71;">
+                    <div style="padding: 30px; border-bottom: 1px solid #eee;">
+                        <h3 style="margin-top: 0; color: #2ecc71;">Premium Inspection</h3>
+                        <div style="font-size: 2rem; font-weight: 700; margin: 15px 0;">₹4,499</div>
+                        <p>For luxury and high-value vehicles</p>
+                    </div>
+                    <div style="padding: 30px;">
+                        <ul style="padding-left: 20px; margin-bottom: 30px;">
+                            <li>250+ point inspection</li>
+                            <li>Advanced diagnostic scans</li>
+                            <li>Extended road test</li>
+                            <li>Paint thickness measurement</li>
+                            <li>1-hour consultation with senior inspector</li>
+                            <li>Priority report delivery</li>
+                        </ul>
+                        <a href="#contact" style="display: block; text-align: center; background-color: #2ecc71; color: white; padding: 12px; border-radius: 4px; text-decoration: none; font-weight: 500; transition: all 0.3s;">Book Premium</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section style="padding: 60px 20px; background-color: #f8f9fa;">
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 50px; color: #2c3e50;">Frequently Asked Questions</h2>
+            
+            <div style="background: white; border-radius: 8px; padding: 5px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <details style="padding: 20px; border-bottom: 1px solid #eee;">
+                    <summary style="font-weight: 600; font-size: 1.1rem; color: #2c3e50; cursor: pointer; list-style: none; position: relative; padding-right: 30px;">How long does the inspection take?</summary>
+                    <p style="margin-top: 15px; color: #7f8c8d;">The duration depends on the package you choose. Basic inspections typically take about 1.5 hours, Comprehensive inspections take 2-3 hours, and Premium inspections may take up to 4 hours for thorough evaluation.</p>
+                </details>
+                
+                <details style="padding: 20px; border-bottom: 1px solid #eee;">
+                    <summary style="font-weight: 600; font-size: 1.1rem; color: #2c3e50; cursor: pointer; list-style: none; position: relative; padding-right: 30px;">Do I need to be present during the inspection?</summary>
+                    <p style="margin-top: 15px; color: #7f8c8d;">While it's not mandatory, we recommend being present for at least part of the inspection, especially the road test. This allows you to ask questions and understand any issues firsthand.</p>
+                </details>
+                
+                <details style="padding: 20px; border-bottom: 1px solid #eee;">
+                    <summary style="font-weight: 600; font-size: 1.1rem; color: #2c3e50; cursor: pointer; list-style: none; position: relative; padding-right: 30px;">What if the seller refuses an inspection?</summary>
+                    <p style="margin-top: 15px; color: #7f8c8d;">This is often a red flag. A seller with nothing to hide should welcome a professional inspection. We recommend considering other options if a seller refuses inspection.</p>
+                </details>
+                
+                <details style="padding: 20px; border-bottom: 1px solid #eee;">
+                    <summary style="font-weight: 600; font-size: 1.1rem; color: #2c3e50; cursor: pointer; list-style: none; position: relative; padding-right: 30px;">Can the inspection help me negotiate price?</summary>
+                    <p style="margin-top: 15px; color: #7f8c8d;">Absolutely! Our reports include repair estimates for any issues found, which you can use to negotiate a fair price. On average, customers save 5-10 times the inspection cost through better negotiation.</p>
+                </details>
+                
+                <details style="padding: 20px;">
+                    <summary style="font-weight: 600; font-size: 1.1rem; color: #2c3e50; cursor: pointer; list-style: none; position: relative; padding-right: 30px;">What areas do you service?</summary>
+                    <p style="margin-top: 15px; color: #7f8c8d;">We currently operate in all major Indian cities including Delhi, Mumbai, Bangalore, Hyderabad, Chennai, Kolkata, Pune, and Ahmedabad. Service to smaller cities may be available with prior arrangement.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" style="padding: 60px 20px; background-color: #1a5276; color: white;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 50px;">Schedule Your Inspection</h2>
+            
+            <form style="background: white; border-radius: 8px; padding: 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); color: #333;">
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Your Name</label>
+                        <input type="text" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;">
+                    </div>
+                    <div style="flex: 1; min-width: 250px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Phone Number</label>
+                        <input type="tel" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;">
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email Address</label>
+                    <input type="email" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;">
+                </div>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Vehicle Make</label>
+                        <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;">
+                            <option>Select Make</option>
+                            <option>Maruti Suzuki</option>
+                            <option>Hyundai</option>
+                            <option>Tata</option>
+                            <option>Mahindra</option>
+                            <option>Honda</option>
+                            <option>Toyota</option>
+                            <option>Kia</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1; min-width: 250px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Vehicle Model</label>
+                        <input type="text" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;">
+                    </div>
+                </div>
+                
+                <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 20px;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Inspection Package</label>
+                        <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;">
+                            <option>Basic Inspection (₹1,499)</option>
+                            <option selected>Comprehensive Inspection (₹2,999)</option>
+                            <option>Premium Inspection (₹4,499)</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1; min-width: 250px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Preferred Date</label>
+                        <input type="date" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit;">
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 30px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 500;">Additional Notes</label>
+                    <textarea style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; font-family: inherit; min-height: 100px;"></textarea>
+                </div>
+                
+                <button type="submit" style="display: block; width: 100%; background-color: #e74c3c; color: white; padding: 15px; border: none; border-radius: 4px; font-size: 1.1rem; font-weight: 500; cursor: pointer; transition: all 0.3s;">Submit Inspection Request</button>
+            </form>
+        </div>
+    </section>
+
+  <footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>

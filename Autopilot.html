@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+
+
+<body style="font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f7f9fc; color: #333;">
+
+  <!-- Hero Section -->
+  <div style="background-color: #0a74da; color: white; padding: 60px 20px; text-align: center;">
+    <h1 style="font-size: 36px; margin-bottom: 10px;">Advanced Autopilot System</h1>
+    <p style="font-size: 18px; max-width: 600px; margin: 0 auto;">Experience the future of driving with intelligent navigation, automated safety, and hands-free control.</p>
+  </div>
+
+<!-- Features Section -->
+<div style="display: flex; flex-wrap: wrap; justify-content: center; padding: 40px 20px;" id="features">
+
+  <!-- Feature Card Template (6 Cards Total) -->
+  <div onmouseover="highlightCard(this)" onmouseout="resetCard(this)" style="flex: 1 1 300px; max-width: 350px; margin: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; transition: all 0.3s;">
+    <h3 style="color: #0a74da;">Adaptive Cruise Control</h3>
+    <p>Maintains safe distance from vehicles ahead and adjusts speed automatically.</p>
+  </div>
+
+  <div onmouseover="highlightCard(this)" onmouseout="resetCard(this)" style="flex: 1 1 300px; max-width: 350px; margin: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; transition: all 0.3s;">
+    <h3 style="color: #0a74da;">Lane Assist</h3>
+    <p>Automatically detects and keeps your car within its lane using smart sensors.</p>
+  </div>
+
+  <div onmouseover="highlightCard(this)" onmouseout="resetCard(this)" style="flex: 1 1 300px; max-width: 350px; margin: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; transition: all 0.3s;">
+    <h3 style="color: #0a74da;">Auto Parking</h3>
+    <p>Handles parallel and perpendicular parking with precision — no hands required.</p>
+  </div>
+
+  <div onmouseover="highlightCard(this)" onmouseout="resetCard(this)" style="flex: 1 1 300px; max-width: 350px; margin: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; transition: all 0.3s;">
+    <h3 style="color: #0a74da;">Blind Spot Monitor</h3>
+    <p>Alerts you when vehicles are detected in your blind spots for safer lane changes.</p>
+  </div>
+
+  <div onmouseover="highlightCard(this)" onmouseout="resetCard(this)" style="flex: 1 1 300px; max-width: 350px; margin: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; transition: all 0.3s;">
+    <h3 style="color: #0a74da;">Collision Warning</h3>
+    <p>Detects potential frontal collisions and alerts you instantly to take action.</p>
+  </div>
+
+  <div onmouseover="highlightCard(this)" onmouseout="resetCard(this)" style="flex: 1 1 300px; max-width: 350px; margin: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 20px; transition: all 0.3s;">
+    <h3 style="color: #0a74da;">Voice Assistant</h3>
+    <p>Control navigation, calls, and music with simple voice commands while driving.</p>
+  </div>
+</div>
+
+<!-- JavaScript for Hover Effect -->
+<script>
+  function highlightCard(card) {
+    card.style.transform = "translateY(-5px)";
+    card.style.boxShadow = "0 6px 20px rgba(0,0,0,0.2)";
+  }
+
+  function resetCard(card) {
+    card.style.transform = "translateY(0)";
+    card.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+  }
+</script>
+
+
+  <!-- Visual Section -->
+  <div style="text-align: center; padding: 10px 10px;">
+    <img src="finance/Autopilot visual image.jpg" alt="Autopilot visual" style="max-width: 90%; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);" />
+  </div>
+
+
+  <!-- Benefits List -->
+  <div style="background-color: #f8f9fa; padding: 60px 20px;">
+    <h2 style="text-align: center; color: #0a74da; font-size: 28px; font-weight: bold; margin-bottom: 30px;">Why Choose Our Autopilot?</h2>
+    <ul style="max-width: 900px; margin: 0 auto; font-size: 16px; line-height: 2; color: #333; list-style: none; padding: 0;">
+      <li style="display: flex; align-items: center; margin-bottom: 20px;">
+        <span style="color: #0a74da; font-size: 24px; margin-right: 15px;">✔</span>
+        Enhanced road safety with automatic emergency braking and collision avoidance
+      </li>
+      <li style="display: flex; align-items: center; margin-bottom: 20px;">
+        <span style="color: #0a74da; font-size: 24px; margin-right: 15px;">✔</span>
+        Fatigue reduction on long journeys with adaptive cruise control
+      </li>
+      <li style="display: flex; align-items: center; margin-bottom: 20px;">
+        <span style="color: #0a74da; font-size: 24px; margin-right: 15px;">✔</span>
+        Real-time traffic recognition and response for smoother driving
+      </li>
+      <li style="display: flex; align-items: center; margin-bottom: 20px;">
+        <span style="color: #0a74da; font-size: 24px; margin-right: 15px;">✔</span>
+        Seamless integration with smart navigation for optimized routes
+      </li>
+      <li style="display: flex; align-items: center; margin-bottom: 20px;">
+        <span style="color: #0a74da; font-size: 24px; margin-right: 15px;">✔</span>
+        Constant updates via cloud connectivity for improved performance
+      </li>
+      <li style="display: flex; align-items: center; margin-bottom: 20px;">
+        <span style="color: #0a74da; font-size: 24px; margin-right: 15px;">✔</span>
+        Advanced lane-keeping assist for precise and confident driving
+      </li>
+      <li style="display: flex; align-items: center; margin-bottom: 20px;">
+        <span style="color: #0a74da; font-size: 24px; margin-right: 15px;">✔</span>
+        Intuitive driver monitoring to ensure maximum safety and attention
+      </li>
+    </ul>
+    <div style="text-align: center; margin-top: 40px;">
+      <button onclick="openModal()" style="background-color: #0a74da; color: #ffffff; padding: 12px 30px; border-radius: 25px; border: none; font-size: 16px; font-weight: bold; cursor: pointer;">Learn More</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="learnMoreModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1000;">
+    <div style="background-color: #ffffff; max-width: 600px; margin: 100px auto; padding: 30px; border-radius: 10px; position: relative;">
+      <span onclick="closeModal()" style="position: absolute; top: 15px; right: 20px; font-size: 24px; color: #333; cursor: pointer;">&times;</span>
+      <h3 style="color: #0a74da; font-size: 24px; font-weight: bold; margin-bottom: 20px;">Discover Our Autopilot</h3>
+      <p style="font-size: 16px; line-height: 1.8; color: #333;">
+        Our Autopilot system is designed to revolutionize your driving experience. With cutting-edge AI, it offers:
+      </p>
+      <ul style="font-size: 16px; line-height: 1.8; color: #333; list-style: none; padding: 0;">
+        <li style="display: flex; align-items: center; margin-bottom: 15px;">
+          <span style="color: #0a74da; font-size: 20px; margin-right: 10px;">•</span>
+          Predictive analytics for safer decision-making
+        </li>
+        <li style="display: flex; align-items: center; margin-bottom: 15px;">
+          <span style="color: #0a74da; font-size: 20px; margin-right: 10px;">•</span>
+          Customizable driving profiles for personalized comfort
+        </li>
+        <li style="display: flex; align-items: center; margin-bottom: 15px;">
+          <span style="color: #0a74da; font-size: 20px; margin-right: 10px;">•</span>
+          Over-the-air updates to keep your system cutting-edge
+        </li>
+      </ul>
+      <div style="text-align: center; margin-top: 30px;">
+        <button onclick="closeModal()" style="background-color: #0a74da; color: #ffffff; padding: 10px 20px; border-radius: 25px; border: none; font-size: 16px; cursor: pointer;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('learnMoreModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('learnMoreModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside the modal content
+    window.onclick = function(event) {
+      const modal = document.getElementById('learnMoreModal');
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+
+
+  <!-- Testimonial Section -->
+  <div style="background-color: #f1f5fb; padding: 60px 20px;">
+    <h2 style="text-align: center; color: #0a74da; font-size: 28px; font-weight: bold; margin-bottom: 40px;">What Drivers Say</h2>
+    <div style="max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+      <div style="background: white; border-radius: 10px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); flex: 1; min-width: 300px; max-width: 400px;">
+        <p style="font-style: italic; font-size: 16px; line-height: 1.6; color: #333;">"Autopilot makes my daily commute effortless. Lane Assist is a game changer on highways!"</p>
+        <p style="text-align: right; margin-top: 15px; font-weight: bold; color: #0a74da;">– Priya Sharma, Pune</p>
+      </div>
+      <div style="background: white; border-radius: 10px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); flex: 1; min-width: 300px; max-width: 400px;">
+        <p style="font-style: italic; font-size: 16px; line-height: 1.6; color: #333;">"The real-time traffic response is incredible. It’s like having a co-pilot who never misses a beat."</p>
+        <p style="text-align: right; margin-top: 15px; font-weight: bold; color: #0a74da;">– Arjun Patel, Mumbai</p>
+      </div>
+      <div style="background: white; border-radius: 10px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); flex: 1; min-width: 300px; max-width: 400px;">
+        <p style="font-style: italic; font-size: 16px; line-height: 1.6; color: #333;">"Long drives feel so much safer with emergency braking. I trust this system completely."</p>
+        <p style="text-align: right; margin-top: 15px; font-weight: bold; color: #0a74da;">– Neha Gupta, Delhi</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+      <button onclick="openModal()" style="background-color: #0a74da; color: #ffffff; padding: 12px 30px; border-radius: 25px; border: none; font-size: 16px; font-weight: bold; cursor: pointer;">Read More Reviews</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="reviewsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); z-index: 1000;">
+    <div style="background-color: #ffffff; max-width: 600px; margin: 100px auto; padding: 30px; border-radius: 10px; position: relative;">
+      <span onclick="closeModal()" style="position: absolute; top: 15px; right: 20px; font-size: 24px; color: #333; cursor: pointer;">×</span>
+      <h3 style="color: #0a74da; font-size: 24px; font-weight: bold; margin-bottom: 20px;">More Driver Reviews</h3>
+      <div style="font-size: 16px; line-height: 1.8; color: #333;">
+        <div style="margin-bottom: 20px;">
+          <p style="font-style: italic;">"The adaptive cruise control makes long trips so relaxing. I arrive refreshed every time."</p>
+          <p style="text-align: right; font-weight: bold; color: #0a74da;">– Vikram Singh, Bangalore</p>
+        </div>
+        <div style="margin-bottom: 20px;">
+          <p style="font-style: italic;">"Cloud updates keep my system sharp. It’s always improving without any hassle."</p>
+          <p style="text-align: right; font-weight: bold; color: #0a74da;">– Ananya Reddy, Hyderabad</p>
+        </div>
+        <div>
+          <p style="font-style: italic;">"The driver monitoring feature gives me peace of mind, especially with kids in the car."</p>
+          <p style="text-align: right; font-weight: bold; color: #0a74da;">– Rohan Mehta, Chennai</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 30px;">
+        <button onclick="closeModal()" style="background-color: #0a74da; color: #ffffff; padding: 10px 20px; border-radius: 25px; border: none; font-size: 16px; cursor: pointer;">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('reviewsModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('reviewsModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside the modal content
+    window.onclick = function(event) {
+      const modal = document.getElementById('reviewsModal');
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    }
+  </script>
+
+
+  <!-- Video Section -->
+  <div style="text-align: center; padding: 40px 20px;">
+    <h2 style="color: #0a74da;">See It In Action</h2>
+    <button onclick="openVideoModal()" style="margin-top: 20px; padding: 12px 25px; font-size: 16px; border: none; background-color: #0a74da; color: white; border-radius: 8px; cursor: pointer;">Watch Demo</button>
+  </div>
+
+  <!-- Modal -->
+  <div id="videoModal" style="display: none; position: fixed; z-index: 1000; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.7);">
+    <div style="position: relative; width: 90%; max-width: 800px; margin: 60px auto; background: white; border-radius: 10px; overflow: hidden;">
+<!-- Video Section -->
+<div style="text-align: center; padding: 40px 20px;">
+  <h2 style="color: #0a74da;">See It In Action</h2>
+  <iframe 
+    width="80%" 
+    height="315" 
+    src="https://www.youtube.com/embed/K1-d41I84kQ" 
+    style="margin-top: 20px; border: none; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+    allowfullscreen>
+  </iframe>
+</div>
+
+
+      <button onclick="closeVideoModal()" style="position: absolute; top: 10px; right: 15px; background: #f44336; color: white; border: none; border-radius: 50%; width: 32px; height: 32px; font-weight: bold; cursor: pointer;">×</button>
+    </div>
+  </div>
+
+ <!-- Call to Action -->
+<div style="text-align: center; padding: 40px 20px; background-color: #0a74da;">
+  <a href="javascript:void(0)" onclick="openPopup()" style="display: inline-block; padding: 12px 30px; background-color: white; color: #0a74da; text-decoration: none; border-radius: 30px; font-weight: bold; font-size: 16px;">Book a Demo</a>
+</div>
+
+<!-- Popup Modal -->
+<div id="demoPopup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
+  <div style="background: white; padding: 30px; border-radius: 12px; width: 95%; max-width: 600px; max-height: 90vh; overflow-y: auto; position: relative; font-family: Arial, sans-serif; box-shadow: 0 0 20px rgba(0,0,0,0.3);">
+
+    <!-- Close Button -->
+    <span onclick="closePopup()" style="position: absolute; top: 10px; right: 20px; font-size: 24px; color: #888; cursor: pointer;">&times;</span>
+
+    <h2 style="text-align: center; color: #0a74da; margin-top: 0;">Book a Free Demo</h2>
+    <p style="text-align: center; font-size: 14px; color: #444;">Complete the form and we'll connect with you shortly.</p>
+
+    <!-- Form Fields -->
+    <input type="text" id="name" placeholder="Full Name*" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;"><br>
+    
+    <input type="email" id="email" placeholder="Email Address*" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;"><br>
+    
+    <input type="tel" id="phone" placeholder="Phone Number*" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;"><br>
+    
+    <input type="text" id="company" placeholder="Company Name" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;"><br>
+
+    <input type="text" id="website" placeholder="Company Website" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;"><br>
+
+    <select id="type" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;">
+      <option value="">Select Business Type*</option>
+      <option>Retail</option>
+      <option>Food Delivery</option>
+      <option>Healthcare</option>
+      <option>Education</option>
+      <option>Other</option>
+    </select><br>
+
+    <input type="date" id="date" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;">
+    <input type="time" id="time" style="width: 100%; padding: 10px; margin: 8px 0 15px 0; border-radius: 6px; border: 1px solid #ccc;"><br>
+
+    <input type="text" id="location" placeholder="Your Location*" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;"><br>
+
+    <select id="budget" style="width: 100%; padding: 10px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc;">
+      <option value="">Estimated Budget</option>
+      <option>Below ₹10,000</option>
+      <option>₹10,000 – ₹50,000</option>
+      <option>₹50,000 – ₹1,00,000</option>
+      <option>Above ₹1,00,000</option>
+    </select><br>
+
+    <textarea id="message" placeholder="Tell us more about your project or expectations" style="width: 100%; height: 80px; padding: 10px; margin: 8px 0 16px 0; border-radius: 6px; border: 1px solid #ccc;"></textarea>
+
+    <!-- Submit Button -->
+    <button onclick="submitForm()" style="background-color: #0a74da; color: white; padding: 12px 20px; border: none; border-radius: 6px; font-weight: bold; width: 100%; cursor: pointer;">Submit Request</button>
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  function openPopup() {
+    document.getElementById("demoPopup").style.display = "flex";
+  }
+
+  function closePopup() {
+    document.getElementById("demoPopup").style.display = "none";
+  }
+
+  function submitForm() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const location = document.getElementById("location").value.trim();
+    const type = document.getElementById("type").value;
+
+    if (!name || !email || !phone || !location || !type) {
+      alert("⚠️ Please fill all required fields marked with *");
+      return;
+    }
+
+    alert("✅ Thank you, " + name + "! Your demo request has been received.");
+    closePopup();
+  }
+</script>
+
+
+  <!-- JavaScript for Modal -->
+  <script>
+    function openVideoModal() {
+      document.getElementById("videoModal").style.display = "block";
+      document.getElementById("demoVideo").src = "https://www.youtube.com/embed/1z0gOpv_B_w"; // Replace with your video
+    }
+
+    function closeVideoModal() {
+      document.getElementById("videoModal").style.display = "none";
+      document.getElementById("demoVideo").src = "";
+    }
+  </script>
+
+  <footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>

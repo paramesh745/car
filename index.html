@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+
+ <!-- Unique Styled Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; font-family: 'Segoe UI', Tahoma, sans-serif; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+
+  <!-- Logo + Brand Name -->
+  <div style="display: flex; align-items: center;">
+    <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+      <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+
+      <div style="margin-left: 10px;">
+        <div style="font-size: 20px; font-weight: 700; color: #333; margin: 0;">HITAISHI</div>
+        <div style="font-size: 18px; font-weight: 700; color: blue;padding-left:30px;">VEHICLE</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Search Bar -->
+  <div style="flex: 1; display: flex; justify-content: center;">
+    <input type="text" placeholder="Search cars, models..." 
+           style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+           onfocus="this.style.borderColor='#1e90ff'" 
+           onblur="this.style.borderColor='#ccc'">
+  </div>
+
+  <!-- Right Side: Language + Login/Register -->
+  <div style="display: flex; align-items: center; gap: 18px;">
+    
+    <!-- Language Selector -->
+    <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;">
+      <option value="en">🌍 English</option>
+      <option value="hi">🌍 हिंदी</option>
+      <option value="te">🌍 తెలుగు</option>
+    </select>
+
+    <!-- Login -->
+    <a href="Register.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+      <img src="finance/ac image.png" alt="Login" style="width: 50px; height: 40px; margin-right: 6px;">
+      Login
+    </a>
+
+    <!-- Register -->
+    <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+      Register
+    </a>
+  </div>
+
+ 
+ 
+
+
+  <!-- Session-based welcome text -->
+  <h2 id="welcome">Loading...</h2>
+
+  <!-- Logout button (hidden by default) -->
+  <button id="logoutBtn" style="display:none;">Logout</button>
+
+  <script>
+    // 🔹 Load session info
+    async function loadSession() {
+      try {
+        const res = await fetch("http://localhost:3000/session");
+        const data = await res.json();
+
+        if (data.loggedIn) {
+          document.getElementById("welcome").innerText =
+            "Welcome, " + data.name + " 🎉";
+          document.getElementById("logoutBtn").style.display = "inline-block";
+        } else {
+          document.getElementById("welcome").innerText = "Welcome, Guest 👋";
+          document.getElementById("logoutBtn").style.display = "none";
+        }
+      } catch (err) {
+        console.error("⚠️ Error fetching session:", err);
+        document.getElementById("welcome").innerText =
+          "⚠️ Could not load session.";
+      }
+    }
+
+    // 🔹 Logout handler
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      try {
+        const res = await fetch("http://localhost:3000/logout");
+        const data = await res.json();
+
+        if (data.success) {
+          alert("✅ " + data.message);
+          window.location.href = "./Register.html"; // redirect to register/login page
+        } else {
+          alert("❌ " + data.message);
+        }
+      } catch (err) {
+        console.error("⚠️ Logout failed:", err);
+        alert("⚠️ Logout failed. Try again.");
+      }
+    });
+
+    // Run on page load
+    loadSession();
+  </script>
+
+
+
+
+    <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+
+
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+
+<!-- JavaScript for Language Change -->
+
+<script>
+  function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+      case 'en':
+        alert("Language changed to English (not really — demo only!)");
+        break;
+      case 'te':
+        alert("భాష తెలుగు కు మార్చబడింది (నకిలీ alert మాత్రమే)");
+        break;
+      case 'hi':
+        alert("भाषा हिंदी में बदल गई (डेमो के लिए)");
+        break;
+      default:
+        alert("Please select a language.");
+    }
+  }
+</script>
+
+
+
+  
+  <!-- Navbar 2: Dropdowns -->
+  <nav style="display: flex; justify-content: center; align-items: center; gap: 25px; padding: 10px 30px; background-color: white; box-shadow: 0px 2px 5px rgba(0,0,0,0.1);">
+  
+    <!-- Reusable Dropdown -->
+    <div style="position: relative; display: inline-block;" 
+    onmouseover="this.querySelector('ul').style.display='flex'" 
+    onmouseout="this.querySelector('ul').style.display='none'">
+
+ <a href="buy.html" style="text-decoration: none; color: black; font-weight: bold; padding: 10px; display: inline-block;">
+  Buy Used Vehicle 
+ </a>
+</div>
+ 
+  <div style="position: relative; display: inline-block;" onmouseover="this.querySelector('ul').style.display='block'" onmouseout="this.querySelector('ul').style.display='none'">
+        <a href="#" style="text-decoration: none; color: black; font-weight: bold; padding: 10px; display: inline-block;">
+            New Vehicles &#x23F7; 
+          </a>
+       
+
+          <ul style="display: none; flex-wrap: wrap; gap: 20px; position: absolute; top: 100%; left: 0; background: white; list-style: none; padding: 20px; margin: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); min-width: 500px; z-index: 1000;">
+   
+            <!-- Personal Vehicles -->
+            <li style="flex: 1 1 45%;">
+              <div style="font-weight: bold; margin-bottom: 10px;color: #1e3a8a;">Personal Vehicles</div>
+         
+              <a href="Carproducts.html" style="display: flex; align-items: center; text-decoration: none; color: black; margin-bottom: 12px;">
+                <img src="finance/car icon image.png" style="width: 34px; height: 30px; margin-right: 10px;">
+              <div>
+                  <div>Car</div>
+                  <small style="color: gray;">Explore latest cars</small>
+                </div>
+              </a>
+         
+              <a href="BikeProducts.html" style="display: flex; align-items: center; text-decoration: none; color: black;">
+                <img src="finance/bike icon image.png" style="width: 34px; height: 30px; margin-right: 10px;">
+                <div>
+                  <div>Bike</div>
+                  <small style="color: gray;">Speed & style combined</small>
+                </div>
+              </a>
+            </li>
+         
+            <!-- Commercial Vehicles -->
+            <li style="flex: 1 1 45%;">
+              <div style="font-weight: bold; margin-bottom: 10px;color: #1e3a8a;">Commercial Vehicles</div>
+         
+              <a href="BusProducts.html" style="display: flex; align-items: center; text-decoration: none; color: black; margin-bottom: 12px;">
+                <img src="finance/bus icon image.png" style="width: 24px; height: 24px; margin-right: 10px;">
+                <div>
+                  <div>Bus</div>
+                  <small style="color: gray;">Passenger transport</small>
+                </div>
+              </a>
+         
+              <a href="TractorProducts.html" style="display: flex; align-items: center; text-decoration: none; color: black; margin-bottom: 12px;">
+                <img src="finance/tractor icon image.png" style="width: 24px; height: 24px; margin-right: 10px;">
+                <div>
+                  <div>Tractor</div>
+                  <small style="color: gray;">Farm-ready machines</small>
+                </div>
+              </a>
+         
+              <a href="truck.html" style="display: flex; align-items: center; text-decoration: none; color: black;">
+                <img src="finance/lorrie icon image.png" style="width: 24px; height: 24px; margin-right: 10px;">
+                <div>
+                  <div>Truck</div>
+                  <small style="color: gray;">Heavy duty transport</small>
+                </div>
+              </a>
+            </li>
+         
+            <!-- Eco Options -->
+            <li style="flex: 1 1 100%; margin-top: 20px;">
+              <div style="font-weight: bold; margin-bottom: 10px;color: #1e3a8a;">Eco Options</div>
+         
+              <a href="CycleProducts.html" style="display: flex; align-items: center; text-decoration: none; color: black;">
+                <img src="finance/cycle icon image.png" style="width: 24px; height: 24px; margin-right: 10px;">
+                <div>
+                  <div>Cycle</div>
+                  <small style="color: gray;">Eco-friendly rides</small>
+                </div>
+              </a>
+            </li>
+         
+          </ul>
+         </div>
+
+  
+    <!-- Buy Used Vehicles -->
+    <div style="position: relative; display: inline-block;" onmouseover="this.querySelector('ul').style.display='block'" onmouseout="this.querySelector('ul').style.display='none'">
+        <a href="Sellvehicle.html" style="text-decoration: none; color: black; font-weight: bold; padding: 10px; display: inline-block;">
+          Sell Vehicles 
+          </a>
+      
+    </div>
+  
+    <!-- Car Finance -->
+    <div>
+      <a href="Finance.html" style="text-decoration: none; color: black; font-weight: bold; padding: 10px; display: inline-block;"> Finance</a>
+    </div>
+
+        <!-- Car Finance -->
+    <div>
+      <a href="dealer.html" style="text-decoration: none; color: black; font-weight: bold; padding: 10px; display: inline-block;"> Dealer</a>
+    </div>
+  
+    <!-- Car Services -->
+    <div>
+      <a href="service.html" style="text-decoration: none; color: black; font-weight: bold; padding: 10px; display: inline-block;"> Services</a>
+    </div>
+  
+  </nav>
+
+  
+    <!-- Body Section with Image -->
+    <div style="position: relative; display: flex; justify-content: center; text-align: center; margin-top: 10px;">
+        <img src="finance/image456.jpg" alt="Sample Image" style="width: 1340px; height: 500px; border-radius: 0px;">
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5);"></div>
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center;">
+            <h1 style="margin: 0; font-size: 24px;">Welcome To Hitaishi Vehicle</h1>
+            <h2 style="margin: 0; font-size: 24px;">Better drives,</h2>
+            <h2 style="margin: 0; font-size: 24px;">Better lives</h2>
+        </div>
+    </div>
+
+    <body style="text-align: center; font-family: Arial, sans-serif;">
+  <div style="display: flex; justify-content: center; flex-wrap: nowrap; gap: 20px; padding: 20px;">
+
+    <div>
+      <img src="finance/persnal loan image.png" alt="Personal Loan" style="max-width: 100px; height: auto;">
+      <p style="font-size: 14px; font-weight: 600; margin-top: 8px;">
+        <a href="personal loan.html" style="text-decoration: none; color: black;">Personal <br> loan</a>
+      </p>
+    </div>
+
+    <div>
+      <img src="finance/vehical loan.png" alt="Vehicle Loan" style="max-width: 100px; height: auto;">
+      <p style="font-size: 14px; font-weight: 600; margin-top: 8px;">
+        <a href="VehicleLoan.html" style="text-decoration: none; color: black;">Vehicle <br> loan</a>
+      </p>
+    </div>
+
+    <div>
+      <img src="finance/Get vehicle cheked image.png" alt="Get Vehicle Checked" style="max-width: 100px; height: auto;">
+      <p style="font-size: 14px; font-weight: 600; margin-top: 8px;">
+        <a href="GetVehicleChecked.html" style="text-decoration: none; color: black;">Get Vehicle <br> Checked</a>
+      </p>
+    </div>
+
+    <div>
+      <img src="finance/pay chalan image.png" alt="Pay Challan" style="max-width: 100px; height: auto;">
+      <p style="font-size: 14px; font-weight: 600; margin-top: 8px;">
+        <a href="PayChallan.html" style="text-decoration: none; color: black;">Pay <br> Challan</a>
+      </p>
+    </div>
+
+    <div>
+      <img src="finance/RTO Check image.png" alt="RTO Check" style="max-width: 100px; height: auto;">
+      <p style="font-size: 14px; font-weight: 600; margin-top: 8px;">
+        <a href="RTOCheck.html" style="text-decoration: none; color: black;">RTO Check</a>
+      </p>
+    </div>
+
+    <div>
+      <img src="finance/p image 5.png" alt="Vehicle History" style="max-width: 100px; height: auto;">
+      <p style="font-size: 14px; font-weight: 600; margin-top: 8px;">
+        <a href="VehicleHistory.html" style="text-decoration: none; color: black;">Vehicle <br> history</a>
+      </p>
+    </div>
+
+    <div>
+      <img src="finance/scrap vehical image.png" alt="Scrap Vehicle" style="max-width: 100px; height: auto;">
+      <p style="font-size: 14px; font-weight: 600; margin-top: 8px;">
+        <a href="ScrapVehicle.html" style="text-decoration: none; color: black;">Scrap Vehicle</a>
+      </p>
+    </div>
+  </div>
+
+
+  <div style="position: relative; display: inline-block; text-align: center; margin: 20px;">
+    <img src="finance/drive background image.jpeg" alt="Sample Image" style="width: 1100px; height: 200px; border-radius: 20px; object-fit: cover;">
+    
+    <!-- Dark overlay -->
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); border-radius: 20px;"></div>
+
+    <!-- Text overlay -->
+    <div id="textOverlay" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-align: center; opacity: 0; transition: opacity 0.5s ease-in-out;">
+        <h1 style="margin: 0; color: #ff4500; font-size: 28px;">Drive with Confidence</h1>
+        <h2 style="margin: 0; font-size: 22px;">Exclusive Online Deals</h2>
+        <h2 style="margin: 0; font-size: 18px;">Enjoy daily savings, offers, and <br> limited-time promotions</h2>
+    </div>
+</div>
+
+<!-- JavaScript to reveal the text -->
+<script>
+    window.addEventListener('load', () => {
+        document.getElementById('textOverlay').style.opacity = '1';
+    });
+</script>
+
+
+
+<h1 style="color: #2c3e50; font-weight: 800; text-align: left;padding-left: 20px;  font-size: 32px;">Automobile Center</h1>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 900px; margin: auto;">
+
+    <!-- Car -->
+    <div style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 150px;">
+        <a href="Carproducts.html" style="text-decoration: none;">
+            <img src="finance/Automobile Center car image.jpg" alt="Car" style="width: 100px; height: 70px; object-fit: contain; border-radius: 50%;">
+            <p style="margin-top: 10px; font-size: 16px; color: #333;">Car</p>
+        </a>
+    </div>
+
+    <!-- Bike -->
+    <div style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 150px;">
+        <a href="BikeProducts.html" style="text-decoration: none;">
+            <img src="finance/Automobile Center bike image.jpeg" alt="Bike" style="width: 120px; height: 70px; object-fit: contain; border-radius: 50%;">
+            <p style="margin-top: 10px; font-size: 16px; color: #333;">Bike</p>
+        </a>
+    </div>
+
+    <!-- Bus -->
+    <div style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 150px;">
+        <a href="BusProducts.html" style="text-decoration: none;">
+            <img src="finance/Automobile Center bus image.jpeg" alt="Bus" style="width: 100px; height: 70px; object-fit: contain; border-radius: 50%;">
+            <p style="margin-top: 10px; font-size: 16px; color: #333;">Bus</p>
+        </a>
+    </div>
+
+    <!-- Tractor -->
+    <div style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 150px;">
+        <a href="TractorProducts.html" style="text-decoration: none;">
+            <img src="finance/Automobile Center tractor image.jpeg" alt="Tractor" style="width: 100px; height: 70px; object-fit: contain; border-radius: 50%;">
+            <p style="margin-top: 10px; font-size: 16px; color: #333;">Tractor</p>
+        </a>
+    </div>
+
+    <!-- Lorrie -->
+    <div style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 150px;">
+        <a href="truck.html" style="text-decoration: none;">
+            <img src="finance/Automobile Center lorrie image.jpeg" alt="Lorrie" style="width: 100px; height: 70px; object-fit: contain; border-radius: 50%;">
+            <p style="margin-top: 10px; font-size: 16px; color: #333;">Truck</p>
+        </a>
+    </div>
+
+    <!-- Cycle -->
+    <div style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 150px;">
+        <a href="CycleProducts.html" style="text-decoration: none;">
+            <img src="finance/Automobile Center cycle image.jpeg" alt="Cycle" style="width: 100px; height: 70px; object-fit: contain; border-radius: 50%;">
+            <p style="margin-top: 10px; font-size: 16px; color: #333;">Bicycle</p>
+        </a>
+    </div>
+</div>
+
+<!-- Optional JS Hover Effect -->
+<script>
+    document.querySelectorAll("img").forEach(img => {
+        img.addEventListener("mouseover", () => {
+            img.style.transform = "scale(1.1)";
+            img.style.transition = "transform 0.3s ease";
+        });
+        img.addEventListener("mouseout", () => {
+            img.style.transform = "scale(1)";
+        });
+    });
+</script>
+
+
+
+    <h1 style="color: #2c3e50; font-weight: 800; text-align: left; padding-left: 20px; font-size: 32px;">Shop By Brand</h1>
+    <div style="margin: 20px 0; text-align: center;">
+        <button style="background-color: #1e88e5; color: #fff; padding: 10px 20px; border: none; border-radius: 20px; margin: 0 10px; cursor: pointer;" onclick="showBrands('car')">Car</button>
+        <button style="background-color: #e0e0e0; color: #333; padding: 10px 20px; border: none; border-radius: 20px; margin: 0 10px; cursor: pointer;" onclick="showBrands('bike')">Bike</button>
+        <button style="background-color: #e0e0e0; color: #333; padding: 10px 20px; border: none; border-radius: 20px; margin: 0 10px; cursor: pointer;" onclick="showBrands('bus')">Bus</button>
+        <button style="background-color: #e0e0e0; color: #333; padding: 10px 20px; border: none; border-radius: 20px; margin: 0 10px; cursor: pointer;" onclick="showBrands('tractor')">Tractor</button>
+        <button style="background-color: #e0e0e0; color: #333; padding: 10px 20px; border: none; border-radius: 20px; margin: 0 10px; cursor: pointer;" onclick="showBrands('lorrie')">Truck</button>
+        <button style="background-color: #e0e0e0; color: #333; padding: 10px 20px; border: none; border-radius: 20px; margin: 0 10px; cursor: pointer;" onclick="showBrands('cycle')">Cycle</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; max-width: 1000px; margin: 20px auto;" id="brandGrid">
+        <!-- Car Brands (15) -->
+        <div style="text-align: center; padding: 10px; display: block; position: relative;" data-category="car">
+            <img src="finance/Suzuki logo.png" alt="Suzuki" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Suzuki</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: block; position: relative;" data-category="car">
+            <img src="finance/Hyundai logo.png" alt="Hyundai" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Hyundai</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: block; position: relative;" data-category="car">
+            <img src="finance/Toyota logo.png" alt="Toyota" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Toyota</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: block; position: relative;" data-category="car">
+            <img src="finance/Mahindra logo.jpeg" alt="Mahindra" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Mahindra</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: block; position: relative;" data-category="car">
+            <img src="finance/Tata logo.png" alt="Tata" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Tata</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/Honda logo.png" alt="Honda" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Honda</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/Mercedes logo.jpeg" alt="Mercedes" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Mercedes</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/Ford logo.png" alt="Ford" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Ford</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/BMW logo.png" alt="BMW" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">BMW</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/Volkswagen logo.png" alt="Volkswagen" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Volkswagen</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/Audi logo.png" alt="Audi" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Audi</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/Renault logo.png" alt="Renault" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Renault</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/Skoda logo.png" alt="Skoda" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Skoda</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/Kia logo.png" alt="Kia" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Kia</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="car">
+            <img src="finance/MG logo.png" alt="MG" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">MG</span>
+        </div>
+        <!-- Bike Brands (15) -->
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Yamaha logo.png" alt="Yamaha" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Yamaha</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Hero logo.png" alt="Hero" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Hero</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Bajaj logo.png" alt="Bajaj" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Bajaj</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Royal Enfield logo.png" alt="Royal Enfield" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Royal Enfield</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/TVS logo.png" alt="TVS" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">TVS</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/KTM logo.png" alt="KTM" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">KTM</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Suzuki Bike logo.png" alt="Suzuki Bike" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Suzuki Bike</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Honda Bike logo.png" alt="Honda Bike" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Honda Bike</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Ducati logo.png" alt="Ducati" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Ducati</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Harley Davidson logo.png" alt="Harley Davidson" style="width: 80px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Harley Davidson</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/BMW Bike logo.png" alt="BMW Bike" style="width: 80px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">BMW Bike</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Triumph logo.png" alt="Triumph" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Triumph</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Jawa logo.png" alt="Jawa" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Jawa</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Benelli logo.jpeg" alt="Benelli" style="width: 80px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Benelli</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bike">
+            <img src="finance/Vespa logo.png" alt="Vespa" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Vespa</span>
+        </div>
+        <!-- Bus Brands (15) -->
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Tata logo.png" alt="Tata Motors" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Tata Motors</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Ashok Leyland logo.png" alt="Ashok Leyland" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Ashok Leyland</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Volvo logo.jpeg" alt="Volvo" style="width: 70px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Volvo</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Eicher logo.png" alt="Eicher" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Eicher</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Scania logo.png" alt="Scania" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Scania</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Mercedes Bus logo.png" alt="Mercedes Bus" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Mercedes Bus</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/MAN logo.png" alt="MAN" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">MAN</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Isuzu logo.png" alt="Isuzu" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Isuzu</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/BharatBenz Bus logo.jpeg" alt="BharatBenz Bus" style="width: 80px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">BharatBenz Bus</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Force Motors logo.png" alt="Force Motors" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Force Motors</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Swaraj Mazda logo.png" alt="Swaraj Mazda" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Swaraj Mazda</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Hino logo.png" alt="Hino" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Hino</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Daimler logo.png" alt="Daimler" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Daimler</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/King Long logo.png" alt="King Long" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">King Long</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="bus">
+            <img src="finance/Yutong logo.png" alt="Yutong" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Yutong</span>
+        </div>
+        <!-- Tractor Brands (15) -->
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/John Deere logo.png" alt="John Deere" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">John Deere</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Mahindra logo.jpeg" alt="Mahindra Tractor" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Mahindra Tractor</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Sonalika logo.png" alt="Sonalika" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Sonalika</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Escorts logo.png" alt="Escorts" style="width: 60px; height: 80px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Escorts</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/New Holland logo.jpeg" alt="New Holland" style="width: 80px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">New Holland</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Kubota logo.png" alt="Kubota" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Kubota</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Massey Ferguson logo.jpeg" alt="Massey Ferguson" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Massey Ferguson</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Swaraj logo.png" alt="Swaraj" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Swaraj</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Eicher Tractor logo.png" alt="Eicher Tractor" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Eicher Tractor</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/TIFE logo.png" alt="TIFE" style="width: 60px; height: 70px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">TIFE</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Indo Farm logo.png" alt="Indo Farm" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Indo Farm</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Preet logo.jpeg" alt="Preet" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Preet</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/Captain logo.png" alt="Captain" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Captain</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/ACE logo.png" alt="ACE" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">ACE</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="tractor">
+            <img src="finance/VST logo.jpeg" alt="VST" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">VST</span>
+        </div>
+        <!-- Lorrie Brands (15) -->
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Tata logo.png" alt="Tata Lorrie" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Tata Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Ashok Leyland logo.png" alt="Ashok Leyland Lorrie" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Ashok Leyland Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/BharatBenz Bus logo.jpeg" alt="BharatBenz" style="width: 80px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">BharatBenz</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Eicher logo.png" alt="Eicher Lorrie" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Eicher Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Volvo logo.jpeg" alt="Volvo Lorrie" style="width: 80px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Volvo Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Scania Lorrie logo.jpeg" alt="Scania Lorrie" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Scania Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/MAN logo.png" alt="MAN Lorrie" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">MAN Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Isuzu Lorrie logo.png" alt="Isuzu Lorrie" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Isuzu Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Tatra logo.png" alt="Tatra" style="width: 80px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Tatra</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Hino Lorrie logo.png" alt="Hino Lorrie" style="width: 80px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Hino Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Kamaz logo.png" alt="Kamaz" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Kamaz</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Iveco logo.png" alt="Iveco" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Iveco</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Force Lorrie logo.png" alt="Force Lorrie" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Force Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/Mahindra logo.jpeg" alt="Mahindra Lorrie" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Mahindra Lorrie</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="lorrie">
+            <img src="finance/SML Isuzu logo.png" alt="SML Isuzu" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">SML Isuzu</span>
+        </div>
+        <!-- Cycle Brands (15) -->
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Hero Cycle logo.png" alt="Hero Cycle" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Hero Cycle</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Atlas logo.jpeg" alt="Atlas" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Atlas</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Avon logo.png" alt="Avon" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Avon</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Firefox logo.jpeg" alt="Firefox" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Firefox</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Hercules logo.png" alt="Hercules" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Hercules</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/BSA logo.png" alt="BSA" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">BSA</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Trek logo.jpeg" alt="Trek" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Trek</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Giant logo.png" alt="Giant" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Giant</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Specialized logo.png" alt="Specialized" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Specialized</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Scott logo.png" alt="Scott" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Scott</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Cannondale logo.png" alt="Cannondale" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Cannondale</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Bianchi logo.png" alt="Bianchi" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Bianchi</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Montra logo.png" alt="Montra" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Montra</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Merida logo.png" alt="Merida" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Merida</span>
+        </div>
+        <div style="text-align: center; padding: 10px; display: none; position: relative;" data-category="cycle">
+            <img src="finance/Decathlon logo.png" alt="Decathlon" style="width: 100px; height: 100px; object-fit: contain; cursor: pointer;">
+            <span style="display: none; position: absolute; bottom: 110px; left: 50%; transform: translateX(-50%); background-color: #2c3e50; color: #fff; padding: 5px 10px; border-radius: 5px; font-size: 12px; white-space: nowrap; z-index: 100;" class="tooltip">Decathlon</span>
+        </div>
+    </div>
+    <script>
+        function showBrands(category) {
+            const brandGrid = document.getElementById('brandGrid');
+            const brandItems = document.querySelectorAll('#brandGrid > div');
+            const buttons = document.querySelectorAll('button');
+
+            // Reset button styles
+            buttons.forEach(button => {
+                button.style.backgroundColor = '#e0e0e0';
+                button.style.color = '#333';
+            });
+            const activeButton = document.querySelector(`button[onclick="showBrands('${category}')"]`);
+            activeButton.style.backgroundColor = '#1e88e5';
+            activeButton.style.color = '#fff';
+
+            // Show up to 15 brands for the selected category
+            let count = 0;
+            brandItems.forEach(item => {
+                item.style.display = item.getAttribute('data-category') === category && count < 15 ? 'block' : 'none';
+                if (item.getAttribute('data-category') === category) count++;
+            });
+        }
+
+        // Add hover event listeners to images
+        document.querySelectorAll('#brandGrid img').forEach(img => {
+            img.addEventListener('mouseover', function() {
+                const tooltip = this.nextElementSibling;
+                tooltip.style.display = 'block';
+            });
+            img.addEventListener('mouseout', function() {
+                const tooltip = this.nextElementSibling;
+                tooltip.style.display = 'none';
+            });
+        });
+
+        // Initialize with car category
+        showBrands('car');
+    </script>
+
+
+         
+  <section style="max-width: 1400px; margin: auto; text-align: left; padding: 30px; background:white;">
+  <h1 style="font-size: 36px; color: #2c3e50; font-weight: 800; margin-bottom: 30px; letter-spacing: -0.5px;">Our Premium Services</h1>
+
+  <div style="display: flex; align-items: center; gap: 20px; justify-content: center; position: relative;">
+    <!-- Left Arrow -->
+    <span id="scroll-left" style="font-size: 28px; cursor: pointer; color: #2c3e50; transition: all 0.3s; padding: 12px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" onmouseover="this.style.background='#e0e0e0';this.style.color='#1a252f';" onmouseout="this.style.background='#ffffff';this.style.color='#2c3e50';">←</span>
+
+    <!-- Scrollable Cards Container -->
+    <div style="position: relative; width: 100%; max-width: 1300px; overflow: hidden;">
+      <div id="scroll-container" style="display: flex; overflow-x: scroll; scroll-behavior: smooth; white-space: nowrap; gap: 20px; padding: 20px 0; scrollbar-width: none; -ms-overflow-style: none;">
+        <!-- Hide scrollbar for Webkit browsers -->
+        <style>
+          #scroll-container::-webkit-scrollbar { display: none; }
+        </style>
+
+        <!-- Card 1 -->
+        <div class="card" style="min-width: 290px; height: 350px; background: linear-gradient(145deg, #a1c4fd, #c2e9fb); border-radius: 12px; padding: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: transform 0.4s ease;" onmouseover="this.style.transform='rotateY(10deg) scale(1.02)';" onmouseout="this.style.transform='rotateY(0deg) scale(1)';">
+          <img src="finance/7 image 2.jpeg" alt="Loans" style="width: 100%; height: 180px; border-radius: 10px; object-fit: cover;">
+          <p style="margin-top: 10px; font-size: 16px; font-weight: 700; text-align: left; color: #2c3e50; text-transform: uppercase;">Loans</p>
+          <h3 style="color: #2c3e50; font-size: 18px; margin: 6px 0; text-align: left;">Empower Your Dreams<br>with Personal Loans</h3>
+          <ul style="list-style: none; padding: 0; margin-top: 6px; text-align: left; font-size: 13px; color: #34495e;">
+            <li>✔️ Attractive Rates</li>
+            <li>✔️ Quick Disbursal</li>
+            <li>✔️ Up to ₹10 Lakhs</li>
+          </ul>
+          <a href="Loanapplication.html" style="text-decoration: none;">
+            <button style="margin-top: 8px; background: #2c3e50; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; transition: background 0.3s;" onmouseover="this.style.background='#34495e'" onmouseout="this.style.background='#2c3e50'">Apply Now</button>
+          </a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card" style="min-width: 290px; height: 350px; background: linear-gradient(145deg, #d4fc79, #96e6a1); border-radius: 12px; padding: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: transform 0.4s ease;" onmouseover="this.style.transform='rotateY(10deg) scale(1.02)';" onmouseout="this.style.transform='rotateY(0deg) scale(1)';">
+          <img src="finance/7 image 3.jpeg" alt="Credit Cards" style="width: 100%; height: 180px; border-radius: 10px; object-fit: cover;">
+          <p style="margin-top: 10px; font-size: 16px; font-weight: 700; text-align: left; color: #2c3e50; text-transform: uppercase;">Credit Cards</p>
+          <h3 style="color: #2c3e50; font-size: 18px; margin: 6px 0; text-align: left;">Discover Your Ideal<br>Credit Card</h3>
+          <ul style="list-style: none; padding: 0; margin-top: 6px; text-align: left; font-size: 13px; color: #34495e;">
+            <li>✔️ 30+ Card Options</li>
+            <li>✔️ Easy Application</li>
+            <li>✔️ Clear Terms</li>
+          </ul>
+          <a href="Creditcards.html" style="text-decoration: none;">
+            <button style="margin-top: 8px; background: #2c3e50; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; transition: background 0.3s;" onmouseover="this.style.background='#34495e'" onmouseout="this.style.background='#2c3e50'">Apply Now</button>
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card" style="min-width: 290px; height: 350px; background: linear-gradient(145deg, #f6d365, #fda085); border-radius: 12px; padding: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: transform 0.4s ease;" onmouseover="this.style.transform='rotateY(10deg) scale(1.02)';" onmouseout="this.style.transform='rotateY(0deg) scale(1)';">
+          <img src="finance/7 image 4.webp" alt="Sell" style="width: 100%; height: 180px; border-radius: 10px; object-fit: cover;">
+          <p style="margin-top: 10px; font-size: 16px; font-weight: 700; text-align: left; color: #2c3e50; text-transform: uppercase;">Sell</p>
+          <h3 style="color: #2c3e50; font-size: 18px; margin: 6px 0; text-align: left;">Sell Your Vehicle<br>Seamlessly</h3>
+          <ul style="list-style: none; padding: 0; margin-top: 6px; text-align: left; font-size: 13px; color: #34495e;">
+            <li>✔️ Top Market Rates</li>
+            <li>✔️ Fast Payment</li>
+            <li>✔️ Simple Process</li>
+          </ul>
+          <a href="Sell.html" style="text-decoration: none;">
+            <button style="margin-top: 8px; background: #2c3e50; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; transition: background 0.3s;" onmouseover="this.style.background='#34495e'" onmouseout="this.style.background='#2c3e50'">Apply Now</button>
+          </a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card" style="min-width: 290px; height: 350px; background: linear-gradient(145deg, #84fab0, #8fd3f4); border-radius: 12px; padding: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: transform 0.4s ease;" onmouseover="this.style.transform='rotateY(10deg) scale(1.02)';" onmouseout="this.style.transform='rotateY(0deg) scale(1)';">
+          <img src="finance/7 image 5.webp" alt="Finance" style="width: 100%; height: 180px; border-radius: 10px; object-fit: cover;">
+          <p style="margin-top: 10px; font-size: 16px; font-weight: 700; text-align: left; color: #2c3e50; text-transform: uppercase;">Finance</p>
+          <h3 style="color: #2c3e50; font-size: 18px; margin: 6px 0; text-align: left;">Finance Your Dream<br>Vehicle Today</h3>
+          <ul style="list-style: none; padding: 0; margin-top: 6px; text-align: left; font-size: 13px; color: #34495e;">
+            <li>✔️ Up to 7-Year Tenure</li>
+            <li>✔️ No Down Payment</li>
+            <li>✔️ Flexible EMIs</li>
+          </ul>
+          <a href="Financecheck.html" style="text-decoration: none;">
+            <button style="margin-top: 8px; background: #2c3e50; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; transition: background 0.3s;" onmouseover="this.style.background='#34495e'" onmouseout="this.style.background='#2c3e50'">Check Eligibility</button>
+          </a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card" style="min-width: 290px; height: 350px; background: linear-gradient(145deg, #ff9a9e, #fad0c4); border-radius: 12px; padding: 15px; box-shadow: 0 6px 15px rgba(0,0,0,0.1); transition: transform 0.4s ease;" onmouseover="this.style.transform='rotateY(10deg) scale(1.02)';" onmouseout="this.style.transform='rotateY(0deg) scale(1)';">
+          <img src="finance/7 image 6.webp" alt="Autopilot" style="width: 100%; height: 180px; border-radius: 10px; object-fit: cover;">
+          <p style="margin-top: 10px; font-size: 16px; font-weight: 700; text-align: left; color: #2c3e50; text-transform: uppercase;">Autopilot</p>
+          <h3 style="color: #2c3e50; font-size: 18px; margin: 6px 0; text-align: left;">Hire Expert Drivers<br>for Your Journey</h3>
+          <ul style="list-style: none; padding: 0; margin-top: 6px; text-align: left; font-size: 13px; color: #34495e;">
+            <li>✔️ Swift ETA</li>
+            <li>✔️ Skilled Drivers</li>
+            <li>✔️ Safe & Reliable</li>
+          </ul>
+          <a href="Autopilot.html" style="text-decoration: none;">
+            <button style="margin-top: 8px; background: #2c3e50; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; transition: background 0.3s;" onmouseover="this.style.background='#34495e'" onmouseout="this.style.background='#2c3e50'">Hire a Driver</button>
+          </a>
+        </div>
+      </div>
+      <!-- Dot Navigation -->
+      <div id="dot-nav" style="display: flex; justify-content: center; gap: 8px; margin-top: 15px;">
+        <span class="dot" data-index="0" style="width: 10px; height: 10px; background: #2c3e50; border-radius: 50%; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.background='#34495e';" onmouseout="this.style.background='#2c3e50';"></span>
+        <span class="dot" data-index="1" style="width: 10px; height: 10px; background: #bdc3c7; border-radius: 50%; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.background='#34495e';" onmouseout="this.style.background='#bdc3c7';"></span>
+        <span class="dot" data-index="2" style="width: 10px; height: 10px; background: #bdc3c7; border-radius: 50%; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.background='#34495e';" onmouseout="this.style.background='#bdc3c7';"></span>
+        <span class="dot" data-index="3" style="width: 10px; height: 10px; background: #bdc3c7; border-radius: 50%; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.background='#34495e';" onmouseout="this.style.background='#bdc3c7';"></span>
+        <span class="dot" data-index="4" style="width: 10px; height: 10px; background: #bdc3c7; border-radius: 50%; cursor: pointer; transition: background 0.3s;" onmouseover="this.style.background='#34495e';" onmouseout="this.style.background='#bdc3c7';"></span>
+      </div>
+    </div>
+
+    <!-- Right Arrow -->
+    <span id="scroll-right" style="font-size: 28px; cursor: pointer; color: #2c3e50; transition: all 0.3s; padding: 12px; border-radius: 50%; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" onmouseover="this.style.background='#e0e0e0';this.style.color='#1a252f';" onmouseout="this.style.background='#ffffff';this.style.color='#2c3e50';">→</span>
+  </div>
+</section>
+
+<!-- JavaScript for Scrolling and Dot Navigation -->
+<script>
+  const scrollContainer = document.getElementById('scroll-container');
+  const dots = document.querySelectorAll('.dot');
+  const scrollAmount = 310;
+
+  // Update active dot based on scroll position
+  function updateActiveDot() {
+    const cardWidth = 310; // Card width + gap
+    const scrollPosition = scrollContainer.scrollLeft;
+    const activeIndex = Math.round(scrollPosition / cardWidth);
+    dots.forEach((dot, index) => {
+      dot.style.background = index === activeIndex ? '#2c3e50' : '#bdc3c7';
+    });
+  }
+
+  // Scroll left
+  document.getElementById('scroll-left').addEventListener('click', () => {
+    scrollContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+  });
+
+  // Scroll right
+  document.getElementById('scroll-right').addEventListener('click', () => {
+    scrollContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+  });
+
+  // Dot click navigation
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const index = parseInt(dot.getAttribute('data-index'));
+      scrollContainer.scrollTo({ left: index * 310, behavior: 'smooth' });
+    });
+  });
+
+  // Update dot navigation on scroll
+  scrollContainer.addEventListener('scroll', updateActiveDot);
+
+  // Initial dot update
+  updateActiveDot();
+</script>
+          
+          
+      
+      <h1 style="font-size: 32px; color: #2c3e50; font-weight: 800; text-align: left;padding-left: 20px;  margin-top: 20px;margin: 50px 0; text-transform: uppercase;">
+        Vehicles by Category
+    </h1>
+
+  <!-- Filter Buttons -->
+<div style="display: flex; justify-content: center; gap: 20px; margin-top: 20px;">
+  <button onclick="toggleSection('bodyType')" style="padding: 10px 80px; background: #4B0082; color: white; border: none; border-radius: 8px; cursor: pointer;">Body Type</button>
+  <button onclick="toggleSection('carBudget')" style="padding: 10px 80px; background: #4B0082; color: white; border: none; border-radius: 8px; cursor: pointer;">Vehicles Budget</button>
+  <button onclick="toggleSection('fuelType')" style="padding: 10px 80px; background: #4B0082; color: white; border: none; border-radius: 8px; cursor: pointer;">Fuel Type</button>
+</div>
+
+<!-- Body Type Section -->
+<div id="bodyType" style="display: none; text-align: center; margin-top: 20px;">
+  <h3 style="color:#4B0082;">Select Body Type</h3>
+  <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+      <!-- Add more body types -->
+      <div style="text-align: center; cursor: pointer;">
+          <img src="finance/sedan image 1.jpeg" alt="Sedan" style="border-radius: 5px;width: 150px;">
+          <p>Sedan</p>
+      </div>
+      <div style="text-align: center; cursor: pointer;">
+          <img src="finance/suv image 1.jpeg" alt="SUV" style="border-radius: 5px;width: 150px;">
+          <p>SUV</p>
+      </div>
+      <div style="text-align: center; cursor: pointer;">
+          <img src="finance/Hatchbac image 1.jpeg" alt="Hatchback" style="border-radius: 5px;width: 150px;">
+          <p>Hatchback</p>
+      </div>
+      <div style="text-align: center; cursor: pointer;">
+          <img src="finance/MUV image.jpeg" alt="MUV" style="border-radius: 5px;width: 150px;">
+          <p>MUV</p>
+      </div>
+  </div>
+</div>
+
+<!-- Car Budget Section -->
+<div id="carBudget" style="display: none; text-align: center; margin-top: 20px;">
+  <h3 style="color:#4B0082;">Select Your Budget</h3>
+  <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+      <div style="width: 120px; padding: 15px; background: #e0e0e0; border-radius: 8px; font-weight: bold; cursor: pointer;">Under ₹5 Lakh</div>
+      <div style="width: 120px; padding: 15px; background: #e0e0e0; border-radius: 8px; font-weight: bold; cursor: pointer;">₹5L - ₹8L</div>
+      <div style="width: 120px; padding: 15px; background: #e0e0e0; border-radius: 8px; font-weight: bold; cursor: pointer;">₹8L - ₹12L</div>
+      <div style="width: 120px; padding: 15px; background: #e0e0e0; border-radius: 8px; font-weight: bold; cursor: pointer;">₹12L - ₹20L</div>
+      <div style="width: 120px; padding: 15px; background: #e0e0e0; border-radius: 8px; font-weight: bold; cursor: pointer;">₹20L - ₹35L</div>
+      <div style="width: 120px; padding: 15px; background: #e0e0e0; border-radius: 8px; font-weight: bold; cursor: pointer;">₹35L - ₹50L</div>
+      <div style="width: 120px; padding: 15px; background: #e0e0e0; border-radius: 8px; font-weight: bold; cursor: pointer;">Above ₹50L</div>
+  </div>
+</div>
+
+<!-- Fuel Type Section -->
+<div id="fuelType" style="display: none; text-align: center; margin-top: 20px;">
+  <h3 style="color:#4B0082;">Choose Fuel Type</h3>
+  <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; font-size: 18px;">
+      <div style="cursor: pointer;">⛽ <strong>Petrol</strong><br><span style="font-size: 14px;">Standard engine, good for city drives</span></div>
+      <div style="cursor: pointer;">⚙ <strong>Diesel</strong><br><span style="font-size: 14px;">Fuel-efficient for long distances</span></div>
+      <div style="cursor: pointer;">⚡ <strong>Electric</strong><br><span style="font-size: 14px;">Zero-emission and silent</span></div>
+  </div>
+</div>
+
+<!-- Toggle Sections Script -->
+<script>
+  function toggleSection(sectionId) {
+      let sections = ['bodyType', 'carBudget', 'fuelType'];
+      sections.forEach(id => {
+          document.getElementById(id).style.display = (id === sectionId && document.getElementById(id).style.display === 'none') ? 'block' : 'none';
+      });
+  }
+</script>
+
+
+
+  <!-- Section Heading -->
+  <div style="text-align:left; margin-bottom: 40px;">
+    <h2 style="font-size: 28px; margin: 70px 0;padding-left: 20px; color: #2c3e50; font-weight: 800;">
+      <span style=" padding-bottom: 5px;">4 Easy Steps</span> to Buy Your Dream Vehicle
+    </h2>
+  </div>
+
+  <!-- Steps Container -->
+  <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; max-width: 1200px; margin: auto;">
+
+    <!-- Step 1 -->
+    <div style="flex: 1 1 220px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow: hidden; text-align: center;">
+      <img src="finance/Create A Requirement image.jpg" alt="Step 1" style="width: 100%; height: auto;">
+      <div style="padding: 20px;">
+        <div style="width: 30px; height: 30px; background: #e0f7fa; color: #007bff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;">1</div>
+        <h3 style="font-size: 16px; margin: 10px 0; color: #222;">Create A Requirement</h3>
+        <p style="font-size: 14px; color: #666;">Share a detailed requirement for your vehicle</p>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div style="flex: 1 1 220px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow: hidden; text-align: center;">
+      <img src="finance/Compare & Reserve image.jpg" alt="Step 2" style="width: 100%; height: auto;">
+      <div style="padding: 20px;">
+        <div style="width: 30px; height: 30px; background: #e0f7fa; color: #007bff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;">2</div>
+        <h3 style="font-size: 16px; margin: 10px 0; color: #222;">Compare & Reserve</h3>
+        <p style="font-size: 14px; color: #666;">Compare your matches & request to reserve up to 5 vehicles</p>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div style="flex: 1 1 220px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow: hidden; text-align: center;">
+      <img src="finance/Pay & Book image.jpg" alt="Step 3" style="width: 100%; height: auto;">
+      <div style="padding: 20px;">
+        <div style="width: 30px; height: 30px; background: #e0f7fa; color: #007bff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;">3</div>
+        <h3 style="font-size: 16px; margin: 10px 0; color: #222;">Pay & Book</h3>
+        <p style="font-size: 14px; color: #666;">Pay the token amount for your reserved vehicle</p>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div style="flex: 1 1 220px; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); overflow: hidden; text-align: center;">
+      <img src="finance/Certification & Delivery image.jpeg" alt="Step 4" style="width: 100%; height: auto;">
+      <div style="padding: 20px;">
+        <div style="width: 30px; height: 30px; background: #e0f7fa; color: #007bff; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px;">4</div>
+        <h3 style="font-size: 16px; margin: 10px 0; color: #222;">Certification & Delivery</h3>
+        <p style="font-size: 14px; color: #666;">Receive your inspection report and accept the delivery of your vehicle</p>
+      </div>
+    </div>
+
+  </div>
+
+
+
+
+
+ <h1 style="font-size: 36px; color: #2c3e50; font-weight: 800; text-align: left;padding-left: 20px;margin: 70px 0; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);">
+  10 Lakh+ Happy Drive Stories
+</h1>
+
+  <div style="position: relative; display: flex; justify-content: center; align-items: center;">
+
+    <span style="font-size: 24px;">&#x23F4;</span> <!-- ⏴ -->
+
+      <div id="scrollContainer" style="width: 80%; overflow-x: auto; white-space: nowrap; padding-left: 90px; padding-bottom: 10px; scrollbar-width: none; -ms-overflow-style: none;" onmouseover="stopAutoScroll()" onmouseout="startAutoScroll()">
+          <div style="display: flex; gap: 15px; min-width: max-content;">
+            <div style="display: inline-block; width: 200px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center; position: relative;">
+              <!-- Right-side upper logo -->
+              <img src="finance/logo.jpg" alt="Logo" style="position: absolute; top: 20px; right: 10px; width: 70px; height: 30px; object-fit: contain;">
+              
+              <img src="finance/6 image 6.jpg" alt="Image 1" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+              <p>Exchanged my car on <br> Hitaishi Car, and amazing</p>
+            </div>
+            
+              <div style="display: inline-block; width: 200px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center; position: relative;">
+                <!-- Right-side upper logo -->
+                <img src="finance/logo.jpg" alt="Logo" style="position: absolute; top: 20px; right: 10px; width: 70px; height: 30px; object-fit: contain;">
+                
+                <img src="finance/6 image 2.jpg" alt="Image 2" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+                <p>Smooth and amazing buy <br> from Hitaishi Cars</p>
+              </div>
+              
+              <div style="display: inline-block; width: 200px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center; position: relative;">
+  
+                <!-- Right-side upper logo -->
+                <img src="finance/logo.jpg" alt="Logo" style="position: absolute; top: 20px; right: 10px; width: 70px; height: 30px; object-fit: contain;">
+              
+                <img src="finance/6 image 3.jpg" alt="Image 3" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+                <p>Hitaishi Cars made selling my <br> car effortless! </p>
+              </div>
+              
+              <div style="display: inline-block; width: 200px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center; position: relative;">
+
+                <!-- Right-side upper logo -->
+                <img src="finance/logo.jpg" alt="Logo" style="position: absolute; top: 20px; right: 10px; width: 70px; height: 30px; object-fit: contain;">
+              
+                <img src="finance/6 image 4.jpg" alt="Image 4" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+                <p>Hitaishi Car's finance options <br> were a lifesaver!</p>
+              </div>
+              
+              <div style="display: inline-block; width: 200px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center; position: relative;">
+
+                <!-- Right-side upper logo -->
+                <img src="finance/logo.jpg" alt="Logo" style="position: absolute; top: 20px; right: 10px; width: 70px; height: 30px; object-fit: contain;">
+              
+                <img src="finance/6 image 5.jpg" alt="Image 5" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+                <p>Got an unbeatable deal at <br> Hitaishi Cars</p>
+              </div>
+              
+              <div style="display: inline-block; width: 200px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); text-align: center; position: relative;">
+
+                <!-- Right-side upper logo -->
+                <img src="finance/logo.jpg" alt="Logo" style="position: absolute; top: 30px; right: 10px; width: 70px; height: 30px; object-fit: contain;">
+              
+                <img src="finance/6 image 6.jpg" alt="Image 6" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+                <p>Efficiently sell your car <br> with Hitaishi Cars</p>
+              </div>
+              
+          </div>
+      </div>
+
+     <!-- Media Right (solid) -->
+<span style="font-size: 24px;">&#x23F5;</span>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+      let autoScroll;
+
+      function scrollLeft() {
+          let container = document.getElementById('scrollContainer');
+          if (container.scrollLeft > 0) {
+              container.scrollBy({ left: -200, behavior: 'smooth' });
+          }
+      }
+
+      function scrollRight() {
+          let container = document.getElementById('scrollContainer');
+          if (container.scrollLeft < container.scrollWidth - container.clientWidth) {
+              container.scrollBy({ left: 200, behavior: 'smooth' });
+          }
+      }
+
+      function startAutoScroll() {
+          autoScroll = setInterval(() => {
+              let container = document.getElementById('scrollContainer');
+              if (container.scrollLeft < container.scrollWidth - container.clientWidth) {
+                  container.scrollBy({ left: 200, behavior: 'smooth' });
+              } else {
+                  container.scrollLeft = 0; // Reset to the start
+              }
+          }, 2000); // Scrolls every 2 seconds
+      }
+
+      function stopAutoScroll() {
+          clearInterval(autoScroll);
+      }
+
+      // Start auto-scrolling on page load
+      startAutoScroll();
+  </script>
+
+
+
+  <h1 style="color: #2c3e50; font-weight: 800; font-size: 28px;  text-align: left;padding-left: 20px;margin: 70px 0; margin-bottom: 20px;">
+    Web-Exclusive Benefits
+</h1>
+
+<div style="display: flex; max-width: 1200px; height: 400px; background: linear-gradient(135deg, #ffffff 0%, #f8f4ff 100%); box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1); border-radius: 20px; overflow: hidden; align-items: center; padding: 0 8%; margin: auto; margin-top: 50px; position: relative;">
+
+  <!-- Decorative Elements -->
+  <div style="position: absolute; width: 300px; height: 300px; background: rgba(75, 0, 130, 0.05); border-radius: 50%; top: -50px; left: -100px;"></div>
+  <div style="position: absolute; width: 200px; height: 200px; background: rgba(255, 215, 0, 0.08); border-radius: 50%; bottom: -80px; right: -50px;"></div>
+
+  <!-- Left Content -->
+  <div style="flex: 1; padding-right: 40px; position: relative; z-index: 2;">
+    <!-- Tag -->
+    <div style="background: #4B0082; color: white; padding: 8px 20px; border-radius: 25px; display: inline-block; font-size: 14px; margin-bottom: 25px;">
+      🚨 Limited Time Offer!
+    </div>
+
+    <h2 style="color: #2c2c2c; font-size: 2.5rem; margin-bottom: 15px; line-height: 1.2;">
+      <span style="color: #2c3e50; font-weight: 800;">Web-Exclusive</span> Benefits<br>
+      <div style="font-size: 1.2rem; color: #666; margin-top: 10px;">Unlock Premium Savings & Perks</div>
+    </h2>
+
+    <!-- Benefits Grid -->
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 25px 0;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="background: #4B0082; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">✓</div>
+        <span>Early Access to Sales</span>
+      </div>
+      <!-- Add 3 more benefit items -->
+    </div>
+
+    <!-- Interactive Subscription -->
+    <div style="position: relative;">
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <input type="email" placeholder="Your professional email" 
+               style="flex:1; padding: 16px 25px; border: 2px solid #ddd; border-radius: 50px; 
+                      transition: all 0.3s ease;" 
+               onfocus="this.style.borderColor='#4B0082'; this.parentElement.querySelector('button').style.transform='translateY(-2px)'"
+               onblur="this.style.borderColor='#ddd'; this.parentElement.querySelector('button').style.transform='none'">
+        <button style="background: linear-gradient(135deg, #4B0082 0%, #30005a 100%); color: white; padding: 16px 35px; 
+                      border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: all 0.3s ease;
+                      box-shadow: 0 5px 15px rgba(75, 0, 130, 0.3);"
+                onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 7px 20px rgba(75, 0, 130, 0.4)'"
+                onmouseout="this.style.transform='none'; this.style.boxShadow='0 5px 15px rgba(75, 0, 130, 0.3)'">
+          Get Premium Access 🔓
+        </button>
+      </div>
+      <p style="margin-top: 15px; font-size: 0.9rem; color: #777; display: flex; align-items: center; gap: 10px;">
+        <span style="color: #4B0082;">✔</span> Join 15,000+ savvy professionals
+      </p>
+    </div>
+  </div>
+
+  <!-- Right Content -->
+  <div style="flex: 1; position: relative; z-index: 2;">
+    <div style="position: relative; perspective: 1000px;">
+      <img src="finance/exclusive image.png" alt="Premium Benefits" 
+           style="width: 100px; height: auto; border-radius: 15px; transform: rotateY(-5deg); 
+                  box-shadow: 20px 20px 40px rgba(0,0,0,0.15); transition: transform 0.3s ease;"
+           onmouseover="this.style.transform='rotateY(0deg)'"
+           onmouseout="this.style.transform='rotateY(-5deg)'">
+      
+      <!-- Floating Badge -->
+      <div style="position: absolute; top: -20px; right: -20px; background: #ffd700; color: #2c2c2c; 
+                  padding: 15px 25px; border-radius: 30px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                  animation: float 3s ease-in-out infinite;">
+        🏆 #1 in Customer Satisfaction
+      </div>
+    </div>
+
+    <!-- Stats Overlay -->
+    <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(255,255,255,0.9); 
+                padding: 15px; border-radius: 15px; backdrop-filter: blur(5px);">
+      <!-- <div style="display: flex; gap: 20px; text-align: center;">
+        <div>
+          <div style="font-size: 1.5rem; color: #4B0082; font-weight: bold;">72hr</div>
+          <div style="font-size: 0.9rem;">Offer Duration</div>
+        </div>
+        <div>
+          <div style="font-size: 1.5rem; color: #4B0082; font-weight: bold;">89%</div>
+          <div style="font-size: 0.9rem;">Savings Ratio</div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+
+  <!-- Animated Border -->
+  <div style="position: absolute; inset: 0; border-radius: 20px; pointer-events: none;
+              animation: borderGlow 2s infinite alternate; border: 2px solid transparent;"></div>
+</div>
+
+
+
+
+ <div style="max-width: 1230px; width: 100%; margin: 0 auto; padding: 0 20px;">
+    <h1 style="color: #2c3e50; font-weight: 800; font-size: 38px; text-align: left; margin: 70px 0 40px; padding-left: 20px; position: relative;">
+        What Motivates Us
+        <div style="position: absolute; left: 20px; bottom: -10px; width: 100px; height: 5px; "></div>
+    </h1>
+
+    <div style="display: flex; gap: 40px; align-items: center;">
+        <!-- Rating Section -->
+        <div style="flex: 1; padding: 20px; border-radius: 16px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05); min-height: 320px; display: flex; flex-direction: column; justify-content: center;">
+            <div style="font-size: 56px; font-weight: 800; color: #3498db; margin-bottom: 10px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);">4.5+</div>
+            <div style="font-size: 28px; font-weight: 600; color: #2c3e50; margin-bottom: 40px; line-height: 1.3;">Average<br>online rating</div>
+            <div style="display: flex; gap: 25px;">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Download_on_the_App_Store_Badge.svg/800px-Download_on_the_App_Store_Badge.svg.png" alt="App Store" style="width: 140px; height: auto; border-radius: 12px; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Google_Play_Store_badge_EN.svg/800px-Google_Play_Store_badge_EN.svg.png" alt="Play Store" style="width: 140px; height: auto; border-radius: 12px; box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Reviews Section -->
+        <div style="flex: 2; position: relative; overflow-x: auto; overflow-y: hidden; padding: 20px 0; scrollbar-width: thin; scrollbar-color: #3498db #e3f2fd;">
+            <div id="reviewsContainer" style="display: flex; gap: 25px; flex-wrap: nowrap; padding: 10px; transition: transform 0.5s ease;">
+                <!-- Review 1 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 1.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">Great experience with Hitaishi cars! Quick, easy, and hassle-free car selling process.</p>
+                </div>
+                
+                <!-- Review 2 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 2.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">Listed my car on Hitaishi cars and got the best rate! Smooth payment and documentation process.</p>
+                </div>
+                
+                <!-- Review 3 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 3.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">Professional and customer-friendly service! Smooth and hassle-free car selling experience.</p>
+                </div>
+                
+                <!-- Review 4 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 4.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">Excellent service! Pickup and payment were both on time.</p>
+                </div>
+                
+                <!-- Review 5 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 4.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">Amazing experience selling my car with Hitaishi cars! Smooth process and seamless pickup.</p>
+                </div>
+                
+                <!-- Review 6 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 6.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">Had a great experience! The team made the process smooth & delivered a thoroughly cleaned car.</p>
+                </div>
+                
+                <!-- Review 7 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 7.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">Thank you, Hitaishi cars. Smooth car-buying experience and superb condition. Highly recommend for loans!</p>
+                </div>
+                
+                <!-- Review 8 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 8.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">Big shoutout to the team for helping me find my dream car. Truly appreciate the support!</p>
+                </div>
+                
+                <!-- Review 9 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 9.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">The service was quick and efficient, with the work completed in a very short time.</p>
+                </div>
+                
+                <!-- Review 10 -->
+                <div style="min-width: 300px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 16px; padding: 25px; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); transition: all 0.3s ease; display: flex; flex-direction: column; align-items: center; text-align: center; border: 2px solid transparent;" onmouseover="this.style.transform='translateY(-10px)'; this.style.boxShadow='0 15px 30px rgba(0, 0, 0, 0.15)'; this.style.borderColor='#3498db'; this.style.background='linear-gradient(135deg, #d1e8ff 0%, #a3d0fd 100%)'" onmouseout="this.style.transform='none'; this.style.boxShadow='0 10px 20px rgba(0, 0, 0, 0.08)'; this.style.borderColor='transparent'; this.style.background='linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)'">
+                    <div style="width: 50px; height: 50px; border-radius: 50%; background: white; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);">
+                        <img src="finance/10 image 10.png" alt="Customer" style="width: 30px; height: 30px;">
+                    </div>
+                    <p style="color: #2c3e50; font-size: 16px; line-height: 1.6; font-weight: 500;">Good service overall! Hassle-free pickup and payment. Professional and courteous staff.</p>
+                </div>
+            </div>
+            
+            <!-- Navigation Arrows -->
+            <div style="position: absolute; top: 50%; width: 100%; display: flex; justify-content: space-between; transform: translateY(-50%); pointer-events: none;">
+                <div id="prevBtn" style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); cursor: pointer; pointer-events: auto; transition: all 0.3s ease; font-size: 24px; color: #3498db;" onmouseover="this.style.background='#3498db'; this.style.color='white'; this.style.transform='scale(1.1)'" onmouseout="this.style.background='white'; this.style.color='#3498db'; this.style.transform='scale(1)'">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div id="nextBtn" style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); cursor: pointer; pointer-events: auto; transition: all 0.3s ease; font-size: 24px; color: #3498db;" onmouseover="this.style.background='#3498db'; this.style.color='white'; this.style.transform='scale(1.1)'" onmouseout="this.style.background='white'; this.style.color='#3498db'; this.style.transform='scale(1)'">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation Dots -->
+    <div id="dotsContainer" style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;"></div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const reviewsContainer = document.getElementById('reviewsContainer');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('dotsContainer');
+        
+        const visibleCards = 3;
+        const cardWidth = 300 + 25; // 300px card + 25px gap
+        const totalCards = reviewsContainer.children.length;
+        const maxScroll = (totalCards - visibleCards) * cardWidth;
+        let currentSlide = 0;
+        
+        // Create navigation dots
+        const totalSlides = Math.ceil(totalCards / visibleCards);
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.style.width = '14px';
+            dot.style.height = '14px';
+            dot.style.borderRadius = '50%';
+            dot.style.background = i === 0 ? '#3498db' : '#bdc3c7';
+            dot.style.cursor = 'pointer';
+            dot.style.transition = 'all 0.3s ease';
+            dot.dataset.slide = i;
+            dot.addEventListener('click', () => navigateToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+        
+        // Update dots based on current slide
+        function updateDots() {
+            const dots = dotsContainer.querySelectorAll('div');
+            dots.forEach((dot, index) => {
+                dot.style.background = index === currentSlide ? '#3498db' : '#bdc3c7';
+                dot.style.transform = index === currentSlide ? 'scale(1.2)' : 'scale(1)';
+            });
+        }
+        
+        // Navigate to specific slide
+        function navigateToSlide(slide) {
+            currentSlide = slide;
+            const scrollPosition = slide * visibleCards * cardWidth;
+            reviewsContainer.scrollTo({
+                left: scrollPosition,
+                behavior: 'smooth'
+            });
+            updateDots();
+        }
+        
+        // Previous button functionality
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                navigateToSlide(currentSlide);
+            }
+        });
+        
+        // Next button functionality
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                navigateToSlide(currentSlide);
+            }
+        });
+        
+        // Sync dots with manual scroll
+        reviewsContainer.addEventListener('scroll', () => {
+            const scrollPosition = reviewsContainer.scrollLeft;
+            const newSlide = Math.round(scrollPosition / (visibleCards * cardWidth));
+            if (newSlide !== currentSlide) {
+                currentSlide = newSlide;
+                updateDots();
+            }
+        });
+        
+        // Auto-scroll functionality
+        let autoScroll = setInterval(() => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+            } else {
+                currentSlide = 0;
+            }
+            navigateToSlide(currentSlide);
+        }, 5000);
+        
+        // Pause auto-scroll on hover
+        reviewsContainer.addEventListener('mouseenter', () => {
+            clearInterval(autoScroll);
+        });
+        
+        reviewsContainer.addEventListener('mouseleave', () => {
+            autoScroll = setInterval(() => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                } else {
+                    currentSlide = 0;
+                }
+                navigateToSlide(currentSlide);
+            }, 5000);
+        });
+    });
+</script>
+
+
+<h1 style="color: #2c3e50; font-weight: 800; font-size: 36px;  text-align: left;padding-left: 20px;  margin: 50px 0;">
+  Need Help?
+</h1>
+
+<div style="display: flex; justify-content: center; gap: 20px; padding: 20px;">
+    
+<!-- Box 1 - WhatsApp with Link -->
+<a href="https://wa.me/919999999999" target="_blank" 
+   style="text-decoration: none; display: inline-block; margin: 10px;">
+  <div style="flex: 1; display: flex; align-items: center; background: white; padding: 15px; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); max-width: 300px;">
+      <img src="https://img.icons8.com/color/48/000000/whatsapp--v1.png" alt="WhatsApp" 
+           style="width: 40px; height: 50px; margin-right: 10px;">
+      <div style="flex: 1;">
+          <h3 style="margin: 0; color: #222;">Ask us on WhatsApp!</h3>
+          <p style="margin: 5px 0; color: #666; font-size: 14px;">Get instant support via experts</p>
+      </div>
+      <span style="font-size: 16px; color: #666;">&#9654;</span>
+  </div>
+</a>
+
+<!-- Box 2 - Headphone with Popup Trigger -->
+<div onclick="document.getElementById('callbackPopup').style.display='flex';" 
+     style="flex: 1; display: flex; align-items: center; background: white; padding: 15px; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); max-width: 300px; cursor: pointer;">
+    <img src="https://img.icons8.com/ios-filled/50/headset.png" alt="Support" 
+         style="width: 40px; height: 40px; margin-right: 10px;">
+    <div style="flex: 1;">
+        <h3 style="margin: 0; color: #222;">Request a callback</h3>
+        <p style="margin: 5px 0; color: #666; font-size: 14px;">Our team will contact you shortly!</p>
+    </div>
+    <span style="font-size: 16px; color: #666;">&#9654;</span>
+</div>
+
+<!-- Callback Popup -->
+<div id="callbackPopup" 
+     style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0, 0, 0, 0.6); justify-content: center; align-items: center; z-index: 9999;">
+  <div style="background: white; padding: 30px; border-radius: 10px; width: 90%; max-width: 400px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); position: relative;">
+    <span onclick="document.getElementById('callbackPopup').style.display='none';" 
+          style="position: absolute; top: 10px; right: 15px; font-size: 20px; color: #999; cursor: pointer;">&times;</span>
+    <h2 style="margin-top: 0; font-size: 22px; color: #333;">Request a Callback</h2>
+    <form>
+      <label style="display: block; margin: 10px 0 5px; font-size: 14px;">Your Name</label>
+      <input type="text" placeholder="Enter your name" 
+             style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
+
+      <label style="display: block; margin: 15px 0 5px; font-size: 14px;">Phone Number</label>
+      <input type="tel" placeholder="Enter your phone number" 
+             style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px;">
+
+      <button type="submit" 
+              style="margin-top: 20px; width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">
+        Submit
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Box 3 - FAQs -->
+<div onclick="document.getElementById('faqPage').style.display='block'; window.scrollTo(0, 0);" 
+     style="flex: 1; display: flex; align-items: center; background: white; padding: 15px; border-radius: 8px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); max-width: 300px; cursor: pointer;">
+    <img src="https://img.icons8.com/ios-filled/50/faq.png" alt="FAQ" style="width: 40px; height: 40px; margin-right: 10px;">
+    <div style="flex: 1;">
+        <h3 style="margin: 0; color: #222;">FAQs</h3>
+        <p style="margin: 5px 0; color: #666; font-size: 14px;">Get your doubts cleared</p>
+    </div>
+    <span style="font-size: 16px; color: #666;">&#9654;</span>
+</div>
+
+<!-- Full Page FAQ Section -->
+<div id="faqPage" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow-y: auto; background: white; z-index: 9999; padding: 40px 20px;">
+  <span onclick="document.getElementById('faqPage').style.display='none';" 
+        style="position: absolute; top: 20px; right: 30px; font-size: 24px; color: #888; cursor: pointer;">&times;</span>
+  
+  <h2 style="margin-top: 0; font-size: 28px; color: #333;">Frequently Asked Questions</h2>
+
+  <div style="margin-top: 30px;">
+    <h3 style="color: #007bff;">Q1: How can I book a test drive?</h3>
+    <p style="color: #555; margin-bottom: 20px;">You can book a test drive by clicking the "Request a Callback" or visiting the vehicle page and filling out the form.</p>
+
+    <h3 style="color: #007bff;">Q2: What are the finance options available?</h3>
+    <p style="color: #555; margin-bottom: 20px;">We offer easy EMI plans, zero down payment schemes, and tie-ups with multiple banks. Visit the Finance section for more details.</p>
+
+    <h3 style="color: #007bff;">Q3: How can I contact customer support?</h3>
+    <p style="color: #555; margin-bottom: 20px;">You can reach us via WhatsApp, call request, or through the contact form at the bottom of the website.</p>
+
+    <h3 style="color: #007bff;">Q4: Do you provide RTO and insurance services?</h3>
+    <p style="color: #555; margin-bottom: 20px;">Yes, we handle RTO registration, insurance, and all necessary paperwork during your car purchase process.</p>
+
+    <h3 style="color: #007bff;">Q5: Can I sell my old car here?</h3>
+    <p style="color: #555; margin-bottom: 20px;">Absolutely! We have a "Sell Car" option where you can upload details, and our team will assist you in evaluation and sale.</p>
+
+    <h3 style="color: #007bff;">Q6: Is doorstep test drive available?</h3>
+    <p style="color: #555; margin-bottom: 20px;">Yes, for selected locations we offer doorstep test drives. Please check availability based on your pincode.</p>
+  </div>
+</div>
+</div>
+
+
+
+    <!-- Floating chat button -->
+    <div id="chatButton" style="position: fixed; bottom: 30px; right: 30px; width: 70px; height: 70px; background: linear-gradient(135deg, #ff6b6b 0%, #ff8e53 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 25px rgba(255, 107, 107, 0.5); z-index: 1000; transition: all 0.3s ease; animation: pulse 2s infinite;">
+        <i class="fas fa-comment-alt" style="font-size: 30px; color: white;"></i>
+        <div style="position: absolute; top: -5px; right: -5px; width: 25px; height: 25px; background: #3498db; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: bold;">1</div>
+    </div>
+
+    <!-- Chat popup -->
+    <div id="chatPopup" style="position: fixed; bottom: 120px; right: 30px; width: 350px; height: 480px; background: white; border-radius: 20px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column; z-index: 999; overflow: hidden; transform: translateY(20px); opacity: 0; visibility: hidden; transition: all 0.4s ease;">
+        <div style="background: linear-gradient(90deg, #3498db 0%, #2c3e50 100%); color: white; padding: 20px; display: flex; align-items: center; justify-content: space-between;">
+            <i class="fas fa-comment-alt" style="font-size: 30px; color: white;"></i>
+            <div id="closeChat" style="cursor: pointer; font-size: 1.2rem; opacity: 0.8; transition: opacity 0.2s;">X</div>
+        </div>
+        <div style="padding: 15px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;">
+            <input type="text" id="searchInput" placeholder="Search for help..." style="width: 100%; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 30px; outline: none; font-size: 0.95rem;">
+        </div>
+        <div id="chatContent" style="flex: 1; padding: 20px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column;">
+            <div style="max-width: 80%; padding: 12px 16px; margin-bottom: 15px; border-radius: 18px; position: relative; animation: fadeIn 0.3s ease; line-height: 1.5; align-self: flex-start; background: white; border: 1px solid #e2e8f0; border-bottom-left-radius: 5px;">
+                Hello! I'm Hitaishi, your virtual assistant. How can I help you today?
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                <button class="quick-question" data-question="What are your business hours?" style="background: #e3f2fd; color: #3498db; border-radius: 50px; padding: 8px 15px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; border: none;">Business hours</button>
+                <button class="quick-question" data-question="How do I reset my password?" style="background: #e3f2fd; color: #3498db; border-radius: 50px; padding: 8px 15px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; border: none;">Reset password</button>
+                <button class="quick-question" data-question="Do you offer refunds?" style="background: #e3f2fd; color: #3498db; border-radius: 50px; padding: 8px 15px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; border: none;">Refund policy</button>
+            </div>
+        </div>
+        <div style="display: flex; padding: 15px; background: white; border-top: 1px solid #e2e8f0;">
+            <input type="text" id="userInput" placeholder="Type your question here..." style="flex: 1; padding: 12px 15px; border: 1px solid #e2e8f0; border-radius: 30px; outline: none; font-size: 0.95rem;">
+            <button id="sendButton" style="width: 45px; height: 45px; border-radius: 50%; background: #3498db; color: white; border: none; margin-left: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s;">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatButton = document.getElementById('chatButton');
+            const chatPopup = document.getElementById('chatPopup');
+            const closeChat = document.getElementById('closeChat');
+            const userInput = document.getElementById('userInput');
+            const searchInput = document.getElementById('searchInput');
+            const sendButton = document.getElementById('sendButton');
+            const chatContent = document.getElementById('chatContent');
+            const quickQuestions = document.querySelectorAll('.quick-question');
+
+            // Knowledge base with 50 question-answer pairs
+            const knowledgeBase = [
+                { keywords: ["hello", "hi", "hey"], answer: "Hello there! How can I assist you today?" },
+                { keywords: ["business hours", "open", "close"], answer: "Our support is available Monday to Friday, 9:00 AM to 6:00 PM (EST). Weekends: 10:00 AM to 4:00 PM." },
+                { keywords: ["reset password", "forgot password"], answer: "Click 'Forgot Password' on the login page, enter your email, and follow the reset link." },
+                { keywords: ["refund", "return"], answer: "We offer a 30-day money-back guarantee. Contact billing@support.com with your order number." },
+                { keywords: ["contact", "support"], answer: "Reach us at 1-800-123-4567 or support@company.com. We respond within 24 hours." },
+                { keywords: ["delivery", "shipping"], answer: "Standard shipping takes 3-5 business days; express is 1-2 days." },
+                { keywords: ["payment", "pay"], answer: "We accept Visa, MasterCard, PayPal, and Apple Pay." },
+                { keywords: ["track", "order"], answer: "Track your order in your account or use track.ourcompany.com with your tracking number." },
+                { keywords: ["account", "sign up"], answer: "Click 'Sign Up' on our website and provide your name, email, and password." },
+                { keywords: ["thank", "thanks"], answer: "You're welcome! Anything else I can help with?" },
+                { keywords: ["product", "item"], answer: "Can you specify which product? I can provide details or availability." },
+                { keywords: ["price", "cost"], answer: "Please provide the product name for pricing details." },
+                { keywords: ["warranty", "guarantee"], answer: "Our products come with a 1-year warranty. Contact support for claims." },
+                { keywords: ["location", "store"], answer: "We’re online-only, but you can shop at ourcompany.com." },
+                { keywords: ["discount", "coupon"], answer: "Check our website for current promotions or use code SAVE10 at checkout." },
+                { keywords: ["update", "software"], answer: "Update your app via the app store or device settings." },
+                { keywords: ["cancel", "subscription"], answer: "Cancel your subscription in your account settings under 'Subscriptions'." },
+                { keywords: ["profile", "edit"], answer: "Edit your profile in the account settings section of our website." },
+                { keywords: ["returns", "exchange"], answer: "Returns are accepted within 30 days with a receipt. Contact support to start." },
+                { keywords: ["track package"], answer: "Use your tracking number at track.ourcompany.com or check your account." },
+                { keywords: ["availability", "stock"], answer: "Please specify the item to check availability." },
+                { keywords: ["email", "change"], answer: "Update your email in the account settings under 'Profile'." },
+                { keywords: ["password", "security"], answer: "Use a strong password with letters, numbers, and symbols for security." },
+                { keywords: ["billing", "invoice"], answer: "View your invoices in your account under 'Billing History'." },
+                { keywords: ["support hours"], answer: "Support is available 9:00 AM to 6:00 PM (EST) on weekdays." },
+                { keywords: ["international", "shipping"], answer: "International shipping takes 7-14 business days." },
+                { keywords: ["order status"], answer: "Check your order status in your account or via the tracking link." },
+                { keywords: ["gift card"], answer: "Gift cards are available for purchase on our website." },
+                { keywords: ["membership", "premium"], answer: "Learn about our premium membership at ourcompany.com/premium." },
+                { keywords: ["app", "mobile"], answer: "Download our app from the App Store or Google Play." },
+                { keywords: ["login", "sign in"], answer: "Log in at ourcompany.com with your email and password." },
+                { keywords: ["delivery time"], answer: "Delivery typically takes 3-5 business days for standard shipping." },
+                { keywords: ["return policy"], answer: "Our return policy allows returns within 30 days with a receipt." },
+                { keywords: ["contact email"], answer: "Email us at support@company.com for assistance." },
+                { keywords: ["phone number"], answer: "Call us at 1-800-123-4567 for support." },
+                { keywords: ["website", "site"], answer: "Visit ourcompany.com for all services and products." },
+                { keywords: ["order number"], answer: "Find your order number in your confirmation email or account." },
+                { keywords: ["payment issue"], answer: "Contact billing@support.com for payment-related issues." },
+                { keywords: ["product details"], answer: "Please specify the product for detailed information." },
+                { keywords: ["size", "fit"], answer: "Check our size guide on the product page for fit details." },
+                { keywords: ["stock availability"], answer: "Provide the product name to check if it’s in stock." },
+                { keywords: ["promo code"], answer: "Use promo code WELCOME15 for 15% off your first order." },
+                { keywords: ["account deletion"], answer: "Delete your account in settings under 'Privacy'." },
+                { keywords: ["feedback", "review"], answer: "Submit feedback via our website’s feedback form." },
+                { keywords: ["loyalty", "rewards"], answer: "Join our rewards program at ourcompany.com/rewards." },
+                { keywords: ["shipping cost"], answer: "Shipping costs vary by location; check at checkout." },
+                { keywords: ["order cancel"], answer: "Cancel your order in your account before it ships." },
+                { keywords: ["product warranty"], answer: "Our products have a 1-year warranty; contact support for claims." },
+                { keywords: ["contact hours"], answer: "We’re available 9:00 AM to 6:00 PM (EST) weekdays." },
+                { keywords: ["returns process"], answer: "Start a return by contacting support with your order details." }
+            ];
+
+            // Open chat popup
+            chatButton.addEventListener('click', function() {
+                chatPopup.style.transform = 'translateY(0)';
+                chatPopup.style.opacity = '1';
+                chatPopup.style.visibility = 'visible';
+                chatButton.querySelector('div').style.display = 'none';
+            });
+
+            // Close chat popup
+            closeChat.addEventListener('click', function() {
+                chatPopup.style.transform = 'translateY(20px)';
+                chatPopup.style.opacity = '0';
+                chatPopup.style.visibility = 'hidden';
+            });
+
+            // Send message when user presses Enter in user input
+            userInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Send message when user presses Enter in search input
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    const message = searchInput.value.trim();
+                    if (message !== '') {
+                        userInput.value = message;
+                        sendMessage();
+                        searchInput.value = '';
+                    }
+                }
+            });
+
+            // Send message when send button is clicked
+            sendButton.addEventListener('click', sendMessage);
+
+            // Quick question buttons
+            quickQuestions.forEach(button => {
+                button.addEventListener('click', function() {
+                    const question = this.getAttribute('data-question');
+                    userInput.value = question;
+                    sendMessage();
+                });
+            });
+
+            function sendMessage() {
+                const message = userInput.value.trim();
+                if (message === '') return;
+
+                // Add user message to chat
+                const userMessage = document.createElement('div');
+                userMessage.style.maxWidth = '80%';
+                userMessage.style.padding = '12px 16px';
+                userMessage.style.marginBottom = '15px';
+                userMessage.style.borderRadius = '18px';
+                userMessage.style.position = 'relative';
+                userMessage.style.animation = 'fadeIn 0.3s ease';
+                userMessage.style.lineHeight = '1.5';
+                userMessage.style.alignSelf = 'flex-end';
+                userMessage.style.background = '#3498db';
+                userMessage.style.color = 'white';
+                userMessage.style.borderBottomRightRadius = '5px';
+                userMessage.textContent = message;
+                chatContent.appendChild(userMessage);
+                userInput.value = '';
+
+                // Process and generate response
+                setTimeout(generateResponse, 800, message);
+            }
+
+            function generateResponse(question) {
+                // Show typing indicator
+                const typingElement = document.createElement('div');
+                typingElement.style.display = 'flex';
+                typingElement.style.alignItems = 'center';
+                typingElement.style.marginTop = '5px';
+                typingElement.style.opacity = '0.7';
+                typingElement.style.fontSize = '0.9rem';
+                typingElement.style.color = '#7f8c8d';
+                typingElement.innerHTML = 'Hitaishi is typing<span style="width: 8px; height: 8px; background: #95a5a6; border-radius: 50%; display: inline-block; margin: 0 2px; animation: bounce 1.3s infinite;"></span><span style="width: 8px; height: 8px; background: #95a5a6; border-radius: 50%; display: inline-block; margin: 0 2px; animation: bounce 1.3s infinite 0.15s;"></span><span style="width: 8px; height: 8px; background: #95a5a6; border-radius: 50%; display: inline-block; margin: 0 2px; animation: bounce 1.3s infinite 0.3s;"></span>';
+                chatContent.appendChild(typingElement);
+                chatContent.scrollTop = chatContent.scrollHeight;
+
+                // Simulate AI processing time
+                setTimeout(() => {
+                    // Remove typing indicator
+                    chatContent.removeChild(typingElement);
+
+                    // Find matching response
+                    const lowerQuestion = question.toLowerCase();
+                    let response = "I'm sorry, I don't have information about that. Could you please rephrase your question?";
+
+                    for (const item of knowledgeBase) {
+                        for (const keyword of item.keywords) {
+                            if (lowerQuestion.includes(keyword)) {
+                                response = item.answer;
+                                break;
+                            }
+                        }
+                    }
+
+                    // Add bot response
+                    const botMessage = document.createElement('div');
+                    botMessage.style.maxWidth = '80%';
+                    botMessage.style.padding = '12px 16px';
+                    botMessage.style.marginBottom = '15px';
+                    botMessage.style.borderRadius = '18px';
+                    botMessage.style.position = 'relative';
+                    botMessage.style.animation = 'fadeIn 0.3s ease';
+                    botMessage.style.lineHeight = '1.5';
+                    botMessage.style.alignSelf = 'flex-start';
+                    botMessage.style.background = 'white';
+                    botMessage.style.border = '1px solid #e2e8f0';
+                    botMessage.style.borderBottomLeftRadius = '5px';
+                    botMessage.textContent = response;
+                    chatContent.appendChild(botMessage);
+
+                    // Add quick questions after response
+                    if (Math.random() > 0.3) {
+                        const quickQuestionsHTML = `
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                                <button class="quick-question" data-question="What are your business hours?" style="background: #e3f2fd; color: #3498db; border-radius: 50px; padding: 8px 15px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; border: none;">Business hours</button>
+                                <button class="quick-question" data-question="How do I contact support?" style="background: #e3f2fd; color: #3498db; border-radius: 50px; padding: 8px 15px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; border: none;">Contact support</button>
+                                <button class="quick-question" data-question="Can I track my order?" style="background: #e3f2fd; color: #3498db; border-radius: 50px; padding: 8px 15px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; border: none;">Order tracking</button>
+                            </div>
+                        `;
+                        chatContent.insertAdjacentHTML('beforeend', quickQuestionsHTML);
+
+                        // Reattach event listeners to new buttons
+                        document.querySelectorAll('.quick-question').forEach(button => {
+                            button.addEventListener('click', function() {
+                                const q = this.getAttribute('data-question');
+                                userInput.value = q;
+                                sendMessage();
+                            });
+                        });
+                    }
+
+                    chatContent.scrollTop = chatContent.scrollHeight;
+                }, 1500);
+            }
+
+            // Add initial bot message after a delay
+            setTimeout(() => {
+                const welcomeMessage = "I can help with questions about business hours, refunds, account issues, and more. What would you like to know?";
+                const botMessage = document.createElement('div');
+                botMessage.style.maxWidth = '80%';
+                botMessage.style.padding = '12px 16px';
+                botMessage.style.marginBottom = '15px';
+                botMessage.style.borderRadius = '18px';
+                botMessage.style.position = 'relative';
+                botMessage.style.animation = 'fadeIn 0.3s ease';
+                botMessage.style.lineHeight = '1.5';
+                botMessage.style.alignSelf = 'flex-start';
+                botMessage.style.background = 'white';
+                botMessage.style.border = '1px solid #e2e8f0';
+                botMessage.style.borderBottomLeftRadius = '5px';
+                botMessage.textContent = welcomeMessage;
+                chatContent.appendChild(botMessage);
+                chatContent.scrollTop = chatContent.scrollHeight;
+            }, 1000);
+        });
+
+        // Inline keyframes for animations
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes bounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-5px); }
+            }
+            @keyframes pulse {
+                0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+                70% { box-shadow: 0 0 0 15px rgba(255, 107, 107, 0); }
+                100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+
+
+<footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+
+
+
+</body>
+<script>
+  let index = 0; // Keeps track of which card is currently in view
+  const cards = document.querySelectorAll('.card');
+
+  function scrollLeftFunc() {
+      if (index > 0) {
+          index--;
+          cards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      }
+  }
+
+  function scrollRightFunc() {
+      if (index < cards.length - 1) {
+          index++;
+          cards[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+      }
+  }
+
+</script>
+</html>

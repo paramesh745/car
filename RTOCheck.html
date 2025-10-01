@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+    <!-- Header Section -->
+    <header style="background-color: #1a5276; color: white; padding: 25px 0; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+      <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+          <h1 style="margin: 0; font-size: 2.2rem; font-weight: 600;">RTO Vehicle Registration Details</h1>
+          <p style="font-size: 1.1rem; margin-top: 10px; opacity: 0.9;">All RTO information at one place</p>
+      </div>
+  </header>
+
+  <!-- Vehicle Check Form -->
+  <section style="padding: 40px 20px; background: linear-gradient(135deg, #1a5276, #3498db); color: white; text-align: center;">
+      <div style="max-width: 800px; margin: 0 auto;">
+          <h2 style="font-size: 1.8rem; margin-bottom: 20px;">Find RTO Vehicle Registration Details by Number Plate</h2>
+          <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 30px;">
+              <input type="text" placeholder="Enter Vehicle Number (e.g. MH01AB1234)" style="padding: 12px 20px; border: none; border-radius: 4px; font-size: 1rem; min-width: 300px;">
+              <button style="background-color: #e74c3c; color: white; padding: 12px 30px; border: none; border-radius: 4px; font-weight: 600; font-size: 1rem; cursor: pointer;">Check Details</button>
+          </div>
+          <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 30px;">
+              <div style="display: flex; align-items: center;">
+                  <span style="color: #f1c40f; font-size: 1.5rem; margin-right: 10px;">★</span>
+                  <span>Vehicle & ownership details</span>
+              </div>
+              <div style="display: flex; align-items: center;">
+                  <span style="color: #f1c40f; font-size: 1.5rem; margin-right: 10px;">★</span>
+                  <span>Vehicle make & model</span>
+              </div>
+              <div style="display: flex; align-items: center;">
+                  <span style="color: #f1c40f; font-size: 1.5rem; margin-right: 10px;">★</span>
+                  <span>Documentation & more</span>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- What is RTO Section -->
+  <section style="padding: 60px 20px; background-color: #f8f9fa;">
+      <div style="max-width: 1000px; margin: 0 auto;">
+          <h2 style="text-align: center; font-size: 2rem; margin-bottom: 30px; color: #2c3e50;">What is RTO and What is its Importance?</h2>
+          <div style="background: white; border-radius: 8px; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+              <p>The Regional Transport Office (RTO) is responsible for various aspects of motor vehicle management and control on a regional or municipal scale in transportation and vehicle governance. It holds full authority over all transport operations throughout India, with representatives in every State and Union Territory entrusted with implementing the provisions of the 1988 Motor Vehicles Act. Presently, there are about 1100 RTOs in India spanning across all States and Union Territories :cite[1].</p>
+              
+              <p>The RTO grants permission for on-road presence, registers vehicles, authorises driving licences, and maintains drivers' databases. From overseeing vehicle registration details to tax collection, the RTO is responsible for many important aspects of the transportation department :cite[1]:cite[2].</p>
+              
+              <p>Key functions of RTO include:</p>
+              <ul style="padding-left: 20px;">
+                  <li>Vehicle registration and issuance of Registration Certificates (RC)</li>
+                  <li>Issuance of driving licenses</li>
+                  <li>Collection of road tax</li>
+                  <li>Maintaining database of vehicles and drivers</li>
+                  <li>Enforcement of transport rules and regulations</li>
+                  <li>Vehicle fitness certification</li>
+              </ul>
+          </div>
+      </div>
+  </section>
+
+  <!-- Fuel Price Section -->
+  <section style="padding: 40px 20px; background-color: white; text-align: center;">
+      <div style="max-width: 800px; margin: 0 auto;">
+          <h2 style="font-size: 1.8rem; margin-bottom: 30px; color: #2c3e50;">Today's Fuel Price in Delhi (24th April 2025)</h2>
+          <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+              <div style="background: #f8f9fa; border-radius: 8px; padding: 20px; min-width: 200px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                  <h3 style="margin-top: 0; color: #e74c3c;">Petrol</h3>
+                  <div style="font-size: 1.8rem; font-weight: 700; color: #2c3e50;">₹94.77/L</div>
+                  <p style="font-size: 0.9rem; color: #7f8c8d;">No change since yesterday</p>
+              </div>
+              <div style="background: #f8f9fa; border-radius: 8px; padding: 20px; min-width: 200px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                  <h3 style="margin-top: 0; color: #3498db;">Diesel</h3>
+                  <div style="font-size: 1.8rem; font-weight: 700; color: #2c3e50;">₹87.67/L</div>
+                  <p style="font-size: 0.9rem; color: #7f8c8d;">No change since yesterday</p>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- RTO in Different States -->
+  <section style="padding: 60px 20px; background-color: #1a5276; color: white;">
+      <div style="max-width: 1000px; margin: 0 auto;">
+          <h2 style="text-align: center; font-size: 2rem; margin-bottom: 40px;">RTO in Different States of India</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+              <div style="flex: 1; min-width: 200px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 20px; text-align: center; backdrop-filter: blur(5px);">
+                  <h3 style="margin-top: 0;">Maharashtra</h3>
+                  <p>MH series</p>
+              </div>
+              <div style="flex: 1; min-width: 200px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 20px; text-align: center; backdrop-filter: blur(5px);">
+                  <h3 style="margin-top: 0;">Delhi</h3>
+                  <p>DL series</p>
+              </div>
+              <div style="flex: 1; min-width: 200px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 20px; text-align: center; backdrop-filter: blur(5px);">
+                  <h3 style="margin-top: 0;">Karnataka</h3>
+                  <p>KA series</p>
+              </div>
+              <div style="flex: 1; min-width: 200px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 20px; text-align: center; backdrop-filter: blur(5px);">
+                  <h3 style="margin-top: 0;">Tamil Nadu</h3>
+                  <p>TN series</p>
+              </div>
+              <div style="flex: 1; min-width: 200px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 20px; text-align: center; backdrop-filter: blur(5px);">
+                  <h3 style="margin-top: 0;">Uttar Pradesh</h3>
+                  <p>UP series</p>
+              </div>
+              <div style="flex: 1; min-width: 200px; background: rgba(255,255,255,0.1); border-radius: 8px; padding: 20px; text-align: center; backdrop-filter: blur(5px);">
+                  <h3 style="margin-top: 0;">West Bengal</h3>
+                  <p>WB series</p>
+              </div>
+          </div>
+          <p style="text-align: center; margin-top: 30px;">There are about 1100 RTOs across all States and Union Territories in India :cite[1].</p>
+      </div>
+  </section>
+
+  <!-- Used Cars Section -->
+  <section style="padding: 60px 20px; background-color: white;">
+      <div style="max-width: 1200px; margin: 0 auto;">
+          <h2 style="text-align: center; font-size: 2rem; margin-bottom: 40px; color: #2c3e50;">Buy Used Cars in Popular Cities</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+              <div style="flex: 1; min-width: 250px; background: #f8f9fa; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;">
+                  <h3 style="margin-top: 0; color: #e74c3c;">Mumbai</h3>
+                  <p>Over 25,000 used cars available</p>
+                  <a href="#" style="display: inline-block; background-color: #1a5276; color: white; padding: 8px 20px; border-radius: 4px; text-decoration: none; font-size: 0.9rem; margin-top: 15px;">Browse Cars</a>
+              </div>
+              <div style="flex: 1; min-width: 250px; background: #f8f9fa; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;">
+                  <h3 style="margin-top: 0; color: #3498db;">Delhi</h3>
+                  <p>Over 22,000 used cars available</p>
+                  <a href="#" style="display: inline-block; background-color: #1a5276; color: white; padding: 8px 20px; border-radius: 4px; text-decoration: none; font-size: 0.9rem; margin-top: 15px;">Browse Cars</a>
+              </div>
+              <div style="flex: 1; min-width: 250px; background: #f8f9fa; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;">
+                  <h3 style="margin-top: 0; color: #2ecc71;">Bangalore</h3>
+                  <p>Over 18,000 used cars available</p>
+                  <a href="#" style="display: inline-block; background-color: #1a5276; color: white; padding: 8px 20px; border-radius: 4px; text-decoration: none; font-size: 0.9rem; margin-top: 15px;">Browse Cars</a>
+              </div>
+              <div style="flex: 1; min-width: 250px; background: #f8f9fa; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;">
+                  <h3 style="margin-top: 0; color: #9b59b6;">Hyderabad</h3>
+                  <p>Over 12,000 used cars available</p>
+                  <a href="#" style="display: inline-block; background-color: #1a5276; color: white; padding: 8px 20px; border-radius: 4px; text-decoration: none; font-size: 0.9rem; margin-top: 15px;">Browse Cars</a>
+              </div>
+              <div style="flex: 1; min-width: 250px; background: #f8f9fa; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;">
+                  <h3 style="margin-top: 0; color: #f39c12;">Chennai</h3>
+                  <p>Over 10,000 used cars available</p>
+                  <a href="#" style="display: inline-block; background-color: #1a5276; color: white; padding: 8px 20px; border-radius: 4px; text-decoration: none; font-size: 0.9rem; margin-top: 15px;">Browse Cars</a>
+              </div>
+              <div style="flex: 1; min-width: 250px; background: #f8f9fa; border-radius: 8px; padding: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center;">
+                  <h3 style="margin-top: 0; color: #1abc9c;">Pune</h3>
+                  <p>Over 8,000 used cars available</p>
+                  <a href="#" style="display: inline-block; background-color: #1a5276; color: white; padding: 8px 20px; border-radius: 4px; text-decoration: none; font-size: 0.9rem; margin-top: 15px;">Browse Cars</a>
+              </div>
+          </div>
+          <p style="text-align: center; margin-top: 40px;">India has over 100,000 used cars listed across various platforms :cite[3]:cite[6].</p>
+      </div>
+  </section>
+
+<footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>

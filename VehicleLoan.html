@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+
+  <div style="max-width: 1800px; margin: 40px auto; padding: 40px; background-color: #1e3a8a; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); font-family: Arial, sans-serif; display: flex; align-items: center; justify-content: space-between; gap: 40px; color: #ffffff; flex-wrap: wrap;">
+
+    <!-- Left Side Content -->
+    <div style="flex: 1; min-width: 300px;">
+      <h2 style="font-size: 34px; color: #ffffff; margin-bottom: 20px;">Hitaishi Vehicle Finance Solutions</h2>
+      <h2 style="font-size: 25px; line-height: 1.6;">
+        Buy your dream vehicle with <br> affordable used vehicle loans
+      </h2>
+  
+      <a href="#loan-application" style="display: inline-block; margin-top: 30px; padding: 12px 28px; background-color: white; color: #1e3a8a; font-weight: bold; font-size: 16px; text-decoration: none; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: background-color 0.3s;">
+        Apply for Loan
+      </a>
+  
+      <h2 style="font-size: 13px; line-height: 1.6; margin-top: 20px;">
+        ANY VEHICLE . ANY SELLER . ANYWHERE
+      </h2>
+    </div>
+  
+    <!-- Right Side Image -->
+    <div style="flex: 1; text-align: center; min-width: 300px;">
+      <img src="finance/finance 2 image.avif" alt="Vehicle Finance" style="width: 100%; max-width: 500px; height: auto; border-radius: 12px;">
+    </div>
+  
+  </div>
+  
+    
+  <div style="max-width: 1200px; height: 500px; overflow-y: auto; margin: 40px auto; padding: 20px; background-color: #f9fafb; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); font-family: Arial, sans-serif;">
+
+    <!-- Step 1 -->
+    <div style="display: flex; align-items: flex-start; margin-bottom: 40px;">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+        1
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">Share basic details</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Enter few personal & address details for us to check eligiblity.
+        </p>
+      </div>
+    </div>
+  
+    <!-- Step 2 -->
+    <div style="display: flex; align-items: flex-start; margin-bottom: 40px;">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+        2
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">Add car details</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Provide required details of the car for your loan.
+        </p>
+      </div>
+    </div>
+  
+    <!-- Step 3 -->
+    <div style="display: flex; align-items: flex-start; margin-bottom: 40px;">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+        3
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">Customize offer</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Personalize your loan offer with add-on service packages.
+        </p>
+      </div>
+    </div>
+  
+    <!-- Step 4 -->
+    <div style="display: flex; align-items: flex-start; margin-bottom: 40px;">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+        4
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">KYC & E-sign</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Complete few digital steps of KYC & E-sign agreement.
+        </p>
+      </div>
+    </div>
+
+     <!-- Step 5 -->
+     <div style="display: flex; align-items: flex-start; margin-bottom: 40px;">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+      5
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">Amount disbursal</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Money will be transferred to the seller’s account you provide
+        </p>
+      </div>
+    </div>
+  
+  </div>
+
+  <div style="max-width: 500px; margin: 40px auto; padding: 30px; background-color: #f3f4f6; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); font-family: Arial, sans-serif;">
+
+    <h2 style="text-align: center; font-size: 24px; color: #1e3a8a; margin-bottom: 20px;">EMI Calculator</h2>
+  
+    <!-- Loan Amount -->
+    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #1f2937;">Loan Amount (₹)</label>
+    <input id="loanAmount" type="number" value="500000" style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+  
+    <!-- Interest Rate -->
+    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #1f2937;">Annual Interest Rate (%)</label>
+    <input id="interestRate" type="number" step="0.01" value="8.5" style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+  
+    <!-- Loan Tenure -->
+    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #1f2937;">Tenure (Years)</label>
+    <input id="loanTenure" type="number" value="5" style="width: 100%; padding: 10px; margin-bottom: 30px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+  
+    <!-- Calculate Button -->
+    <button onclick="calculateEMI()" style="width: 100%; background-color: #1e3a8a; color: #fff; padding: 12px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+      Calculate EMI
+    </button>
+  
+    <!-- Result -->
+    <div id="emiResult" style="margin-top: 25px; font-size: 16px; color: #1f2937; text-align: center;"></div>
+  </div>
+  
+  <script>
+    function calculateEMI() {
+      const P = parseFloat(document.getElementById('loanAmount').value);
+      const annualRate = parseFloat(document.getElementById('interestRate').value);
+      const N = parseFloat(document.getElementById('loanTenure').value) * 12;
+      const R = annualRate / 12 / 100;
+  
+      if (!P || !annualRate || !N) {
+        document.getElementById('emiResult').innerHTML = "Please enter valid inputs.";
+        return;
+      }
+  
+      const EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      const totalPayment = EMI * N;
+      const totalInterest = totalPayment - P;
+  
+      document.getElementById('emiResult').innerHTML = `
+        <strong>Monthly EMI:</strong> ₹${EMI.toFixed(2)}<br>
+        <strong>Total Payment:</strong> ₹${totalPayment.toFixed(2)}<br>
+        <strong>Total Interest:</strong> ₹${totalInterest.toFixed(2)}
+      `;
+    }
+  </script>
+
+<h1 style="text-align: center; font-size: 32px; color:black; font-weight: bold; margin-bottom: 30px; font-family: Arial, sans-serif; letter-spacing: 1px;">
+  Eligibility criteria and documents required for a used car loan
+
+</h1>
+
+<div style="max-width: 1200px; margin: 40px auto; display: flex; gap: 30px; flex-wrap: wrap; font-family: Arial, sans-serif;">
+
+  <!-- Eligibility Criteria Card -->
+  <div style="flex: 1; min-width: 300px; background-color: #f3f4f6; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="color: #1e3a8a; font-size: 24px; margin-bottom: 20px;">Eligibility Criteria</h2>
+    <ul style="color: #374151; font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li>✔ Indian resident aged 21 to 65 years</li>
+      <li>✔ Salaried or self-employed with stable income</li>
+      <li>✔ Minimum annual income of ₹2.5 Lakhs</li>
+      <li>✔ Good credit history (CIBIL score 650+ preferred)</li>
+      <li>✔ Valid driving license</li>
+    </ul>
+  </div>
+
+  <!-- Documents Required Card -->
+  <div style="flex: 1; min-width: 300px; background-color: #f3f4f6; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="color: #1e3a8a; font-size: 24px; margin-bottom: 20px;">Documents Required</h2>
+    <ul style="color: #374151; font-size: 16px; line-height: 1.6; padding-left: 20px;">
+      <li>✔ Identity proof (Aadhar, PAN, Passport)</li>
+      <li>✔ Address proof (Utility bill, Rent agreement)</li>
+      <li>✔ Income proof (Salary slips, ITR, bank statements)</li>
+      <li>✔ Vehicle registration certificate (RC)</li>
+      <li>✔ Passport-size photographs</li>
+    </ul>
+  </div>
+
+</div>
+
+  
+
+  <h1 style="text-align: left; font-size: 32px; color:black; font-weight: bold; margin-bottom: 30px; font-family: Arial, sans-serif; letter-spacing: 1px;">
+    15+ Lending Partners
+  </h1>
+  
+
+  <div style="max-width: 100%; overflow: hidden; background-color: #f9fafb; padding: 20px 0; margin: 40px 0;">
+    <div style="display: flex; animation: scrollLeft 30s linear infinite; gap: 60px; padding: 10px 0; width: max-content;">
+  
+      <!-- Partner Logos (Repeat/Replace as needed) -->
+      <img src="sbi image.jpeg" alt="SBI" style="height: 50px;">
+      <img src="finance/hdfc image.png" alt="HDFC" style="height: 50px;">
+      <img src="finance/icici image.png" alt="ICICI" style="height: 50px;">
+      <img src="finance/axis image.png" alt="Axis Bank" style="height: 50px;">
+      <img src="finance/kotak image.png" alt="Kotak" style="height: 50px;">
+      <img src="finance/bajaj image.png" alt="Bajaj Finance" style="height: 50px;">
+      <img src="finance/indusind image.jpeg" alt="IndusInd" style="height: 50px;">
+      <img src="finance/yes image.png" alt="Yes Bank" style="height: 50px;">
+      <img src="finance/idfc image.png" alt="IDFC First" style="height: 50px;">
+      <img src="finance/pnb image.png" alt="PNB" style="height: 50px;">
+      <img src="finance/bank of india image.png" alt="Bank of India" style="height: 50px;">
+      <img src="finance/union bank image.png" alt="Union Bank" style="height: 50px;">
+      <img src="finance/fedaral image.jpeg" alt="Federal Bank" style="height: 50px;">
+      <img src="finance/muthoot image.png" alt="Muthoot Finance" style="height: 50px;">
+      <img src="finance/mahindra image.png" alt="Mahindra Finance" style="height: 50px;">
+      <!-- Duplicate some for continuous scroll effect -->
+  
+    </div>
+  </div>
+  
+  <!-- Inline Animation -->
+  <style>
+  @keyframes scrollLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  </style>
+
+<footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+  
+  
+      
+      
+    
+</body>
+</html>

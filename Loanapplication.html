@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+   <body style="margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6;">
+
+    <!-- Hero Section -->
+    <div style="background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; padding: 80px 30px; text-align: center;">
+      <h1 style="font-size: 42px; margin-bottom: 20px; font-weight: 700;">Personal Loans Tailored for You</h1>
+      <p style="font-size: 20px; max-width: 800px; margin: 0 auto 30px; line-height: 1.6;">
+        Get funds for your dreams with competitive interest rates, flexible repayment options, and quick disbursal
+      </p>
+      <div style="display: flex; justify-content: center; gap: 20px; margin-top: 40px;">
+        <a href="#loanForm" style="display: inline-block; padding: 16px 32px; background-color: #fff; color: #1e3a8a; font-weight: bold; border-radius: 8px; text-decoration: none; font-size: 18px;">Apply Now</a>
+        <a href="#features" style="display: inline-block; padding: 16px 32px; background-color: transparent; color: #fff; font-weight: bold; border-radius: 8px; text-decoration: none; font-size: 18px; border: 2px solid #fff;">Learn More</a>
+      </div>
+    </div>
+  
+
+
+  <!-- Loan Calculator -->
+  <div style="max-width: 1000px; margin: 60px auto; padding: 40px; background-color: #ffffff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+    <h2 style="text-align: center; color: #1e3a8a; margin-bottom: 30px; font-size: 32px;">Personal Loan EMI Calculator</h2>
+    
+    <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+      <!-- Sliders Section -->
+      <div style="flex: 1; min-width: 300px;">
+        <!-- Loan Amount -->
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">Loan Amount (₹)</label>
+          <input type="range" min="50000" max="1000000" value="500000" style="width: 100%;" oninput="updateLoanAmount(this.value)">
+          <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+            <span>50K</span>
+            <span id="loanAmountValue" style="font-weight: bold;">5L</span>
+            <span>10L</span>
+          </div>
+        </div>
+
+        <!-- Tenure -->
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">Tenure (Months)</label>
+          <input type="range" min="6" max="60" value="36" style="width: 100%;" oninput="updateTenure(this.value)">
+          <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+            <span>6</span>
+            <span id="tenureValue" style="font-weight: bold;">36</span>
+            <span>60</span>
+          </div>
+        </div>
+
+        <!-- Interest Rate -->
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">Interest Rate (%)</label>
+          <input type="range" min="10" max="24" value="12" step="0.5" style="width: 100%;" oninput="updateInterest(this.value)">
+          <div style="display: flex; justify-content: space-between; margin-top: 5px;">
+            <span>10%</span>
+            <span id="interestValue" style="font-weight: bold;">12%</span>
+            <span>24%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMI Result Section -->
+      <div style="flex: 1; min-width: 300px; background-color: #f0f7ff; border-radius: 12px; padding: 30px; display: flex; flex-direction: column; justify-content: center;">
+        <div style="text-align: center; margin-bottom: 30px;">
+          <p style="color: #64748b; margin-bottom: 5px;">Your Estimated EMI</p>
+          <p id="emiResult" style="font-size: 36px; color: #1e3a8a; font-weight: bold; margin: 0;">₹16,607</p>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+          <span>Total Interest</span>
+          <span id="totalInterest" style="font-weight: bold;">₹97,852</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+          <span>Total Payment</span>
+          <span id="totalPayment" style="font-weight: bold;">₹5,97,852</span>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span>Loan Amount</span>
+          <span id="displayLoanAmount" style="font-weight: bold;">₹5,00,000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    let loanAmount = 500000;
+    let tenure = 36;
+    let interestRate = 12;
+
+    function updateLoanAmount(value) {
+      loanAmount = parseInt(value);
+      document.getElementById("loanAmountValue").innerText = `${(loanAmount / 100000).toFixed(1)}L`;
+      document.getElementById("displayLoanAmount").innerText = `₹${loanAmount.toLocaleString()}`;
+      calculateEMI();
+    }
+
+    function updateTenure(value) {
+      tenure = parseInt(value);
+      document.getElementById("tenureValue").innerText = value;
+      calculateEMI();
+    }
+
+    function updateInterest(value) {
+      interestRate = parseFloat(value);
+      document.getElementById("interestValue").innerText = `${interestRate}%`;
+      calculateEMI();
+    }
+
+    function calculateEMI() {
+      let monthlyInterest = interestRate / 12 / 100;
+      let emi = loanAmount * monthlyInterest * Math.pow(1 + monthlyInterest, tenure) / (Math.pow(1 + monthlyInterest, tenure) - 1);
+      let totalPayment = emi * tenure;
+      let totalInterest = totalPayment - loanAmount;
+
+      document.getElementById("emiResult").innerText = `₹${Math.round(emi).toLocaleString()}`;
+      document.getElementById("totalInterest").innerText = `₹${Math.round(totalInterest).toLocaleString()}`;
+      document.getElementById("totalPayment").innerText = `₹${Math.round(totalPayment).toLocaleString()}`;
+    }
+
+    // Initial calculation on load
+    window.onload = calculateEMI;
+  </script>
+
+
+
+  
+    <!-- Features Section -->
+    <div id="features" style="max-width: 1200px; margin: 80px auto; padding: 0 30px;">
+      <h2 style="text-align: center; color: #1e3a8a; margin-bottom: 50px; font-size: 32px;">Why Choose Our Personal Loan?</h2>
+      
+      <div style="display: flex; flex-wrap: wrap; gap: 30px; justify-content: center;">
+        <div style="flex: 1; min-width: 250px; max-width: 350px; background-color: #ffffff; border-radius: 12px; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+          <div style="background-color: #dbeafe; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+            <span style="font-size: 24px;">⚡</span>
+          </div>
+          <h3 style="color: #1e3a8a; margin-top: 0;">Quick Disbursal</h3>
+          <p style="color: #64748b;">Get funds transferred to your account within 24-48 hours of approval</p>
+        </div>
+        
+        <div style="flex: 1; min-width: 250px; max-width: 350px; background-color: #ffffff; border-radius: 12px; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+          <div style="background-color: #dbeafe; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+            <span style="font-size: 24px;">💳</span>
+          </div>
+          <h3 style="color: #1e3a8a; margin-top: 0;">No Collateral</h3>
+          <p style="color: #64748b;">Unsecured loans without any need for property or asset pledge</p>
+        </div>
+        
+        <div style="flex: 1; min-width: 250px; max-width: 350px; background-color: #ffffff; border-radius: 12px; padding: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+          <div style="background-color: #dbeafe; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+            <span style="font-size: 24px;">🔄</span>
+          </div>
+          <h3 style="color: #1e3a8a; margin-top: 0;">Flexible Repayment</h3>
+          <p style="color: #64748b;">Choose tenure from 6 months to 5 years as per your convenience</p>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Eligibility & Documents -->
+    <div style="max-width: 1200px; margin: 80px auto; padding: 0 30px;">
+      <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+        <div style="flex: 1; min-width: 300px; background-color: #ffffff; border-radius: 16px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+          <h2 style="color: #1e3a8a; margin-top: 0; font-size: 28px;">Eligibility Criteria</h2>
+          <ul style="color: #374151; line-height: 2; padding-left: 20px;">
+            <li>✔ Minimum Age: 21 years</li>
+            <li>✔ Maximum Age: 60 years (at loan maturity)</li>
+            <li>✔ Minimum Income: ₹15,000/month for salaried</li>
+            <li>✔ Minimum Income: ₹2 Lakhs/year for self-employed</li>
+            <li>✔ Minimum Credit Score: 650</li>
+            <li>✔ Minimum Employment: 1 year for salaried</li>
+            <li>✔ Minimum Business: 2 years for self-employed</li>
+          </ul>
+        </div>
+        
+        <div style="flex: 1; min-width: 300px; background-color: #ffffff; border-radius: 16px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+          <h2 style="color: #92400e; margin-top: 0; font-size: 28px;">Documents Required</h2>
+          <h3 style="color: #1e3a8a; margin-top: 20px;">For Salaried Individuals</h3>
+          <ul style="color: #374151; line-height: 2; padding-left: 20px;">
+            <li>✔ Identity Proof (PAN Card + Aadhaar)</li>
+            <li>✔ Address Proof (Passport/Utility Bill)</li>
+            <li>✔ Last 3 months salary slips</li>
+            <li>✔ Last 6 months bank statements</li>
+            <li>✔ Form 16 or ITR (if applicable)</li>
+          </ul>
+          
+          <h3 style="color: #1e3a8a; margin-top: 20px;">For Self-Employed</h3>
+          <ul style="color: #374151; line-height: 2; padding-left: 20px;">
+            <li>✔ Identity & Address Proof</li>
+            <li>✔ Business proof (GST/Certificate of Practice)</li>
+            <li>✔ Last 2 years ITR with computation</li>
+            <li>✔ Last 6 months business bank statements</li>
+            <li>✔ Business continuity proof</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Interest Rates -->
+    <div style="max-width: 1000px; margin: 80px auto; padding: 40px; background-color: #ffffff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+      <h2 style="text-align: center; color: #1e3a8a; margin-bottom: 40px; font-size: 32px;">Personal Loan Interest Rates</h2>
+      
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background-color: #1e3a8a; color: white;">
+              <th style="padding: 15px; text-align: left;">Loan Amount</th>
+              <th style="padding: 15px; text-align: left;">Salaried Individuals</th>
+              <th style="padding: 15px; text-align: left;">Self-Employed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #e5e7eb;">
+              <td style="padding: 15px;">Up to ₹2 Lakhs</td>
+              <td style="padding: 15px;">12.5% - 16% p.a.</td>
+              <td style="padding: 15px;">14% - 18% p.a.</td>
+            </tr>
+            <tr style="border-bottom: 1px solid #e5e7eb;">
+              <td style="padding: 15px;">₹2-5 Lakhs</td>
+              <td style="padding: 15px;">11.5% - 15% p.a.</td>
+              <td style="padding: 15px;">13% - 16.5% p.a.</td>
+            </tr>
+            <tr>
+              <td style="padding: 15px;">Above ₹5 Lakhs</td>
+              <td style="padding: 15px;">10.5% - 14% p.a.</td>
+              <td style="padding: 15px;">12% - 15% p.a.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div style="margin-top: 30px; padding: 20px; background-color: #f0f7ff; border-radius: 12px;">
+        <p style="color: #1e3a8a; font-weight: bold; margin: 0;">Note: Interest rates may vary based on credit score, income, and relationship with the bank. Processing fee of 1-2% of loan amount applies.</p>
+      </div>
+    </div>
+  
+    <!-- Application Form -->
+    <div id="loanForm" style="max-width: 800px; margin: 80px auto; padding: 50px; background-color: #ffffff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+      <h2 style="text-align: center; color: #1e3a8a; margin-bottom: 40px; font-size: 32px;">Apply for Personal Loan</h2>
+      
+      <form onsubmit="submitPersonalLoan(event)" style="max-width: 600px; margin: 0 auto;">
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">Full Name*</label>
+          <input type="text" required placeholder="Enter your full name" style="width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px;">
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">Mobile Number*</label>
+          <input type="tel" required placeholder="Enter 10-digit mobile number" style="width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px;">
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">Email Address*</label>
+          <input type="email" required placeholder="Enter your email" style="width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px;">
+        </div>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 25px;">
+          <div style="flex: 1; min-width: 200px;">
+            <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">Loan Amount (₹)*</label>
+            <input type="number" required placeholder="e.g., 500000" style="width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px;">
+          </div>
+          <div style="flex: 1; min-width: 200px;">
+            <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">City*</label>
+            <input type="text" required placeholder="Your city" style="width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px;">
+          </div>
+        </div>
+        
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">Employment Type*</label>
+          <select required style="width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px;">
+            <option value="">Select Employment Type</option>
+            <option>Salaried</option>
+            <option>Self-Employed</option>
+            <option>Professional</option>
+            <option>Business Owner</option>
+          </select>
+        </div>
+        
+        <div style="margin-bottom: 30px;">
+          <label style="display: block; margin-bottom: 10px; font-weight: bold; color: #374151;">Monthly Income (₹)*</label>
+          <input type="number" required placeholder="Your net monthly income" style="width: 100%; padding: 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 16px;">
+        </div>
+        
+        <button type="submit" style="width: 100%; padding: 16px; background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer;">Submit Application</button>
+        
+        <p style="text-align: center; margin-top: 20px; color: #64748b;">By submitting, you agree to our <a href="#" style="color: #1e3a8a;">Terms & Conditions</a></p>
+      </form>
+      
+      <p id="loanMsg" style="text-align: center; margin-top: 30px; padding: 20px; border-radius: 8px; display: none;"></p>
+    </div>
+  
+    <!-- FAQ Section -->
+    <div style="max-width: 1000px; margin: 80px auto; padding: 0 30px;">
+      <h2 style="text-align: center; color: #1e3a8a; margin-bottom: 50px; font-size: 32px;">Frequently Asked Questions</h2>
+      
+      <div style="max-width: 800px; margin: 0 auto;">
+        <details style="margin-bottom: 20px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px;">
+          <summary style="font-weight: bold; font-size: 18px; color: #1e3a8a; cursor: pointer;">What is the maximum loan amount I can get?</summary>
+          <p style="margin-top: 15px; color: #374151; line-height: 1.6;">You can get a personal loan up to ₹10 lakhs, depending on your income, credit score, and repayment capacity. For salaried individuals, the maximum is typically 10-12 times your monthly income, while for self-employed professionals it's based on your annual income and business profitability.</p>
+        </details>
+        
+        <details style="margin-bottom: 20px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px;">
+          <summary style="font-weight: bold; font-size: 18px; color: #1e3a8a; cursor: pointer;">How long does it take to get loan approval?</summary>
+          <p style="margin-top: 15px; color: #374151; line-height: 1.6;">For complete applications with all required documents, approval can be as quick as 30 minutes for pre-approved customers. Typically, it takes 1-2 working days for verification and approval. Once approved, funds are usually disbursed within 24 hours.</p>
+        </details>
+        
+        <details style="margin-bottom: 20px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px;">
+          <summary style="font-weight: bold; font-size: 18px; color: #1e3a8a; cursor: pointer;">Can I prepay my personal loan?</summary>
+          <p style="margin-top: 15px; color: #374151; line-height: 1.6;">Yes, most lenders allow prepayment after 6-12 EMIs have been paid. There may be a prepayment charge of 2-5% on the outstanding amount. Some lenders offer free prepayment for floating rate loans.</p>
+        </details>
+        
+        <details style="margin-bottom: 20px; border: 1px solid #e5e7eb; border-radius: 8px; padding: 20px;">
+          <summary style="font-weight: bold; font-size: 18px; color: #1e3a8a; cursor: pointer;">What if I miss an EMI payment?</summary>
+          <p style="margin-top: 15px; color: #374151; line-height: 1.6;">Late payments attract penalty charges (2-3% per month) and may negatively impact your credit score. We recommend setting up auto-debit or payment reminders. If you anticipate difficulty in payment, contact us immediately for possible restructuring options.</p>
+        </details>
+      </div>
+    </div>
+  
+
+<footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>

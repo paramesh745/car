@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+   <div id="carSearchContainer" style="flex: 1; display: flex; justify-content: center; align-items: center; margin-bottom: 20px;">
+    <input 
+        type="text" 
+        id="carSearch" 
+        placeholder="Search cars, models..." 
+        oninput="searchCar()" 
+        style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+        onfocus="this.style.borderColor='#1e90ff'" 
+        onblur="this.style.borderColor='#ccc'">
+</div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+ <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+    </ol>
+  </nav> 
+
+
+
+ <body style="font-family: Arial, sans-serif; background-color: #f2f2f2; padding: 20px;">
+  <div id="carContainer" style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+    <div onclick="openCarPopup('Audi A6', 'Car', 'Audi', 'A6', 'KA01AB1234', '5500000', 'Excellent condition, 20,000 km driven', 'audi a6 image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/audi a6 image.jpeg" alt="Audi A6" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Audi A6</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹55 Lakhs</p>
+    </div>
+    <div onclick="openCarPopup('BMW X5', 'Car', 'BMW', 'X5', 'MH02CD4567', '8500000', 'Well-maintained, 15,000 km driven', 'bmw x5 image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/bmw x5 image.jpeg" alt="BMW X5" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">BMW X5</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹85 Lakhs</p>
+    </div>
+    <div onclick="openCarPopup('Tesla Model 3', 'Car', 'Tesla', 'Model 3', 'TN03EF7890', '7000000', 'Like new, 10,000 km driven', 'tesla model 3 image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/tesla modal 3 image.jpeg" alt="Tesla Model 3" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Tesla Model 3</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹70 Lakhs</p>
+    </div>
+    <div onclick="openCarPopup('Mercedes C-Class', 'Car', 'Mercedes', 'C-Class', 'DL04GH1234', '6000000', 'Top condition, 25,000 km driven', 'mercedes c-class image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/Mercedes C-Class image.jpeg" alt="Mercedes C-Class" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Mercedes C-Class</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹60 Lakhs</p>
+    </div>
+    <div onclick="openCarPopup('Kia Seltos', 'Car', 'Kia', 'Seltos', 'KA05IJ5678', '1500000', 'Good condition, 30,000 km driven', 'kia seltos image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/Kia Seltos image.jpeg" alt="Kia Seltos" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Kia Seltos</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹15 Lakhs</p>
+    </div>
+    <div onclick="openCarPopup('Maruti Swift', 'Car', 'Maruti', 'Swift', 'UP06KL9012', '600000', 'Well-maintained, 40,000 km driven', 'maruti swift image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/Maruti Swift image.jpeg" alt="Maruti Swift" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Maruti Swift</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹6 Lakh</p>
+    </div>
+    <div onclick="openCarPopup('Hyundai Creta', 'Car', 'Hyundai', 'Creta', 'MH07MN3456', '1100000', 'Excellent condition, 35,000 km driven', 'hyundai creta image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/Hyundai Creta image.jpeg" alt="Hyundai Creta" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Hyundai Creta</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹11 Lakh</p>
+    </div>
+    <div onclick="openCarPopup('Tata Nexon', 'Car', 'Tata', 'Nexon', 'TN08OP6789', '800000', 'Like new, 20,000 km driven', 'tata nexon image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/Tata Nexon image.jpeg" alt="Tata Nexon" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Tata Nexon</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹8 Lakh</p>
+    </div>
+    <div onclick="openCarPopup('Mahindra Thar', 'Car', 'Mahindra', 'Thar', 'DL09QR0123', '1400000', 'Rugged condition, 25,000 km driven', 'mahindra thar image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/Mahindra Thar image.jpeg" alt="Mahindra Thar" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Mahindra Thar</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹14 Lakh</p>
+    </div>
+    <div onclick="openCarPopup('MG Hector', 'Car', 'MG', 'Hector', 'KA10ST4567', '1400000', 'Premium condition, 18,000 km driven', 'mg hector image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/MG Hector image.jpeg" alt="MG Hector" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">MG Hector</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹14 Lakh</p>
+    </div>
+    <div onclick="openCarPopup('Innova Crysta', 'Car', 'Toyota', 'Innova Crysta', 'UP11UV7890', '2000000', 'Family-friendly, 30,000 km driven', 'innova crysta image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/Innova Crysta image.jpeg" alt="Innova Crysta" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Innova Crysta</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹20 Lakh</p>
+    </div>
+    <div onclick="openCarPopup('Honda City', 'Car', 'Honda', 'City', 'MH12WX1234', '1200000', 'Smooth drive, 22,000 km driven', 'honda city image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/Honda City image.jpeg" alt="Honda City" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Honda City</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹12 Lakh</p>
+    </div>
+    <div onclick="openCarPopup('Renault Kwid', 'Car', 'Renault', 'Kwid', 'TN13YZ5678', '500000', 'Budget-friendly, 45,000 km driven', 'renault kwid image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/Renault Kwid image.jpeg" alt="Renault Kwid" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">Renault Kwid</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹5 Lakh</p>
+    </div>
+    <div onclick="openCarPopup('VW Virtus', 'Car', 'Volkswagen', 'Virtus', 'DL14AB9012', '1150000', 'Modern design, 15,000 km driven', 'vw virtus image.jpeg')" style="cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;">
+      <img src="finance/VW Virtus image.jpeg" alt="VW Virtus" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+      <h4 style="margin: 10px 0 5px; color: #333;">VW Virtus</h4>
+      <p style="color: #007BFF; font-weight: bold;">₹11.5 Lakh</p>
+    </div>
+  </div>
+
+  <div id="carModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); z-index: 1000; overflow-y: auto; padding: 20px;">
+    <div style="background: white; margin: 5% auto; width: 85%; max-width: 900px; border-radius: 15px; box-shadow: 0 15px 50px rgba(0,0,0,0.3); position: relative; overflow: hidden; animation: modalOpen 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+      <span class="close" onclick="closeModal()" style="position: absolute; top: 20px; right: 25px; color: #aaa; font-size: 32px; font-weight: bold; cursor: pointer; transition: all 0.3s; z-index: 10;">×</span>
+      <div style="display: flex; flex-direction: column; padding: 0;">
+        <div style="display: flex; padding: 40px; background: linear-gradient(135deg, #1a2a6c, #b21f1f); color: white;">
+          <img id="modalCarImage" src="" alt="" style="flex: 1; max-width: 450px; height: 300px; object-fit: contain; border-radius: 10px; background: white; padding: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.2);">
+          <div style="flex: 1; padding: 0 30px;">
+            <h2 id="modalCarName" style="font-size: 2.5rem; margin-bottom: 15px;"></h2>
+            <div id="modalCarPrice" style="font-size: 2rem; font-weight: bold; color: #ffd700; margin-bottom: 20px;"></div>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin: 20px 0;">
+              <div style="background: rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 8px; display: flex; align-items: center;">
+                <i class="fas fa-gas-pump" style="margin-right: 10px; font-size: 1.2rem;"></i>
+                <span id="modalFuelType"></span>
+              </div>
+              <div style="background: rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 8px; display: flex; align-items: center;">
+                <i class="fas fa-tachometer-alt" style="margin-right: 10px; font-size: 1.2rem;"></i>
+                <span id="modalMileage"></span>
+              </div>
+              <div style="background: rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 8px; display: flex; align-items: center;">
+                <i class="fas fa-car" style="margin-right: 10px; font-size: 1.2rem;"></i>
+                <span id="modalTransmission"></span>
+              </div>
+              <div style="background: rgba(255, 255, 255, 0.15); padding: 12px; border-radius: 8px; display: flex; align-items: center;">
+                <i class="fas fa-cogs" style="margin-right: 10px; font-size: 1.2rem;"></i>
+                <span id="modalEngine"></span>
+              </div>
+            </div>
+            <p id="modalCarDescription" style="line-height: 1.6;"></p>
+          </div>
+        </div>
+        <div style="padding: 30px 40px;">
+          <h3 style="font-size: 1.8rem; margin-bottom: 20px; color: #1a2a6c; border-bottom: 2px solid #e9ecef; padding-bottom: 10px;">Key Features</h3>
+          <div id="modalFeatures" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;"></div>
+        </div>
+        <div style="padding: 30px 40px; background: #f8f9fa;">
+          <h3 style="font-size: 1.8rem; margin-bottom: 25px; color: #1a2a6c;">Apply to Purchase</h3>
+          <form id="buyForm" onsubmit="handleFormSubmit(event)">
+            <div style="display: flex; gap: 25px; margin-bottom: 20px;">
+              <div style="flex: 1;">
+                <label for="name" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Full Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+              </div>
+              <div style="flex: 1;">
+                <label for="email" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+              </div>
+            </div>
+            <div style="display: flex; gap: 25px; margin-bottom: 20px;">
+              <div style="flex: 1;">
+                <label for="phone" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+              </div>
+              <div style="flex: 1;">
+                <label for="location" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Location</label>
+                <select id="location" name="location" required style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                  <option value="">Select your city</option>
+                  <option value="delhi">Delhi</option>
+                  <option value="mumbai">Mumbai</option>
+                  <option value="bangalore">Bangalore</option>
+                  <option value="chennai">Chennai</option>
+                  <option value="kolkata">Kolkata</option>
+                  <option value="hyderabad">Hyderabad</option>
+                </select>
+              </div>
+            </div>
+            <div style="flex: 1;">
+              <label for="message" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Additional Information</label>
+              <textarea id="message" name="message" placeholder="Any special requests or requirements..." style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s; min-height: 120px; resize: vertical;"></textarea>
+            </div>
+            <div style="background: white; border-radius: 10px; padding: 25px; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e9ecef; max-height: 400px; overflow-y: auto;">
+              <h4 style="font-size: 1.4rem; margin-bottom: 20px; color: #1a2a6c; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-lock" style="color: #28a745;"></i> Secure Payment Details
+              </h4>
+              <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                <div class="payment-method active" data-method="card" style="flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                  <i class="fas fa-credit-card" style="font-size: 2rem; margin-bottom: 10px; color: #495057;"></i>
+                  <span style="display: block; font-weight: 600;">Credit/Debit Card</span>
+                </div>
+                <div class="payment-method" data-method="netbanking" style="flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                  <i class="fas fa-university" style="font-size: 2rem; margin-bottom: 10px; color: #495057;"></i>
+                  <span style="display: block; font-weight: 600;">Net Banking</span>
+                </div>
+                <div class="payment-method" data-method="upi" style="flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;">
+                  <i class="fas fa-mobile-alt" style="font-size: 2rem; margin-bottom: 10px; color: #495057;"></i>
+                  <span style="display: block; font-weight: 600;">UPI</span>
+                </div>
+              </div>
+              <div id="cardForm" class="payment-form" style="display: block; padding: 20px; background: #f8f9fa; border-radius: 8px; margin-top: 15px; animation: fadeIn 0.4s ease;">
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa" style="height: 30px; object-fit: contain;">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" style="height: 30px; object-fit: contain;">
+                  <img src="finance/rupay image.jpeg" alt="RuPay" style="height: 30px; object-fit: contain;">
+                </div>
+                <div style="flex: 1;">
+                  <label for="cardNumber" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Card Number</label>
+                  <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                </div>
+                <div style="display: flex; gap: 15px;">
+                  <div style="flex: 2;">
+                    <label for="cardName" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Name on Card</label>
+                    <input type="text" id="cardName" name="cardName" placeholder="John Doe" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                  </div>
+                  <div style="flex: 1;">
+                    <label for="expiryDate" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Expiry Date</label>
+                    <input type="text" id="expiryDate" name="expiryDate" placeholder="MM/YY" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                  </div>
+                  <div style="flex: 1;">
+                    <label for="cvv" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">CVV</label>
+                    <input type="text" id="cvv" name="cvv" placeholder="123" maxlength="3" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                  </div>
+                </div>
+              </div>
+              <div id="netbankingForm" class="payment-form" style="display: none; padding: 20px; background: #f8f9fa; border-radius: 8px; margin-top: 15px; animation: fadeIn 0.4s ease;">
+                <div style="flex: 1;">
+                  <label for="bank" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">Select Bank</label>
+                  <select id="bank" name="bank" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                    <option value="">Select your bank</option>
+                    <option value="sbi">State Bank of India</option>
+                    <option value="hdfc">HDFC Bank</option>
+                    <option value="icici">ICICI Bank</option>
+                    <option value="axis">Axis Bank</option>
+                    <option value="kotak">Kotak Mahindra Bank</option>
+                  </select>
+                </div>
+              </div>
+              <div id="upiForm" class="payment-form" style="display: none; padding: 20px; background: #f8f9fa; border-radius: 8px; margin-top: 15px; animation: fadeIn 0.4s ease;">
+                <div style="flex: 1;">
+                  <label for="upiId" style="display: block; margin-bottom: 8px; font-weight: 600; color: #495057;">UPI ID</label>
+                  <input type="text" id="upiId" name="upiId" placeholder="yourname@upi" style="width: 100%; padding: 14px; border: 2px solid #dee2e6; border-radius: 8px; font-size: 1rem; transition: all 0.3s;">
+                </div>
+              </div>
+              <div style="background: #e8f4ff; border-left: 4px solid #007BFF; padding: 12px 15px; border-radius: 4px; margin-top: 15px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-shield-alt" style="color: #007BFF; font-size: 1.2rem;"></i>
+                <span>Your payment details are securely encrypted and processed</span>
+              </div>
+            </div>
+            <div id="errorMessage" style="color: #e74c3c; font-size: 0.9rem; margin-top: 10px; text-align: center; font-weight: 600;"></div>
+            <button type="submit" style="background: linear-gradient(135deg, #1a2a6c, #b21f1f); color: white; border: none; padding: 16px 35px; font-size: 1.1rem; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-weight: bold; display: block; width: 100%; margin-top: 20px;">Complete Purchase</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="newCarPopup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000;">
+    <div style="background: #fff; width: 90%; max-width: 500px; border-radius: 10px; padding: 20px; animation: fadeIn 0.3s;">
+      <span onclick="closeNewCarPopup()" style="position: absolute; top: 10px; right: 15px; font-size: 20px; cursor: pointer; color: #333;">×</span>
+      <h2 style="margin: 0 0 15px; color: #007BFF; text-align: center;">Add New Car</h2>
+      <form id="newCarForm">
+        <label for="newCarName" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Car Name</label>
+        <input type="text" id="newCarName" required placeholder="E.g. Toyota Corolla" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase;">
+        <label for="newCarBrand" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Brand</label>
+        <input type="text" id="newCarBrand" required placeholder="E.g. Toyota" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase;">
+        <label for="newCarModel" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Model</label>
+        <input type="text" id="newCarModel" required placeholder="E.g. Corolla" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase;">
+        <label for="newCarNumber" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Vehicle Number</label>
+        <input type="text" id="newCarNumber" required placeholder="E.g. KA01AB1234" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase;">
+        <label for="newCarPrice" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Price (INR)</label>
+        <input type="number" id="newCarPrice" required placeholder="E.g. 5000000" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px;">
+        <label for="newCarDetails" style="display: block; margin: 10px 0 5px; font-weight: bold; color: #333;">Details</label>
+        <textarea id="newCarDetails" rows="2" required placeholder="E.g. Excellent condition, 10,000 km driven" oninput="toUppercase(this)" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; text-transform: uppercase; resize: vertical;"></textarea>
+        <button type="submit" style="background: #007BFF; color: #fff; border: none; padding: 10px; margin-top: 15px; border-radius: 5px; font-size: 14px; cursor: pointer; width: 100%;">Add Car</button>
+      </form>
+      <div id="newCarResultMessage" style="margin-top: 15px; font-weight: bold; text-align: center; color: #28a745;"></div>
+    </div>
+  </div>
+
+  <script>
+    const carData = {
+      "Audi A6": {
+        image: "audi a6 image.jpeg",
+        fuel: "Petrol",
+        mileage: "12.5 km/l",
+        transmission: "Automatic",
+        engine: "2.0L TFSI",
+        description: "The Audi A6 combines luxury, performance, and cutting-edge technology in a sophisticated sedan package. With its elegant design and advanced features, it redefines executive class.",
+        features: [
+          "Virtual Cockpit digital instrument cluster",
+          "MMI Touch Response infotainment system",
+          "Quattro all-wheel drive",
+          "Adaptive air suspension",
+          "Bang & Olufsen 3D sound system",
+          "Driver assistance package"
+        ]
+      },
+      "BMW X5": {
+        image: "bmw x5 image.jpeg",
+        fuel: "Diesel",
+        mileage: "13.4 km/l",
+        transmission: "Automatic",
+        engine: "3.0L Inline-6",
+        description: "The BMW X5 offers a blend of luxury and performance with its powerful engine and advanced technology.",
+        features: [
+          "xDrive all-wheel drive",
+          "Panoramic sunroof",
+          "Harman Kardon audio system",
+          "Adaptive M suspension",
+          "Driver assistance pro"
+        ]
+      },
+      "Tesla Model 3": {
+        image: "../tesla model 3 image.jpeg",
+        fuel: "Electric",
+        mileage: "500 km range",
+        transmission: "Automatic",
+        engine: "Dual Motor",
+        description: "The Tesla Model 3 is a fully electric sedan with cutting-edge technology and impressive range.",
+        features: [
+          "Autopilot",
+          "Full self-driving capability",
+          "Premium audio system",
+          "Glass roof",
+          "Over-the-air updates"
+        ]
+      },
+      "Mercedes C-Class": {
+        image: "mercedes c-class image.jpeg",
+        fuel: "Petrol",
+        mileage: "14.5 km/l",
+        transmission: "Automatic",
+        engine: "2.0L Turbo",
+        description: "The Mercedes C-Class offers elegance and performance in a compact luxury sedan.",
+        features: [
+          "MBUX infotainment",
+          "Burmester sound system",
+          "Ambient lighting",
+          "Keyless-go",
+          "Parking assist"
+        ]
+      },
+      "Kia Seltos": {
+        image: "kia seltos image.jpeg",
+        fuel: "Petrol",
+        mileage: "16.8 km/l",
+        transmission: "Manual",
+        engine: "1.5L",
+        description: "The Kia Seltos is a stylish and versatile compact SUV with modern features.",
+        features: [
+          "UVO Connect",
+          "Smart key with push button start",
+          "Ventilated seats",
+          "Sunroof",
+          "Cruise control"
+        ]
+      },
+      "Maruti Swift": {
+        image: "maruti swift image.jpeg",
+        fuel: "Petrol",
+        mileage: "23.2 km/l",
+        transmission: "Manual",
+        engine: "1.2L",
+        description: "The Maruti Swift is a popular hatchback known for its fuel efficiency and sporty design.",
+        features: [
+          "Touchscreen infotainment",
+          "Auto climate control",
+          "ABS with EBD",
+          "Dual airbags",
+          "Reverse parking sensors"
+        ]
+      },
+      "Hyundai Creta": {
+        image: "hyundai creta image.jpeg",
+        fuel: "Diesel",
+        mileage: "21.4 km/l",
+        transmission: "Manual",
+        engine: "1.5L CRDi",
+        description: "The Hyundai Creta is a feature-packed compact SUV with a bold design.",
+        features: [
+          "Panoramic sunroof",
+          "BlueLink connectivity",
+          "Wireless charging",
+          "Cooled glovebox",
+          "Rearview camera"
+        ]
+      },
+      "Tata Nexon": {
+        image: "tata nexon image.jpeg",
+        fuel: "Petrol",
+        mileage: "17.0 km/l",
+        transmission: "Manual",
+        engine: "1.2L Turbo",
+        description: "The Tata Nexon is a robust and stylish subcompact SUV with excellent safety ratings.",
+        features: [
+          "iRA connected car tech",
+          "Multi-drive modes",
+          "Harman audio system",
+          "Auto headlights",
+          "Rain-sensing wipers"
+        ]
+      },
+      "Mahindra Thar": {
+        image: "mahindra thar image.jpeg",
+        fuel: "Petrol",
+        mileage: "13.0 km/l",
+        transmission: "Manual",
+        engine: "2.0L mStallion",
+        description: "The Mahindra Thar is a rugged off-road SUV with a bold design and versatile performance.",
+        features: [
+          "4x4 capability",
+          "Touchscreen infotainment",
+          "Cruise control",
+          "Convertible soft top",
+          "Hill descent control"
+        ]
+      },
+      "MG Hector": {
+        image: "mg hector image.jpeg",
+        fuel: "Petrol",
+        mileage: "14.2 km/l",
+        transmission: "Automatic",
+        engine: "1.5L Turbo",
+        description: "The MG Hector is a premium SUV with advanced features and a spacious interior.",
+        features: [
+          "i-SMART technology",
+          "Panoramic sunroof",
+          "360-degree camera",
+          "Heated ORVMs",
+          "6 airbags"
+        ]
+      },
+      "Innova Crysta": {
+        image: "innova crysta image.jpeg",
+        fuel: "Diesel",
+        mileage: "12.0 km/l",
+        transmission: "Manual",
+        engine: "2.4L GD",
+        description: "The Toyota Innova Crysta is a reliable and spacious MPV ideal for families.",
+        features: [
+          "7-seater configuration",
+          "Touchscreen infotainment",
+          "Rear AC vents",
+          "Cruise control",
+          "ABS with EBD"
+        ]
+      },
+      "Honda City": {
+        image: "honda city image.jpeg",
+        fuel: "Petrol",
+        mileage: "17.8 km/l",
+        transmission: "Manual",
+        engine: "1.5L i-VTEC",
+        description: "The Honda City is a refined sedan with a balance of performance and comfort.",
+        features: [
+          "LaneWatch camera",
+          "Touchscreen infotainment",
+          "Cruise control",
+          "Paddle shifters",
+          "Multi-angle rearview camera"
+        ]
+      },
+      "Renault Kwid": {
+        image: "renault kwid image.jpeg",
+        fuel: "Petrol",
+        mileage: "22.0 km/l",
+        transmission: "Manual",
+        engine: "1.0L SCe",
+        description: "The Renault Kwid is a budget-friendly hatchback with a modern design.",
+        features: [
+          "Digital instrument cluster",
+          "Touchscreen infotainment",
+          "Reverse parking camera",
+          "Dual airbags",
+          "Keyless entry"
+        ]
+      },
+      "VW Virtus": {
+        image: "vw virtus image.jpeg",
+        fuel: "Petrol",
+        mileage: "19.4 km/l",
+        transmission: "Manual",
+        engine: "1.0L TSI",
+        description: "The Volkswagen Virtus is a stylish sedan with dynamic performance.",
+        features: [
+          "Ventilated front seats",
+          "Touchscreen infotainment",
+          "Cruise control",
+          "Rear AC vents",
+          "6 airbags"
+        ]
+      }
+    };
+
+    function toUppercase(el) {
+      el.value = el.value.toUpperCase();
+    }
+
+    function searchCar() {
+      const input = document.getElementById("carSearch").value.toLowerCase();
+      const cards = document.querySelectorAll("#carContainer > div");
+      cards.forEach(card => {
+        const name = card.querySelector("h4").textContent.toLowerCase();
+        card.style.display = name.includes(input) ? "block" : "none";
+      });
+    }
+
+    function openCarPopup(name, type, brand, model, number, price, features, image) {
+      const car = carData[name] || {
+        image: image,
+        fuel: "Unknown",
+        mileage: "Unknown",
+        transmission: "Unknown",
+        engine: "Unknown",
+        description: features,
+        features: features.split(", ").map(f => f.trim())
+      };
+
+      document.getElementById('carModal').style.display = 'block';
+      document.getElementById('modalCarName').textContent = name;
+      document.getElementById('modalCarImage').src = image; // Use the image passed from the card
+      document.getElementById('modalCarImage').alt = name;
+      document.getElementById('modalCarPrice').textContent = `₹${(parseInt(price) / 100000).toFixed(1)} Lakhs`;
+      document.getElementById('modalFuelType').textContent = car.fuel;
+      document.getElementById('modalMileage').textContent = car.mileage;
+      document.getElementById('modalTransmission').textContent = car.transmission;
+      document.getElementById('modalEngine').textContent = car.engine;
+      document.getElementById('modalCarDescription').textContent = car.description;
+
+      const featureList = document.getElementById('modalFeatures');
+      featureList.innerHTML = '';
+      car.features.forEach(feature => {
+        const div = document.createElement('div');
+        div.style.cssText = 'display: flex; align-items: center; margin-bottom: 10px;';
+        div.innerHTML = `<i class="fas fa-check-circle" style="color: #007BFF; margin-right: 10px; font-size: 1.1rem;"></i> ${feature}`;
+        featureList.appendChild(div);
+      });
+
+      document.getElementById('buyForm').reset();
+      document.getElementById('errorMessage').textContent = '';
+      const cardMethod = document.querySelector('.payment-method[data-method="card"]');
+      cardMethod.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #007BFF; border-radius: 8px; cursor: pointer; transition: all 0.3s; background: rgba(0, 123, 255, 0.05);';
+      cardMethod.querySelector('i').style.color = '#007BFF';
+      document.querySelectorAll('.payment-method:not([data-method="card"])').forEach(m => {
+        m.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;';
+        m.querySelector('i').style.color = '#495057';
+      });
+      document.getElementById('cardForm').style.display = 'block';
+      document.getElementById('netbankingForm').style.display = 'none';
+      document.getElementById('upiForm').style.display = 'none';
+    }
+
+    function closeModal() {
+      document.getElementById('carModal').style.display = 'none';
+    }
+
+    function openNewCarPopup() {
+      document.getElementById('newCarPopup').style.display = 'flex';
+      document.getElementById('newCarForm').reset();
+      document.getElementById('newCarResultMessage').textContent = '';
+    }
+
+    function closeNewCarPopup() {
+      const popup = document.getElementById('newCarPopup');
+      popup.style.animation = 'fadeOut 0.3s';
+      setTimeout(() => {
+        popup.style.display = 'none';
+        popup.style.animation = 'fadeIn 0.3s';
+      }, 300);
+    }
+
+    function formatCardNumber(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length > 16) value = value.slice(0, 16);
+      let formatted = '';
+      for (let i = 0; i < value.length; i++) {
+        if (i > 0 && i % 4 === 0) formatted += ' ';
+        formatted += value[i];
+      }
+      e.target.value = formatted;
+    }
+
+    function formatExpiryDate(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length > 4) value = value.slice(0, 4);
+      if (value.length > 2) {
+        value = value.slice(0, 2) + '/' + value.slice(2);
+      }
+      e.target.value = value;
+    }
+
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const location = document.getElementById('location').value;
+      const errorMessage = document.getElementById('errorMessage');
+      const activeMethod = document.querySelector('.payment-method.active').getAttribute('data-method');
+      const carName = document.getElementById('modalCarName').textContent;
+
+      errorMessage.textContent = '';
+
+      if (!name || !email || !phone || !location) {
+        errorMessage.textContent = 'Please fill in all required fields!';
+        alert('Error: Please fill in all required fields');
+        return;
+      }
+
+      if (!email.includes('@') || !email.includes('.')) {
+        errorMessage.textContent = 'Please enter a valid email address!';
+        alert('Error: Please enter a valid email address');
+        return;
+      }
+
+      if (!/^\d{10}$/.test(phone)) {
+        errorMessage.textContent = 'Please enter a valid 10-digit phone number!';
+        alert('Error: Please enter a valid 10-digit phone number');
+        return;
+      }
+
+      if (activeMethod === 'card') {
+        const cardNumber = document.getElementById('cardNumber').value.replace(/\D/g, '');
+        const cardName = document.getElementById('cardName').value.trim();
+        const expiryDate = document.getElementById('expiryDate').value;
+        const cvv = document.getElementById('cvv').value.trim();
+
+        if (!cardNumber || cardNumber.length !== 16) {
+          errorMessage.textContent = 'Please enter a valid 16-digit card number!';
+          alert('Error: Please enter a valid 16-digit card number');
+          return;
+        }
+
+        if (!cardName) {
+          errorMessage.textContent = 'Please enter the name on the card!';
+          alert('Error: Please enter the name on the card');
+          return;
+        }
+
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiryDate)) {
+          errorMessage.textContent = 'Please enter a valid expiry date (MM/YY)!';
+          alert('Error: Please enter a valid expiry date (MM/YY)');
+          return;
+        }
+
+        if (!/^\d{3}$/.test(cvv)) {
+          errorMessage.textContent = 'Please enter a valid 3-digit CVV!';
+          alert('Error: Please enter a valid 3-digit CVV');
+          return;
+        }
+      } else if (activeMethod === 'netbanking') {
+        const bank = document.getElementById('bank').value;
+        if (!bank) {
+          errorMessage.textContent = 'Please select a bank!';
+          alert('Error: Please select a bank');
+          return;
+        }
+      } else if (activeMethod === 'upi') {
+        const upiId = document.getElementById('upiId').value.trim();
+        if (!upiId || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+$/.test(upiId)) {
+          errorMessage.textContent = 'Please enter a valid UPI ID!';
+          alert('Error: Please enter a valid UPI ID');
+          return;
+        }
+      }
+
+      const currentDate = new Date('2025-07-09T11:29:00+05:30');
+      const formattedDateTime = currentDate.toLocaleString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour12: true,
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      alert(`Thank you ${name}! Your purchase of the ${carName} has been confirmed. Your order details will be emailed to you shortly. Confirmation sent at ${formattedDateTime} IST.`);
+      document.getElementById('buyForm').reset();
+      const cardMethod = document.querySelector('.payment-method[data-method="card"]');
+      cardMethod.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #007BFF; border-radius: 8px; cursor: pointer; transition: all 0.3s; background: rgba(0, 123, 255, 0.05);';
+      cardMethod.querySelector('i').style.color = '#007BFF';
+      document.querySelectorAll('.payment-method:not([data-method="card"])').forEach(m => {
+        m.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;';
+        m.querySelector('i').style.color = '#495057';
+      });
+      document.getElementById('cardForm').style.display = 'block';
+      document.getElementById('netbankingForm').style.display = 'none';
+      document.getElementById('upiForm').style.display = 'none';
+      errorMessage.textContent = '';
+      closeModal();
+    }
+
+    document.querySelectorAll('.payment-method').forEach(method => {
+      method.addEventListener('click', function() {
+        document.querySelectorAll('.payment-method').forEach(m => {
+          m.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s;';
+          m.querySelector('i').style.color = '#495057';
+        });
+        this.style.cssText = 'flex: 1; min-width: 120px; text-align: center; padding: 15px; border: 2px solid #007BFF; border-radius: 8px; cursor: pointer; transition: all 0.3s; background: rgba(0, 123, 255, 0.05);';
+        this.querySelector('i').style.color = '#007BFF';
+        document.querySelectorAll('.payment-form').forEach(form => form.style.display = 'none');
+        const methodType = this.getAttribute('data-method');
+        document.getElementById(`${methodType}Form`).style.display = 'block';
+      });
+    });
+
+    document.getElementById('cardNumber').addEventListener('input', formatCardNumber);
+    document.getElementById('expiryDate').addEventListener('input', formatExpiryDate);
+
+    window.addEventListener('click', function(event) {
+      const modal = document.getElementById('carModal');
+      if (event.target === modal) {
+        closeModal();
+      }
+    });
+
+    document.getElementById('newCarForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let name = document.getElementById('newCarName').value.trim();
+      let brand = document.getElementById('newCarBrand').value.trim();
+      let model = document.getElementById('newCarModel').value.trim();
+      let number = document.getElementById('newCarNumber').value.trim();
+      let price = document.getElementById('newCarPrice').value.trim();
+      let details = document.getElementById('newCarDetails').value.trim();
+
+      if (!name || !brand || !model || !number || !price || !details) {
+        document.getElementById('newCarResultMessage').style.cssText = 'margin-top: 15px; font-weight: bold; text-align: center; color: #dc3545;';
+        document.getElementById('newCarResultMessage').textContent = 'PLEASE FILL IN ALL REQUIRED FIELDS!';
+        return;
+      }
+
+      const carContainer = document.getElementById('carContainer');
+      const newCard = document.createElement('div');
+      newCard.setAttribute('onclick', `openCarPopup('${name}', 'Car', '${brand}', '${model}', '${number}', '${price}', '${details}', '${name.toLowerCase().replace(/ /g, '-')}-image.jpeg')`);
+      newCard.style.cssText = 'cursor: pointer; width: 200px; background: #fff; border-radius: 10px; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; transition: transform 0.2s;';
+      newCard.innerHTML = `
+        <img src="${name.toLowerCase().replace(/ /g, '-')}-image.jpeg" alt="${name}" style="width: 100%; height: 120px; object-fit: cover; border-radius: 5px;">
+        <h4 style="margin: 10px 0 5px; color: #333;">${name}</h4>
+        <p style="color: #007BFF; font-weight: bold;">₹${(parseInt(price) / 100000).toFixed(1)} Lakhs</p>
+      `;
+      carContainer.appendChild(newCard);
+
+      newCard.addEventListener('mouseover', () => {
+        newCard.style.transform = 'scale(1.05)';
+      });
+      newCard.addEventListener('mouseout', () => {
+        newCard.style.transform = 'scale(1)';
+      });
+
+      document.getElementById('newCarResultMessage').style.cssText = 'margin-top: 15px; font-weight: bold; text-align: center; color: #28a745;';
+      document.getElementById('newCarResultMessage').textContent = `${name} added successfully at ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour12: true, hour: '2-digit', minute: '2-digit' })} IST!`;
+      setTimeout(closeNewCarPopup, 2000);
+    });
+
+    document.querySelectorAll('#carContainer > div').forEach(card => {
+      card.addEventListener('mouseover', () => {
+        card.style.transform = 'scale(1.05)';
+      });
+      card.addEventListener('mouseout', () => {
+        card.style.transform = 'scale(1)';
+      });
+    });
+
+    document.querySelectorAll('input, textarea, select').forEach(element => {
+      element.addEventListener('focus', () => {
+        element.style.borderColor = '#007BFF';
+        element.style.boxShadow = '0 0 0 3px rgba(0, 123, 255, 0.25)';
+        element.style.outline = 'none';
+      });
+      element.addEventListener('blur', () => {
+        element.style.borderColor = '#dee2e6';
+        element.style.boxShadow = 'none';
+      });
+    });
+
+    document.querySelectorAll('.payment-method').forEach(method => {
+      method.addEventListener('mouseover', () => {
+        if (!method.classList.contains('active')) {
+          method.style.borderColor = '#007BFF';
+          method.style.background = 'rgba(0, 123, 255, 0.05)';
+        }
+      });
+      method.addEventListener('mouseout', () => {
+        if (!method.classList.contains('active')) {
+          method.style.borderColor = '#dee2e6';
+          method.style.background = 'none';
+        }
+      });
+    });
+
+    const submitBtn = document.querySelector('button[type="submit"]');
+    submitBtn.addEventListener('mouseover', () => {
+      submitBtn.style.transform = 'translateY(-3px)';
+      submitBtn.style.boxShadow = '0 5px 15px rgba(0,0,0,0.2)';
+      submitBtn.style.background = 'linear-gradient(135deg, #22318f, #c72525)';
+    });
+    submitBtn.addEventListener('mouseout', () => {
+      submitBtn.style.transform = 'translateY(0)';
+      submitBtn.style.boxShadow = 'none';
+      submitBtn.style.background = 'linear-gradient(135deg, #1a2a6c, #b21f1f)';
+    });
+
+    const closeBtn = document.querySelector('.close');
+    closeBtn.addEventListener('mouseover', () => {
+      closeBtn.style.color = '#e74c3c';
+      closeBtn.style.transform = 'rotate(90deg)';
+    });
+    closeBtn.addEventListener('mouseout', () => {
+      closeBtn.style.color = '#aaa';
+      closeBtn.style.transform = 'rotate(0)';
+    });
+
+    function applyResponsiveStyles() {
+      const width = window.innerWidth;
+      const modalTop = document.querySelector('#carModal > div > div > div:first-child');
+      const modalInfo = document.querySelector('#carModal > div > div > div:first-child > div:nth-child(2)');
+      const formRows = document.querySelectorAll('#buyForm > div:nth-child(1), #buyForm > div:nth-child(2)');
+      const specs = document.querySelector('#carModal > div > div > div:first-child > div:nth-child(2) > div:nth-child(3)');
+      const cardRow = document.querySelector('#cardForm > div:nth-child(2)');
+      const modalContent = document.querySelector('#carModal > div');
+      const modalSections = document.querySelectorAll('#carModal > div > div > div:nth-child(1), #carModal > div > div > div:nth-child(2), #carModal > div > div > div:nth-child(3)');
+      const carSearch = document.getElementById('carSearch');
+      const addCarBtn = document.querySelector('#carSearchContainer > button');
+
+      if (width <= 900) {
+        modalTop.style.flexDirection = 'column';
+        modalTop.style.alignItems = 'center';
+        modalInfo.style.padding = '30px 0 0 0';
+      } else {
+        modalTop.style.flexDirection = 'row';
+        modalTop.style.alignItems = '';
+        modalInfo.style.padding = '0 30px';
+      }
+
+      if (width <= 768) {
+        formRows.forEach(row => row.style.flexDirection = 'column');
+        formRows.forEach(row => row.style.gap = '15px');
+        specs.style.gridTemplateColumns = '1fr';
+        cardRow.style.flexDirection = 'column';
+      } else {
+        formRows.forEach(row => row.style.flexDirection = 'row');
+        formRows.forEach(row => row.style.gap = '25px');
+        specs.style.gridTemplateColumns = 'repeat(2, 1fr)';
+        cardRow.style.flexDirection = 'row';
+      }
+
+      if (width <= 480) {
+        modalContent.style.width = '95%';
+        modalSections.forEach(section => section.style.padding = '25px');
+        carSearch.style.width = '100%';
+        if (addCarBtn) {
+          addCarBtn.style.marginTop = '10px';
+          addCarBtn.style.marginLeft = '0';
+        }
+      } else {
+        modalContent.style.width = '85%';
+        modalSections[0].style.padding = '40px';
+        modalSections[1].style.padding = '30px 40px';
+        modalSections[2].style.padding = '30px 40px';
+        carSearch.style.width = '300px';
+        if (addCarBtn) {
+          addCarBtn.style.marginTop = '0';
+          addCarBtn.style.marginLeft = '10px';
+        }
+      }
+    }
+
+    window.addEventListener('resize', applyResponsiveStyles);
+    applyResponsiveStyles();
+  </script>
+
+
+    <footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+
+    
+
+   
+</body>
+</html>

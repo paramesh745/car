@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+
+
+   <body style="margin: 0; font-family: Arial, sans-serif; background-color: #f3f4f6;"> 
+
+
+
+    <!-- Container -->
+    <div style="max-width: 900px; margin: 60px auto; padding: 40px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.1);">
+  
+        <h2 style="text-align: center; color: #1e3a8a; font-size: 30px; margin-bottom: 30px;">Book Your Vehicle Service</h2>
+  
+        <!-- Form -->
+        <form id="serviceForm">
+            
+            <!-- Name -->
+            <label style="font-weight: bold;">Full Name</label>
+            <input type="text" id="fullName" placeholder="John Doe" required style="width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 8px;">
+            <span id="nameError" style="color: red; font-size: 14px; display: none;">Please enter a valid name (letters and spaces only).</span>
+  
+            <!-- Phone -->
+            <label style="font-weight: bold;">Contact Number</label>
+            <input type="tel" id="phone" placeholder="9876543210" required style="width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 8px;">
+            <span id="phoneError" style="color: red; font-size: 14px; display: none;">Please enter a valid 10-digit phone number.</span>
+  
+            <!-- Vehicle Type -->
+            <label style="font-weight: bold;">Vehicle Type</label>
+            <select id="vehicleType" required style="width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 8px;">
+                <option value="">Choose your vehicle</option>
+                <option>Car</option>
+                <option>Bike</option>
+                <option>Tractor</option>
+                <option>Bus</option>
+                <option>Lorrie</option>
+                <option>Cycle</option>
+            </select>
+  
+            <!-- Date -->
+            <label style="font-weight: bold;">Preferred Service Date</label>
+            <input type="date" id="serviceDate" required style="width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 8px;">
+            <span id="dateError" style="color: red; font-size: 14px; display: none;">Please select a date on or after July 08, 2025.</span>
+  
+            <!-- Time -->
+            <label style="font-weight: bold;">Preferred Time Slot</label>
+            <select id="timeSlot" required style="width: 100%; padding: 10px; margin: 10px 0 20px; border: 1px solid #ccc; border-radius: 8px;">
+                <option value="">Select Time</option>
+                <option>9:00 AM - 11:00 AM</option>
+                <option>11:00 AM - 1:00 PM</option>
+                <option>2:00 PM - 4:00 PM</option>
+                <option>4:00 PM - 6:00 PM</option>
+            </select>
+  
+            <!-- Services -->
+            <label style="font-weight: bold;">Select Required Services</label>
+            <div style="margin: 10px 0 20px; padding-left: 10px;">
+                <label><input type="checkbox" id="oilChange" value="Oil Change" style="margin-right: 8px;">Oil Change</label><br>
+                <label><input type="checkbox" id="engineCheck" value="Engine Check" style="margin-right: 8px;">Engine Check</label><br>
+                <label><input type="checkbox" id="brakeService" value="Brake Service" style="margin-right: 8px;">Brake Service</label><br>
+                <label><input type="checkbox" id="batteryReplacement" value="Battery Replacement" style="margin-right: 8px;">Battery Replacement</label><br>
+                <label><input type="checkbox" id="tireRotation" value="Tire Rotation" style="margin-right: 8px;">Tire Rotation</label>
+            </div>
+            <p id="estimatedCost" style="font-size: 16px; color: #1e3a8a; margin-bottom: 20px;">Estimated Cost: ₹0</p>
+  
+            <!-- Comments -->
+            <label style="font-weight: bold;">Additional Comments</label>
+            <textarea id="comments" placeholder="Mention specific issues or requirements..." rows="4" style="width: 100%; padding: 10px; margin: 10px 0 30px; border: 1px solid #ccc; border-radius: 8px;"></textarea>
+  
+            <!-- Submit Button -->
+            <button type="button" id="submitBtn" style="width: 100%; background-color: #1e3a8a; color: #fff; padding: 14px; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">
+                Confirm Service Booking
+            </button>
+        </form>
+  
+        <!-- Confirmation Message -->
+        <p id="resultMsg" style="text-align: center; margin-top: 30px; font-size: 18px; color: #16a34a; display: none;"></p>
+  
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Define serviceCosts globally
+        const serviceCosts = {
+            'Oil Change': 4000,      // ₹4000
+            'Engine Check': 6000,    // ₹6000
+            'Brake Service': 4500,   // ₹4500
+            'Battery Replacement': 7500, // ₹7500
+            'Tire Rotation': 3000    // ₹3000
+        };
+
+        // Form Validation and Submission
+        document.getElementById('submitBtn').addEventListener('click', function(event) {
+            event.preventDefault();
+            if (validateForm()) {
+                submitServiceForm();
+            }
+        });
+
+        // Real-time Cost Estimation
+        const checkboxes = document.querySelectorAll('#serviceForm input[type="checkbox"]');
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', updateEstimatedCost);
+        });
+
+        function validateForm() {
+            let isValid = true;
+
+            // Name Validation
+            const name = document.getElementById('fullName').value;
+            const nameRegex = /^[a-zA-Z\s]+$/;
+            const nameError = document.getElementById('nameError');
+            if (!nameRegex.test(name)) {
+                nameError.style.display = 'block';
+                isValid = false;
+            } else {
+                nameError.style.display = 'none';
+            }
+
+            // Phone Validation
+            const phone = document.getElementById('phone').value;
+            const phoneRegex = /^\d{10}$/;
+            const phoneError = document.getElementById('phoneError');
+            if (!phoneRegex.test(phone)) {
+                phoneError.style.display = 'block';
+                isValid = false;
+            } else {
+                phoneError.style.display = 'none';
+            }
+
+            // Date Validation
+            const serviceDate = new Date(document.getElementById('serviceDate').value);
+            const today = new Date('2025-07-08'); // Current date: July 08, 2025
+            const dateError = document.getElementById('dateError');
+            if (serviceDate < today) {
+                dateError.style.display = 'block';
+                isValid = false;
+            } else {
+                dateError.style.display = 'none';
+            }
+
+            // Vehicle Type Validation
+            const vehicleType = document.getElementById('vehicleType').value;
+            if (!vehicleType) {
+                isValid = false;
+                alert('Please select a vehicle type.');
+            }
+
+            // Time Slot Validation
+            const timeSlot = document.getElementById('timeSlot').value;
+            if (!timeSlot) {
+                isValid = false;
+                alert('Please select a time slot.');
+            }
+
+            return isValid;
+        }
+
+        function updateEstimatedCost() {
+            let totalCost = 0;
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    totalCost += serviceCosts[checkbox.value];
+                }
+            });
+            document.getElementById('estimatedCost').textContent = `Estimated Cost: ₹${totalCost.toLocaleString('en-IN')}`;
+        }
+
+        function submitServiceForm() {
+            const form = document.getElementById('serviceForm');
+            const resultMsg = document.getElementById('resultMsg');
+            const submitBtn = document.getElementById('submitBtn');
+            const formData = {
+                fullName: form.querySelector('#fullName').value,
+                phone: form.querySelector('#phone').value,
+                vehicleType: form.querySelector('#vehicleType').value,
+                serviceDate: form.querySelector('#serviceDate').value,
+                timeSlot: form.querySelector('#timeSlot').value,
+                services: Array.from(form.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value),
+                comments: form.querySelector('#comments').value
+            };
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.style.opacity = '0.7';
+            submitBtn.textContent = 'Processing...';
+
+            // Simulate processing (e.g., 1 second delay)
+            setTimeout(() => {
+                // Current date and time: 12:27 PM IST, Tuesday, July 08, 2025
+                const currentDate = new Date('2025-07-08T12:27:00+05:30');
+                const formattedDateTime = currentDate.toLocaleString('en-IN', {
+                    timeZone: 'Asia/Kolkata',
+                    hour12: true,
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                // Display confirmation message with INR
+                const totalCost = Array.from(form.querySelectorAll('input[type="checkbox"]:checked'))
+                    .reduce((sum, cb) => sum + serviceCosts[cb.value], 0);
+                resultMsg.textContent = `Booking confirmed for ${formData.fullName} with ${formData.vehicleType} on ${formData.serviceDate} at ${formData.timeSlot}. Services: ${formData.services.join(', ')}. Total Cost: ₹${totalCost.toLocaleString('en-IN')}. Confirmed on ${formattedDateTime} IST. We will contact you at ${formData.phone}.`;
+                resultMsg.style.display = 'block';
+
+                // Reset form and button
+                form.reset();
+                document.getElementById('estimatedCost').textContent = 'Estimated Cost: ₹0';
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                submitBtn.textContent = 'Confirm Service Booking';
+
+                // Hide message after 10 seconds
+                setTimeout(() => {
+                    resultMsg.style.display = 'none';
+                }, 10000);
+            }, 1000); // 1-second delay to simulate processing
+        }
+
+        // Add focus and hover effects
+        document.querySelectorAll('#serviceForm input, #serviceForm select, #serviceForm textarea').forEach(input => {
+            input.addEventListener('focus', () => {
+                input.style.borderColor = '#1e3a8a';
+                input.style.boxShadow = '0 0 5px rgba(30,58,138,0.5)';
+            });
+            input.addEventListener('blur', () => {
+                input.style.borderColor = '#ccc';
+                input.style.boxShadow = 'none';
+            });
+        });
+
+        document.getElementById('submitBtn').addEventListener('mouseover', () => {
+            if (!document.getElementById('submitBtn').disabled) {
+                document.getElementById('submitBtn').style.backgroundColor = '#163a70';
+            }
+        });
+        document.getElementById('submitBtn').addEventListener('mouseout', () => {
+            if (!document.getElementById('submitBtn').disabled) {
+                document.getElementById('submitBtn').style.backgroundColor = '#1e3a8a';
+            }
+        });
+    </script>
+
+
+  
+ <!-- Why Choose Us Section -->
+<div style="max-width: 960px; margin: 50px auto; padding: 40px; background-color: #e0f2fe; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+  <h3 style="text-align: center; color: #0f172a; font-size: 28px; margin-bottom: 30px;">Why Choose Hitaishi for Your Vehicle Service?</h3>
+  
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between;">
+    
+    <!-- Left Column -->
+    <ul style="list-style: none; padding-left: 0; width: 48%; line-height: 1.9; font-size: 16px; color: #1e293b;">
+      <li>✔️ Certified and experienced mechanics</li>
+      <li>✔️ Genuine parts and timely delivery</li>
+      <li>✔️ Free doorstep pickup & drop facility</li>
+      <li>✔️ Transparent billing & real-time tracking</li>
+      <li>✔️ 24x7 dedicated customer support</li>
+      <li>✔️ Multi-brand servicing available</li>
+    </ul>
+
+    <!-- Right Column -->
+    <ul style="list-style: none; padding-left: 0; width: 48%; line-height: 1.9; font-size: 16px; color: #1e293b;">
+      <li>✔️ Affordable service packages</li>
+      <li>✔️ Instant digital invoices via SMS/Email</li>
+      <li>✔️ Eco-friendly cleaning options</li>
+      <li>✔️ Emergency breakdown support</li>
+      <li>✔️ Loyalty discounts and seasonal offers</li>
+      <li>✔️ Easy online booking and tracking</li>
+    </ul>
+  </div>
+
+  <div style="text-align: center; margin-top: 30px;">
+    <a href="service.html" style="background-color: #0ea5e9; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px;"> Book Your Service Now</a>
+  </div>
+</div>
+
+  
+<!-- Popular Services - 2 Rows, 2 Cards Each -->
+<div style="max-width: 900px; margin: 70px auto; padding: 0 20px;">
+  <h3 style="text-align: center; color: #1e3a8a; font-size: 36px; font-weight: 700; margin-bottom: 50px; text-transform: uppercase; letter-spacing: 2px;">Our Popular Services</h3>
+
+  <!-- First Row -->
+  <div style="display: flex; gap: 100px; justify-content: center; flex-wrap: wrap; margin-bottom: 60px;">
+
+    <!-- Card 1 -->
+    <div style="width: 100%; max-width: 300px; height: 350px; perspective: 1000px; margin-bottom: 20px;">
+      <div style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); cursor: pointer;">
+        <!-- Front -->
+        <div style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #f1f5f9; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px;">
+          <img src="finance/oil change image.jpeg" alt="Oil Change" style="width: 140px; height: 140px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+          <p style="color: #1e3a8a; font-size: 20px; font-weight: 600; margin: 0;">Oil Change</p>
+        </div>
+        <!-- Back -->
+        <div style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #1e3a8a; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; transform: rotateY(180deg);">
+          <p style="color: #ffffff; font-size: 16px; text-align: center; margin: 0;">Quick and affordable oil change to keep your engine running smoothly.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div style="width: 100%; max-width: 300px; height: 350px; perspective: 1000px; margin-bottom: 20px;">
+      <div style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); cursor: pointer;">
+        <!-- Front -->
+        <div style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #f1f5f9; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px;">
+          <img src="finance/brake check image.jpeg" alt="Brake Check" style="width: 140px; height: 140px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+          <p style="color: #1e3a8a; font-size: 20px; font-weight: 600; margin: 0;">Brake Check</p>
+        </div>
+        <!-- Back -->
+        <div style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #1e3a8a; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; transform: rotateY(180deg);">
+          <p style="color: #ffffff; font-size: 16px; text-align: center; margin: 0;">Ensure safety with a detailed brake inspection and maintenance check.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Row -->
+  <div style="display: flex; gap: 100px; justify-content: center; flex-wrap: wrap;">
+
+    <!-- Card 3 -->
+    <div style="width: 100%; max-width: 300px; height: 350px; perspective: 1000px; margin-bottom: 20px;">
+      <div style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); cursor: pointer;">
+        <!-- Front -->
+        <div style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #f1f5f9; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px;">
+          <img src="finance/Battery Replacement image.jpeg" alt="Battery Replacement" style="width: 140px; height: 140px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+          <p style="color: #1e3a8a; font-size: 20px; font-weight: 600; margin: 0;">Battery Replacement</p>
+        </div>
+        <!-- Back -->
+        <div style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #1e3a8a; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; transform: rotateY(180deg);">
+          <p style="color: #ffffff; font-size: 16px; text-align: center; margin: 0;">Reliable battery replacement with top brands for long-lasting performance.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div style="width: 100%; max-width: 300px; height: 350px; perspective: 1000px; margin-bottom: 20px;">
+      <div style="position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); cursor: pointer;">
+        <!-- Front -->
+        <div style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #f1f5f9; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px;">
+          <img src="finance/Engine Diagnostics image.jpeg" alt="Engine Diagnostics" style="width: 140px; height: 140px; object-fit: cover; border-radius: 12px; margin-bottom: 20px;">
+          <p style="color: #1e3a8a; font-size: 20px; font-weight: 600; margin: 0;">Engine Diagnostics</p>
+        </div>
+        <!-- Back -->
+        <div style="position: absolute; width: 100%; height: 100%; backface-visibility: hidden; background: #1e3a8a; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; transform: rotateY(180deg);">
+          <p style="color: #ffffff; font-size: 16px; text-align: center; margin: 0;">Diagnose and resolve engine issues quickly with expert diagnostics.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Flip Card Hover Effect -->
+<style>
+  div[style*="perspective: 1000px"]:hover > div {
+    transform: rotateY(180deg);
+  }
+</style>
+
+
+<!-- Why Choose Us Section -->
+<section style="position: relative; text-align: center; padding: 10px 20px; min-height: 600px; overflow: hidden; ">
+    <img src="finance/ChatGPT Image Jul 8, 2025, 11_38_03 AM1.png" alt="Vehicles" style="width: 100%; max-width: 1300px; height: auto; display: block; margin: 0 auto; z-index: 1; filter: brightness(1.3); border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);" onerror="this.src='fallback-vehicle-image.jpg';">
+    
+    <!-- Title and Description -->
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; text-align: center;">
+        <span style="display: inline-block; background: #ff6200; clip-path: polygon(0 0, 100% 0, 50% 100%); width: 24px; height: 24px; transform: rotate(45deg); margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></span>
+        <h2 style="font-size: 52px; margin: 15px 0; font-weight: 800; text-transform: uppercase; letter-spacing: 3px; color: #ff6200; text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">Why Choose Us</h2>
+        <p style="font-size: 20px; color: #ff6200; max-width: 650px; margin: 0 auto 40px; font-weight: 500;">Explore Essential Vehicle Components</p>
+    </div>
+
+    <!-- Hotspots for Vehicle Parts -->
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; max-width: 1300px; height: 100%; z-index: 3;">
+        <!-- Car Engine -->
+        <div style="position: absolute; top: 35%; left: 10%; text-align: center; cursor: pointer;" onclick="showPart('Car', 'Engine', 'The engine converts fuel into motion to power the car.')">
+            <div style="width: 22px; height: 22px; border: 3px solid #ff6200; border-radius: 50%; background: transparent; margin: 0 auto; box-shadow: 0 0 12px rgba(255,98,0,0.6); animation: pulse 1.5s infinite;"></div>
+        </div>
+        <!-- Bike Handlebar -->
+        <div style="position: absolute; top: 45%; left: 25%; text-align: center; cursor: pointer;" onclick="showPart('Bike', 'Handlebar', 'Helps steer and control the bike with attached brake and clutch levers.')">
+            <div style="width: 22px; height: 22px; border: 3px solid #ff6200; border-radius: 50%; background: transparent; margin: 0 auto; box-shadow: 0 0 12px rgba(255,98,0,0.6); animation: pulse 1.5s infinite 0.3s;"></div>
+        </div>
+        <!-- Tractor Rear Tyre -->
+        <div style="position: absolute; top: 50%; left: 40%; text-align: center; cursor: pointer;" onclick="showPart('Tractor', 'Rear Tyre', 'Big rear tyres help in traction over fields and muddy terrain.')">
+            <div style="width: 22px; height: 22px; border: 3px solid #ff6200; border-radius: 50%; background: transparent; margin: 0 auto; box-shadow: 0 0 12px rgba(255,98,0,0.6); animation: pulse 1.5s infinite 0.6s;"></div>
+        </div>
+        <!-- Bus Window -->
+        <div style="position: absolute; top: 30%; left: 55%; text-align: center; cursor: pointer;" onclick="showPart('Bus', 'Window', 'Bus windows provide visibility and ventilation for passengers.')">
+            <div style="width: 22px; height: 22px; border: 3px solid #ff6200; border-radius: 50%; background: transparent; margin: 0 auto; box-shadow: 0 0 12px rgba(255,98,0,0.6); animation: pulse 1.5s infinite 0.9s;"></div>
+        </div>
+        <!-- Lorry Driver Cabin -->
+        <div style="position: absolute; top: 35%; left: 70%; text-align: center; cursor: pointer;" onclick="showPart('Lorry', 'Driver Cabin', 'The control cabin contains steering, gear, brake, and dashboard.')">
+            <div style="width: 22px; height: 22px; border: 3px solid #ff6200; border-radius: 50%; background: transparent; margin: 0 auto; box-shadow: 0 0 12px rgba(255,98,0,0.6); animation: pulse 1.5s infinite 1.2s;"></div>
+        </div>
+        <!-- Cycle Pedal -->
+        <div style="position: absolute; top: 60%; left: 85%; text-align: center; cursor: pointer;" onclick="showPart('Cycle', 'Pedal', 'Pedals help convert foot motion into bike wheel movement.')">
+            <div style="width: 22px; height: 22px; border: 3px solid #ff6200; border-radius: 50%; background: transparent; margin: 0 auto; box-shadow: 0 0 12px rgba(255,98,0,0.6); animation: pulse 1.5s infinite 1.5s;"></div>
+        </div>
+    </div>
+
+    <!-- Popup Overlay -->
+    <div id="partPopup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 10; justify-content: center; align-items: center;">
+        <div style="background: #ffffff; color: #1e3a8a; padding: 30px; border-radius: 12px; max-width: 450px; text-align: left; position: relative; box-shadow: 0 8px 20px rgba(0,0,0,0.3); animation: fadeIn 0.3s ease-in; border: 2px solid #1e3a8a;">
+            <span onclick="closePopup()" style="position: absolute; top: 15px; right: 20px; font-size: 28px; font-weight: bold; color: #1e3a8a; cursor: pointer; transition: color 0.3s;">×</span>
+            <h3 id="vehicleTitle" style="font-size: 26px; color: #1e3a8a; margin: 0 0 15px; font-weight: 700;">Vehicle</h3>
+            <p id="partTitle" style="font-size: 20px; font-weight: 600; margin: 0 0 15px; color: #1e3a8a;">Part</p>
+            <p id="partDescription" style="font-size: 16px; color: #1e3a8a; margin: 0; line-height: 1.6;">Description here...</p>
+        </div>
+    </div>
+</section>
+
+<!-- Customer Testimonials Section -->
+<div style="max-width: 1300px; margin: 20px ; padding: 10px; background: #fef9c3; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); position: relative;">
+    <h3 style="text-align: center; color: #92400e; font-size: 38px; font-weight: 700; margin-bottom: 60px; text-transform: uppercase; letter-spacing: 2.5px; text-shadow: 1px 1px 2px rgba(0,0,0,0.1);">Our Customers Love Us</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; position: relative; padding: 20px;">
+        <blockquote style="background: #fffbe6; padding: 35px 35px 50px; border: 2px solid #facc15; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.2); transform: rotate(-4deg); transition: transform 0.3s, box-shadow 0.3s; position: relative; z-index: 1;">
+            <p style="color: #92400e; font-size: 18px; line-height: 1.6; margin: 0 0 20px 0; font-style: italic;">“Booking was a breeze, and the service was delivered right on time!”</p>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="color: #facc15; font-size: 22px;">★★★★★</span>
+                <div>
+                    <strong style="color: #92400e; font-size: 16px; display: block;">– Ravi Kumar</strong>
+                    <span style="color: #92400e; font-size: 14px;">Software Engineer</span>
+                </div>
+            </div>
+        </blockquote>
+        <blockquote style="background: #fffbe6; padding: 35px 35px 50px; border: 2px solid #facc15; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.2); transform: rotate(3deg); transition: transform 0.3s, box-shadow 0.3s; position: relative; z-index: 2;">
+            <p style="color: #92400e; font-size: 18px; line-height: 1.6; margin: 0 0 20px 0; font-style: italic;">“My bike runs like it’s brand new, thanks to the doorstep pickup!”</p>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="color: #facc15; font-size: 22px;">★★★★☆</span>
+                <div>
+                    <strong style="color: #92400e; font-size: 16px; display: block;">– Swati Sharma</strong>
+                    <span style="color: #92400e; font-size: 14px;">Marketing Manager</span>
+                </div>
+            </div>
+        </blockquote>
+        <blockquote style="background: #fffbe6; padding: 35px 35px 50px; border: 2px solid #facc15; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.2); transform: rotate(-2deg); transition: transform 0.3s, box-shadow 0.3s; position: relative; z-index: 3;">
+            <p style="color: #92400e; font-size: 18px; line-height: 1.6; margin: 0 0 20px 0; font-style: italic;">“Professional team and exceptional service. Highly recommended!”</p>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="color: #facc15; font-size: 22px;">★★★★★</span>
+                <div>
+                    <strong style="color: #92400e; font-size: 16px; display: block;">– Anil Gupta</strong>
+                    <span style="color: #92400e; font-size: 14px;">Business Owner</span>
+                </div>
+            </div>
+        </blockquote>
+        <blockquote style="background: #fffbe6; padding: 35px 35px 50px; border: 2px solid #facc15; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.2); transform: rotate(5deg); transition: transform 0.3s, box-shadow 0.3s; position: relative; z-index: 2;">
+            <p style="color: #92400e; font-size: 18px; line-height: 1.6; margin: 0 0 20px 0; font-style: italic;">“Affordable and fast! My car is performing better than ever.”</p>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="color: #facc15; font-size: 22px;">★★★★☆</span>
+                <div>
+                    <strong style="color: #92400e; font-size: 16px; display: block;">– Priya Singh</strong>
+                    <span style="color: #92400e; font-size: 14px;">Teacher</span>
+                </div>
+            </div>
+        </blockquote>
+        <blockquote style="background: #fffbe6; padding: 35px 35px 50px; border: 2px solid #facc15; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.2); transform: rotate(-3deg); transition: transform 0.3s, box-shadow 0.3s; position: relative; z-index: 1;">
+            <p style="color: #92400e; font-size: 18px; line-height: 1.6; margin: 0 0 20px 0; font-style: italic;">“Seamless experience with outstanding support. I’m a repeat customer!”</p>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="color: #facc15; font-size: 22px;">★★★★★</span>
+                <div>
+                    <strong style="color: #92400e; font-size: 16px; display: block;">– Meena Patel</strong>
+                    <span style="color: #92400e; font-size: 14px;">Freelancer</span>
+                </div>
+            </div>
+        </blockquote>
+        <blockquote style="background: #fffbe6; padding: 35px 35px 50px; border: 2px solid #facc15; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.2); transform: rotate(4deg); transition: transform 0.3s, box-shadow 0.3s; position: relative; z-index: 2;">
+            <p style="color: #92400e; font-size: 18px; line-height: 1.6; margin: 0 0 20px 0; font-style: italic;">“Quick service and great communication. My tractor is in top shape!”</p>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <span style="color: #facc15; font-size: 22px;">★★★★☆</span>
+                <div>
+                    <strong style="color: #92400e; font-size: 16px; display: block;">– Vikram Yadav</strong>
+                    <span style="color: #92400e; font-size: 14px;">Farmer</span>
+                </div>
+            </div>
+        </blockquote>
+    </div>
+</div>
+
+<!-- Inline CSS -->
+<style>
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.6); opacity: 0.6; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    div[style*="cursor: pointer"]:hover {
+        transform: scale(1.4) rotate(10deg);
+    }
+
+    @media (hover: none) {
+        div[style*="cursor: pointer"]:active {
+            transform: scale(1.4) rotate(10deg);
+        }
+    }
+
+    span[onclick="closePopup()"]:hover {
+        color: #ff6200;
+    }
+
+    blockquote:hover {
+        transform: rotate(0deg) translateY(-12px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+        z-index: 10;
+    }
+</style>
+
+<!-- Inline JavaScript -->
+<script>
+    function showPart(vehicle, part, desc) {
+        document.getElementById('vehicleTitle').textContent = vehicle + ' – Part Details';
+        document.getElementById('partTitle').textContent = part;
+        document.getElementById('partDescription').textContent = desc;
+        document.getElementById('partPopup').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closePopup() {
+        document.getElementById('partPopup').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    document.getElementById('partPopup').addEventListener('click', function (e) {
+        if (e.target === this) closePopup();
+    });
+
+    window.addEventListener('load', () => {
+        document.getElementById('partPopup').style.display = 'none';
+    });
+</script>
+
+<footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+
+
+</body>
+</html>

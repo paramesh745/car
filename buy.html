@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="../NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="../CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="../Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+
+<div style="position: relative; display: flex; justify-content: center; text-align: center; margin-top: 10px;">
+  <!-- Background Image -->
+  <img src="finance/body image1.jpg" alt="Sample Image" style="width: 1345px; height: 800px; border-radius: 10px; object-fit: cover;">
+
+  <!-- Dark Overlay -->
+  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); border-radius: 10px;"></div>
+
+  <!-- Split Content -->
+  <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; display: flex; justify-content: space-between; align-items: flex-start; color: white; gap: 30px;">
+
+    <!-- Left Side Text -->
+    <div style="width: 45%; text-align: left;padding-top: 200px;">
+      <h1 style="margin: 0 0 15px 0; font-size: 38px;">Sell your Vehicle</h1>
+      <h2 style="margin: 0 0 10px 0; font-size: 28px;">in minutes</h2>
+      <h4 style="margin: 0 0 20px 0; font-size: 20px;">Get doorstep pick up <br> and instant payment</h4>
+    </div>
+
+    <!-- Right Side Form -->
+    <div style="background: #ffffff; color: black; padding: 25px; width: 50%; border-radius: 12px; box-shadow: 0 0 15px rgba(0,0,0,0.2);">
+      <h1 style="text-align: center; color: #212529; text-transform: uppercase;">BUY YOUR VEHICLE</h1>
+
+      <form id="sellForm">
+        <label for="vehicleType" style="display: block; margin-top: 15px; font-weight: bold; color: #495057;">VEHICLE TYPE</label>
+        <select id="vehicleType" required style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+          <option value="">--SELECT--</option>
+          <option value="BIKE">BIKE</option>
+          <option value="CAR">CAR</option>
+          <option value="BUS">BUS</option>
+          <option value="LORRY">LORRY</option>
+          <option value="CAR">TRACTOR</option>
+          <option value="CYCLE">CYCLE</option>
+        </select>
+
+        <label for="brand" style="display: block; margin-top: 15px; font-weight: bold; color: #495057;">BRAND NAME</label>
+        <input type="text" id="brand" required placeholder="E.G. HONDA, BMW" oninput="toUppercase(this)"
+          style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+
+        <label for="model" style="display: block; margin-top: 15px; font-weight: bold; color: #495057;">MODEL</label>
+        <input type="text" id="model" required placeholder="E.G. ACTIVA, FZ" oninput="toUppercase(this)"
+          style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px; text-transform: uppercase;">
+
+          <!-- <label for="vehicleNumber" style="display: block; margin-top: 15px; font-weight: bold; color: #495057;">VEHICLE NUMBER</label> -->
+           <!-- <input type="text" id="vehicleNumber" required placeholder="E.G. KA01AB1234" oninput="toUppercase(this)" -->
+            <!-- style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px; text-transform: uppercase;"> -->
+
+
+        <!-- Removed Year of Manufacture -->
+        <label for="price" style="display: block; margin-top: 15px; font-weight: bold; color: #495057;">EXPECTED PRICE (INR)</label>
+        <input type="number" id="price" required placeholder="E.G. 50000"
+          style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px;">
+
+        <label for="details" style="display: block; margin-top: 15px; font-weight: bold; color: #495057;">ADDITIONAL DETAILS</label>
+        <textarea id="details" rows="3" placeholder="ENTER CONDITION, KMS DRIVEN, ETC..." oninput="toUppercase(this)"
+          style="width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px; text-transform: uppercase; resize: vertical;"></textarea>
+
+        <label for="image" style="display: block; margin-top: 15px; font-weight: bold; color: #495057;">UPLOAD EXPECTED VEHICLE IMAGE</label>
+        <input type="file" id="image" accept="image/*"
+          style="width: 100%; padding: 10px; margin-top: 5px;">
+
+        <button type="submit"
+          style="background: #007bff; color: #fff; border: none; padding: 12px; margin-top: 20px; border-radius: 6px; font-size: 16px; cursor: pointer; width: 100%; text-transform: uppercase;">SUBMIT VEHICLE</button>
+      </form>
+
+      <div id="resultMessage" style="margin-top: 20px; font-weight: bold; text-align: center; color: green;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function toUppercase(el) {
+    el.value = el.value.toUpperCase();
+  }
+
+  document.getElementById('sellForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    let type = document.getElementById('vehicleType').value;
+    let brand = document.getElementById('brand').value.trim();
+    let model = document.getElementById('model').value.trim();
+    let vehicleNumber = document.getElementById('vehicleNumber').value.trim();
+    let price = document.getElementById('price').value;
+
+    if (!type || !brand || !model || !vehicleNumber || !price) {
+      document.getElementById('resultMessage').style.color = 'red';
+      document.getElementById('resultMessage').innerText = 'PLEASE FILL IN ALL REQUIRED FIELDS!';
+      return;
+    }
+
+    document.getElementById('resultMessage').style.color = 'green';
+    document.getElementById('resultMessage').innerText = `YOUR ${type} HAS BEEN SUCCESSFULLY SUBMITTED FOR SALE!`;
+
+    document.getElementById('sellForm').reset();
+  });
+</script>
+
+    
+
+
+<section style="padding: 40px 20px; background: #f1f5f9; min-width: 400px; font-family: Arial, sans-serif;">
+    <h2 style="text-align: left; font-size: 28px; color: #1f2937; margin-bottom: 30px;">
+        Process of selling used vehicle
+    </h2>
+  
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+      
+      <!-- Step 1: Submit Your Vehicle -->
+      <div style="width: 300px; background: white; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); overflow: hidden;">
+        <img src="finance/get price online image.webp" alt="Submit your vehicle" style="width: 100%; height: 180px; object-fit: cover;">
+        <div style="padding: 16px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="color: #94a3b8; font-size: 24px; font-weight: bold;">01</span>
+            <span style="font-size: 18px; font-weight: bold; color: #1e3a8a;">Get price online</span>
+          </div>
+          <p style="font-size: 14px; color: #6b7280; margin-top: 8px;">
+            Enter your vehicle details and upload photos to start the evaluation process.
+          </p>
+        </div>
+      </div>
+  
+      <!-- Step 2: Expert Inspection -->
+      <div style="width: 300px; background: white; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); overflow: hidden;">
+        <img src="finance/vehicle inspection image.jpg" alt="Expert inspection" style="width: 100%; height: 180px; object-fit: cover;">
+        <div style="padding: 16px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="color: #94a3b8; font-size: 24px; font-weight: bold;">02</span>
+            <span style="font-size: 18px; font-weight: bold; color: #1e3a8a;">vehicle Inspection</span>
+          </div>
+          <p style="font-size: 14px; color: #6b7280; margin-top: 8px;">
+            Our team visits your location to verify condition, documents, and more.
+          </p>
+        </div>
+      </div>
+  
+      <!-- Step 3: Instant Payment -->
+      <div style="width: 300px; background: white; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); overflow: hidden;">
+        <img src="finance/vehicle pick up payment image.webp" alt="Instant payment" style="width: 100%; height: 180px; object-fit: cover;">
+        <div style="padding: 16px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="color: #94a3b8; font-size: 24px; font-weight: bold;">03</span>
+            <span style="font-size: 18px; font-weight: bold; color: #1e3a8a;">Vehicle pick up & payment</span>
+          </div>
+          <p style="font-size: 14px; color: #6b7280; margin-top: 8px;">
+            Receive the payment directly into your bank account before your car is picked up.
+          </p>
+        </div>
+      </div>
+  
+    </div>
+  </section>
+     
+
+    <section style="padding: 40px 20px; background: #f8fafc; font-family: Arial, sans-serif; line-height: 1.6; color: #1f2937;">
+
+          <!-- Section 1: Accurate Valuation -->
+          <div style="margin-bottom: 30px; background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <h2 style="font-size: 24px; margin-bottom: 10px; color: #1e3a8a;">Why sell vehicle to Hitaishi?</h2>
+            <p style="font-size: 14px; color: #475569;">
+                Trusted by over 6 lakh customers across 290+ cities,  Hitaishi vehicle is India’s go-to platform for simple car selling. With a network of 205 branches nationwide, our streamlined process is designed to make selling your car online simple and stress-free. 
+
+                Our AI-powered valuation tool analyses millions of past transactions and real-time market trends to give you an accurate price for your car. This dependable figure helps you make informed decisions without guesswork.
+                
+                We also provide home inspections at your preferred location, fast payment once the deal is finalised, and complete coverage under our Seller Protection Policy, ensuring a secure and hassle-free experience from start to finish.
+          </div>
+
+        <!-- Section 1: Accurate Valuation -->
+        <div style="margin-bottom: 30px; background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+          <h2 style="font-size: 24px; margin-bottom: 10px; color: #1e3a8a;">Accurate Car Valuation Instantly</h2>
+          <p style="font-size: 14px; color: #475569;">
+            Hitaishi vehicle AI-powered valuation tool provides a quick and accurate way to estimate your vehicle worth. Simply enter your vehical registration number and mileage, and the tool evaluates real-time data from millions of transactions across India, along with current market trends, to offer a fair and competitive estimate. The valuation is customised to your vehical details and local market conditions, delivering results in minutes.
+          </p>
+        </div>
+      
+        <!-- Section 2: Sell Anywhere -->
+        <div style="margin-bottom: 30px; background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+          <h2 style="font-size: 24px; margin-bottom: 10px; color: #1e3a8a;">Sell vehicle Registered Almost Anywhere in India</h2>
+          <p style="font-size: 14px; color: #475569;">
+            Selling a vehicle registered in another city or state doesn’t have to be complicated. Hitaishi vehicle makes it simple by accepting vehicles registered with almost any RTO across India. We take care of all the essential paperwork, ensuring you can sell your car without any concerns, no matter where it's registered.
+          </p>
+        </div>
+      
+        <!-- Section 3: Home Inspections -->
+        <div style="margin-bottom: 30px; background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+          <h2 style="font-size: 24px; margin-bottom: 10px; color: #1e3a8a;">Home Inspections Made Easy</h2>
+          <p style="font-size: 14px; color: #475569;">
+            Hitaishi vehicle home inspection service saves time & simplifies the process. Our team will come to your chosen location, thoroughly evaluate your vehical condition, and provide a fair valuation based on the inspection. The expert might also take your car for a quick test drive to ensure accuracy. This service is typically free, with a small fee of ₹99–₹299 applicable only if you’re outside our serviceable area.
+          </p>
+        </div>
+      
+        <!-- Section 4: Seller Protection Policy -->
+        <div style="margin-bottom: 30px; background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+          <h2 style="font-size: 24px; margin-bottom: 10px; color: #1e3a8a;">Complete Post-Sale Security: Seller Protection Policy</h2>
+          <p style="font-size: 14px; color: #475569;">
+            Selling vehicle often concerns what happens after the handover, especially regarding ownership liabilities. That’s where  Hitaishi vehicle Seller Protection Policy steps in. This service safeguards you from any potential liabilities, such as fines or penalties, until the RC transfer is officially completed. The protection starts when you hand over your car or on the date specified in the RC transfer form.
+          </p>
+        </div>
+      
+        <!-- Section 5: Steps to Sell -->
+        <div style="background: white; border-radius: 12px; padding: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+          <h2 style="font-size: 24px; margin-bottom: 20px; color: #1e3a8a;">Steps to Sell Your vehicle with Hitaishi</h2>
+      
+          <!-- Step 1 -->
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 16px; color: #0f172a;">Step 1: Get an Instant vehicle Valuation</h3>
+            <p style="font-size: 14px; color: #475569;">
+              Start the process with an instant online vehicle valuation. Just visit the Hitaishi vehicle website or app and enter details like your vehicle registration number and mileage. Alternatively, answer a few quick questions about your vehicle make, model, year, and condition. Our tool uses real-time data from millions of transactions across India to provide a precise valuation.
+            </p>
+          </div>
+      
+          <!-- Step 2 -->
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 16px; color: #0f172a;">Step 2: Schedule an Inspection</h3>
+            <p style="font-size: 14px; color: #475569;">
+              After getting your valuation, book an inspection at your convenience—home, office, or anywhere else. A professional will inspect your vehicle, possibly take a test drive, and give a final offer. A small fee of ₹99–₹299 may apply for remote areas.
+            </p>
+          </div>
+      
+          <!-- Step 3 -->
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 16px; color: #0f172a;">Step 3: Quick Payment and Pickup</h3>
+            <p style="font-size: 14px; color: #475569;">
+              Once you accept the offer, we transfer the payment directly to your bank account—often before you even hand over the car. Pickup is scheduled at your convenience.
+            </p>
+          </div>
+      
+          <!-- Step 4 -->
+          <div>
+            <h3 style="font-size: 16px; color: #0f172a;">Step 4: Paperwork & Ownership Transfer</h3>
+            <p style="font-size: 14px; color: #475569;">
+             Hitaishi vehicle handles all the legal documentation, including the RC transfer. Once the handover is complete, our Seller Protection Policy ensures you’re safe from liabilities until the ownership officially changes.
+            </p>
+          </div>
+      
+        </div>
+      </section>
+      
+      <div style="display: flex; justify-content: space-between; gap: 20px; padding: 20px; background-color: #f9f9f9; font-family: Arial, sans-serif;">
+
+        <!-- Card 1 -->
+        <div style="flex: 1; background: white; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; padding: 20px;">
+          <img src="finance/great price image.svg" alt="Brand 1" style="width: 60px; height: auto; margin-bottom: 10px;">
+          <h4 style="margin: 10px 0; color: #1f2937;">Great price</h4>
+          <p style="font-size: 14px; color: #6b7280;">Largest dealer network + Smart AI Pricing Engine = great deal for your vehicle.</p>
+        </div>
+      
+        <!-- Card 2 -->
+        <div style="flex: 1; background: white; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; padding: 20px;">
+          <img src="finance/great price image.svg" alt="Brand 2" style="width: 60px; height: auto; margin-bottom: 10px;">
+          <h4 style="margin: 10px 0; color: #1f2937;">Instant payment</h4>
+          <p style="font-size: 14px; color: #6b7280;">The amount is transferred directly to your bank account within minutes</p>
+        </div>
+      
+        <!-- Card 3 -->
+        <div style="flex: 1; background: white; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; padding: 20px;">
+          <img src="finance/great price image.svg" alt="Brand 3" style="width: 60px; height: auto; margin-bottom: 10px;">
+          <h4 style="margin: 10px 0; color: #1f2937;">Hassle-free documentation</h4>
+          <p style="font-size: 14px; color: #6b7280;">Documentation and RC transfers can take months! We’ll handle it all</p>
+        </div>
+      
+        <!-- Card 4 -->
+        <div style="flex: 1; background: white; border-radius: 12px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; padding: 20px;">
+          <img src="finance/great price image.svg" alt="Brand 4" style="width: 60px; height: auto; margin-bottom: 10px;">
+          <h4 style="margin: 10px 0; color: #1f2937;">Sell from anywhere</h4>
+          <p style="font-size: 14px; color: #6b7280;">From inspection to payment, everything right from your doorstep!</p>
+        </div>
+      
+      </div>
+
+      <div style="display: flex; gap: 30px; padding: 30px; font-family: Arial, sans-serif; background-color: #f9fafb; align-items: center;">
+
+        <!-- Left Side Card -->
+        <div style="flex: 1; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden;">
+          <img src="finance/document image.webp" alt="Car Service" style="width: 100%; height: 200px; object-fit: cover;">
+          <div style="padding: 16px;">
+            <h3 style="margin: 0 0 10px; color: #1f2937;">Documents required to sell used vehicle online?</h3>
+            <p style="font-size: 14px; color: #6b7280;">Find out your car's market value instantly using our smart AI tool.</p>
+          </div>
+        </div>
+      
+        <!-- Right Side Content -->
+        <div style="flex: 2;">
+          <p style="color: #4b5563; font-size: 15px; line-height: 1.6;">
+            1. Registration Certificate (RC):
+            The RC is the primary legal document that verifies the ownership of your vehicle. It must be in the seller’s name and free from errors. Without a valid RC, the ownership transfer process cannot be initiated. <br>
+            
+            2. Valid Insurance Policy:
+            An active car insurance policy is necessary to complete the sale. It provides coverage for the buyer until they purchase a new policy, and ensures the car is legally protected during the transition period. <br>
+            
+            3. Additional Documents (if applicable):
+            Depending on your location or the financing status of your vehicle, you may need to provide:
+          </p>
+          <p style="color: #4b5563; font-size: 15px; margin-top: 12px; line-height: 1.6;">
+            No Objection Certificate (NOC): If your car was financed, an NOC from the financing company is essential. <br>
+
+            Previous Owner’s Letter: In case the vehicle has changed hands before, a letter from the previous owner may be required. <br>
+            
+            Road Tax Receipt, PUC Certificate, or Service History: These can help build buyer trust and smoothen the selling process.
+          </p>
+          <!-- Get Car Price Link with Inline CSS -->
+           <a href="Sellvehicle.html" style="display: inline-flex; align-items: center; font-size: 18px; font-weight: bold; color: orange; text-decoration: none; gap: 6px;">
+          Get Car Price 
+           <span style="font-size: 18px;">&#x2192;</span> <!-- Right Arrow Symbol -->
+           </a>
+  
+        </div>
+      
+      </div>
+
+      <div style="display: flex; gap: 30px; padding: 30px; font-family: Arial, sans-serif; background-color: #f9fafb; align-items: center;">
+
+        <!-- Left Side Card -->
+        <div style="flex: 1; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); overflow: hidden;">
+          <img src="finance/document image.webp" alt="Car Service" style="width: 100%; height: 200px; object-fit: cover;">
+          
+          <div style="padding: 16px;">
+            <h3 style="margin: 0 0 10px; color: #1f2937;">Tips to sell used cars</h3>
+          </div>
+        </div>
+      
+        <!-- Right Side Content -->
+        <div style="flex: 2;">
+          <p style="color: #4b5563; font-size: 15px; line-height: 1.6;">
+            <p style="color: #4b5563; font-size: 15px; margin-top: 12px; line-height: 1.6;">
+                Collect all essential documents related to your car, including the Registration Certificate (RC), insurance policy, Pollution Under Control (PUC) certificate, original invoice, service history, and maintenance records. Organizing these documents in advance builds trust and reassures potential buyers about the car’s condition and ownership history
+              </p>
+              <!-- Get Car Price Link with Inline CSS -->
+               <a href="Sellvehicle.html" style="display: inline-flex; align-items: center; font-size: 18px; font-weight: bold; color: orange; text-decoration: none; gap: 6px;">
+            sell vehicle now
+               <span style="font-size: 18px;">&#x2192;</span> <!-- Right Arrow Symbol -->
+               </a>
+        </div>
+      
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 40px; background: #f9fafb; font-family: Arial, sans-serif; flex-wrap: wrap;">
+  
+        <!-- Left Side Content -->
+        <div style="flex: 1; min-width: 300px;">
+          <h1 style="font-size: 32px; color: #1f2937; margin-bottom: 20px;">The simplestway to sell!</h1>
+          <a href="Sellvehicle.html" style="display: inline-block; background-color: orange; color: white; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 16px;">
+            Get vehicle price
+          </a>
+        </div>
+      
+        <!-- Right Side Image -->
+        <div style="flex: 1; min-width: 300px; display: flex; justify-content: center; align-items: center;">
+          <img src="finance/all images.jpeg" alt="Sell your car" style="max-width: 400px; height: auto; border-radius: 12px;">
+        </div>
+      </div>
+
+      <div style="font-family: Arial, sans-serif; padding: 20px; max-width: 1200px; margin: auto;">
+
+        <!-- Top Heading -->
+        <h1 style="font-size: 28px;padding-right:100px; color: #1e3a8a; margin-bottom: 20px;">Frequently asked questions</h1>
+
+<!-- Box 1 -->
+<div style="display: flex; justify-content: space-between; align-items: center; background: aqua; padding: 10px 20px; border-radius: 8px;">
+  <h5 style="margin: 0; font-size: 15px;">Why is Hitaishi the best place to sell my vehicle online?</h5>
+  <button onclick="toggleParagraph('infoText1')" style="background: none; border: none; font-size: 20px; cursor: pointer;">&#x25BC;</button>
+</div>
+<p id="infoText1" style="margin-top: 15px; display: none; font-size: 16px; color: #333;">
+  At Hitaishi, we provide competitive pricing along with Instant Payment to make your car selling experience completely hassle-free...
+</p>
+
+<!-- Box 2 -->
+<div style="display: flex; justify-content: space-between; align-items: center; background: aqua; padding: 10px 20px; border-radius: 8px; margin-top: 20px;">
+  <h5 style="margin: 0; font-size: 15px;">Can I sell a vehicle that has an ongoing loan on it?</h5>
+  <button onclick="toggleParagraph('infoText2')" style="background: none; border: none; font-size: 20px; cursor: pointer;">&#x25BC;</button>
+</div>
+<p id="infoText2" style="margin-top: 15px; display: none; font-size: 16px; color: #333;">
+  Based on your car’s valuation, Hitaishi will take care of closing any existing loans on your behalf...
+</p>
+
+<!-- Box 3 -->
+<div style="display: flex; justify-content: space-between; align-items: center; background: aqua; padding: 10px 20px; border-radius: 8px; margin-top: 20px;">
+  <h5 style="margin: 0; font-size: 15px;">Is the vehicle owner required to be present at the time of vehicle pick up & inspection?</h5>
+  <button onclick="toggleParagraph('infoText3')" style="background: none; border: none; font-size: 20px; cursor: pointer;">&#x25BC;</button>
+</div>
+<p id="infoText3" style="margin-top: 15px; display: none; font-size: 16px; color: #333;">
+  Anyone can be present during the car inspection as long as they have the necessary documents and car keys...
+</p>
+
+<!-- Box 4 -->
+<div style="display: flex; justify-content: space-between; align-items: center; background: aqua; padding: 10px 20px; border-radius: 8px; margin-top: 20px;">
+  <h5 style="margin: 0; font-size: 15px;">Do I need to be present at the RTO for RC transfer?</h5>
+  <button onclick="toggleParagraph('infoText4')" style="background: none; border: none; font-size: 20px; cursor: pointer;">&#x25BC;</button>
+</div>
+<p id="infoText4" style="margin-top: 15px; display: none; font-size: 16px; color: #333;">
+  At Hitaishi, we manage the entire documentation process for you, including a free RC transfer...
+</p>
+
+<!-- Box 5 -->
+<div style="display: flex; justify-content: space-between; align-items: center; background: aqua; padding: 10px 20px; border-radius: 8px; margin-top: 20px;">
+  <h5 style="margin: 0; font-size: 15px;">Is documentation handled by Hitaishi?</h5>
+  <button onclick="toggleParagraph('infoText5')" style="background: none; border: none; font-size: 20px; cursor: pointer;">&#x25BC;</button>
+</div>
+<p id="infoText5" style="margin-top: 15px; display: none; font-size: 16px; color: #333;">
+  Yes, we handle all paperwork including RC transfer and offer seller protection to avoid any post-sale liability.
+</p>
+
+<!-- Box 6 -->
+<div style="display: flex; justify-content: space-between; align-items: center; background: aqua; padding: 10px 20px; border-radius: 8px; margin-top: 20px;">
+  <h5 style="margin: 0; font-size: 15px;">What happens after I sell my vehicle?</h5>
+  <button onclick="toggleParagraph('infoText6')" style="background: none; border: none; font-size: 20px; cursor: pointer;">&#x25BC;</button>
+</div>
+<p id="infoText6" style="margin-top: 15px; display: none; font-size: 16px; color: #333;">
+  After the sale, we provide post-sale documentation support, track RC transfer status, and ensure you're informed until the process is complete.
+</p>
+
+<!-- Box 7 -->
+<div style="display: flex; justify-content: space-between; align-items: center; background: aqua; padding: 10px 20px; border-radius: 8px; margin-top: 20px;">
+  <h5 style="margin: 0; font-size: 15px;">How long does the whole process take?</h5>
+  <button onclick="toggleParagraph('infoText7')" style="background: none; border: none; font-size: 20px; cursor: pointer;">&#x25BC;</button>
+</div>
+<p id="infoText7" style="margin-top: 15px; display: none; font-size: 16px; color: #333;">
+  The entire car selling process can be completed in as little as 24–48 hours, depending on inspection and loan settlement, if any.
+</p>
+
+<!-- Box 8 -->
+<div style="display: flex; justify-content: space-between; align-items: center; background: aqua; padding: 10px 20px; border-radius: 8px; margin-top: 20px;">
+  <h5 style="margin: 0; font-size: 15px;">Do I have to pay anything for selling?</h5>
+  <button onclick="toggleParagraph('infoText8')" style="background: none; border: none; font-size: 20px; cursor: pointer;">&#x25BC;</button>
+</div>
+<p id="infoText8" style="margin-top: 15px; display: none; font-size: 16px; color: #333;">
+  No, our vehicle selling service is completely free for sellers. You get 100% of your car's value with zero hidden charges.
+</p>
+
+<!-- JavaScript Toggle Function -->
+<script>
+  function toggleParagraph(id) {
+    var text = document.getElementById(id);
+    text.style.display = text.style.display === "none" ? "block" : "none";
+  }
+</script>
+
+
+
+
+   <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+          </ol>
+        </nav>
+        
+<footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+    
+       
+
+</body>
+
+</html>

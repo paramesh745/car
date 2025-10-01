@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="../Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="../Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndiaMART Vehicle Dealers - Page 1</title>
+</head>
+<body style="font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f4f4f4;">
+    <div style="max-width: 1200px; margin: 0 auto; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <h1 style="text-align: center; color: #333; margin-bottom: 20px;">Hitaishi Vehicle Dealers</h1>
+        <div style="margin-bottom: 20px; text-align: center; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;">
+            <input type="text" id="searchInput" aria-label="Search dealers by name or location" placeholder="Search by dealer name or location..." style="padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px; width: 40%;">
+            <select id="categoryFilter" aria-label="Filter by vehicle category" style="padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px;">
+                <option value="all">All Vehicles</option>
+                <option value="car">Cars</option>
+                <option value="bike">Bikes</option>
+                <option value="bus">Buses</option>
+                <option value="tractor">Tractors</option>
+                <option value="truck">Trucks</option>
+                <option value="cycle">Cycles</option>
+            </select>
+            <select id="sortFilter" aria-label="Sort dealers" style="padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 16px;">
+                <option value="name-asc">Sort by Name (A-Z)</option>
+                <option value="name-desc">Sort by Name (Z-A)</option>
+                <option value="location-asc">Sort by Location (A-Z)</option>
+                <option value="location-desc">Sort by Location (Z-A)</option>
+            </select>
+            <button class="clear-btn" onclick="clearFilters()" style="padding: 10px; border: none; border-radius: 4px; font-size: 16px; background-color: #007bff; color: #fff; cursor: pointer;">Clear</button>
+        </div>
+        <div id="dealerList"></div>
+        <p id="noResults" style="display: none; text-align: center; color: #555; margin-top: 20px;">No dealers found matching your search or category.</p>
+        <div id="pagination" style="text-align: center; margin-top: 20px;"></div>
+        <div id="dealerModal" role="dialog" aria-labelledby="modalTitle" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000;">
+            <div style="background-color: #fff; padding: 20px; border-radius: 8px; max-width: 500px; width: 90%;">
+                <h2 id="modalTitle"></h2>
+                <p id="modalCategory"></p>
+                <p id="modalLocation"></p>
+                <p id="modalServices"></p>
+                <p id="modalContact"></p>
+                <form id="inquiryForm" style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+                    <input type="text" id="inquiryName" placeholder="Your Name" aria-label="Your Name" required style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    <input type="email" id="inquiryEmail" placeholder="Your Email" aria-label="Your Email" required style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                    <textarea id="inquiryMessage" placeholder="Enter your inquiry (e.g., price for Tata Safari)" aria-label="Price Inquiry Message" required style="padding: 8px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                    <button type="submit" class="inquiry-btn" style="padding: 10px; border: none; border-radius: 4px; background-color: #28a745; color: #fff; cursor: pointer;">Send Price Inquiry</button>
+                </form>
+                <button id="contactSupplier" class="contact-btn" style="padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; background-color: #007bff; color: #fff; cursor: pointer;">Contact Supplier</button>
+                <button class="close-btn" onclick="closeModal()" aria-label="Close dealer details modal" style="padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; background-color: #dc3545; color: #fff; cursor: pointer;">Close</button>
+            </div>
+        </div>
+        <div id="fallbackModal" role="dialog" aria-labelledby="fallbackTitle" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 1000;">
+            <div style="background-color: #fff; padding: 20px; border-radius: 8px; max-width: 500px; width: 90%;">
+                <h2 id="fallbackTitle">Unable to Contact Supplier</h2>
+                <p id="fallbackMessage"></p>
+                <button class="close-btn" onclick="closeFallbackModal()" aria-label="Close fallback modal" style="padding: 10px 20px; margin: 5px; border: none; border-radius: 4px; background-color: #dc3545; color: #fff; cursor: pointer;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const dealersData = [
+            // Custom image for "me" (Auto India Co.) - replace with your own image URL
+            { name: 'Auto India Co.', category: 'car', location: 'Marathahalli, Bengaluru, Karnataka', services: 'New & Used Cars, RTO Work', contact: '+91-8044566627', image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/autoindia', email: 'autoindia@indiamart.com' },
+            { name: 'Metro Motors', category: 'car', location: 'Kolkata, West Bengal', services: 'Used Car Sales, Financing Options', contact: '+91-9000000001', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/metromotors', email: 'metromotors@indiamart.com' },
+            { name: 'Star Cars', category: 'car', location: 'Chennai, Tamil Nadu', services: 'Luxury Cars, Servicing', contact: '+91-9000000002', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/starcars', email: 'starcars@indiamart.com' },
+            { name: 'Vroom Autos', category: 'car', location: 'Delhi, India', services: 'New Cars, Insurance', contact: '+91-9000000003', image: 'https://images.unsplash.com/photo-1494976383931-b3faffa21d35?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/vroomautos', email: 'vroomautos@indiamart.com' },
+            { name: 'Elite Motors', category: 'car', location: 'Mumbai, Maharashtra', services: 'Electric Cars, Customization', contact: '+91-9000000004', image: 'https://images.unsplash.com/photo-1550355291-bbee04a920d5?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/elitemotors', email: 'elitemotors@indiamart.com' },
+            { name: 'City Drive', category: 'car', location: 'Hyderabad, Telangana', services: 'Car Rentals, Used Cars', contact: '+91-9000000005', image: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/citydrive', email: 'citydrive@indiamart.com' },
+            { name: 'Swift Autos', category: 'car', location: 'Pune, Maharashtra', services: 'Car Accessories, Repairs', contact: '+91-9000000006', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/swiftautos', email: 'swiftautos@indiamart.com' },
+            { name: 'Royal Motors', category: 'car', location: 'Ahmedabad, Gujarat', services: 'New Cars, Financing', contact: '+91-9000000007', image: 'https://images.unsplash.com/photo-1511919884226-feb5ae1f717f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/royalmotors', email: 'royalmotors@indiamart.com' },
+            { name: 'Prime Cars', category: 'car', location: 'Jaipur, Rajasthan', services: 'Used Cars, RTO Services', contact: '+91-9000000008', image: 'https://images.unsplash.com/photo-1549923746-466c3f8f1e8b?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/primecars', email: 'primecars@indiamart.com' },
+            { name: 'NexGen Autos', category: 'car', location: 'Lucknow, Uttar Pradesh', services: 'Hybrid Cars, Maintenance', contact: '+91-9000000009', image: 'https://images.unsplash.com/photo-1550355291-bbee04a920d5?w=/DC100&h=100&fit=crop', profile: 'https://www.indiamart.com/nexgenautos', email: 'nexgenautos@indiamart.com' },
+            { name: 'Urban Autos', category: 'car', location: 'Surat, Gujarat', services: 'New Cars, Servicing', contact: '+91-9000000055', image: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/urbanautos', email: 'urbanautos@indiamart.com' },
+            { name: 'Speedy Cars', category: 'car', location: 'Nagpur, Maharashtra', services: 'Used Cars, Financing', contact: '+91-9000000056', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/speedycars', email: 'speedycars@indiamart.com' },
+            { name: 'Luxury Drives', category: 'car', location: 'Patna, Bihar', services: 'Luxury Cars, Customization', contact: '+91-9000000057', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/luxurydrives', email: 'luxurydrives@indiamart.com' },
+            { name: 'Eco Motors', category: 'car', location: 'Bhopal, Madhya Pradesh', services: 'Electric Cars, Repairs', contact: '+91-9000000058', image: 'https://images.unsplash.com/photo-1550355291-bbee04a920d5?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/ecomotors', email: 'ecomotors@indiamart.com' },
+            { name: 'City Autos', category: 'car', location: 'Coimbatore, Tamil Nadu', services: 'New Cars, RTO Work', contact: '+91-9000000059', image: 'https://images.unsplash.com/photo-1494976383931-b3faffa21d35?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/cityautos', email: 'cityautos@indiamart.com' },
+            { name: 'Prime Drives', category: 'car', location: 'Varanasi, Uttar Pradesh', services: 'Used Cars, Insurance', contact: '+91-9000000060', image: 'https://images.unsplash.com/photo-1502877338535-766e1452684a?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/primedrives', email: 'primedrives@indiamart.com' },
+            { name: 'Fast Lane Autos', category: 'car', location: 'Ludhiana, Punjab', services: 'Car Accessories, Servicing', contact: '+91-9000000061', image: 'https://images.unsplash.com/photo-1549923746-466c3f8f1e8b?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/fastlaneautos', email: 'fastlaneautos@indiamart.com' },
+            { name: 'Bike Zone', category: 'bike', location: 'Mumbai, Maharashtra', services: 'New & Used Motorcycles, Accessories', contact: '+91-9876543210', image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/bikezone', email: 'bikezone@indiamart.com' },
+            { name: 'Speed Cycles', category: 'bike', location: 'Pune, Maharashtra', services: 'Motorcycle Repairs, Custom Bikes', contact: '+91-9000000010', image: 'https://images.unsplash.com/photo-1503708923145-6a3e66a8e8dc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/speedcycles', email: 'speedcycles@indiamart.com' },
+            { name: 'Thunder Rides', category: 'bike', location: 'Bengaluru, Karnataka', services: 'Sports Bikes, Servicing', contact: '+91-9000000011', image: 'https://images.unsplash.com/photo-1558980664-3d436c1b2c86?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/thunderrides', email: 'thunderrides@indiamart.com' },
+            { name: 'Urban Bikers', category: 'bike', location: 'Delhi, India', services: 'Electric Bikes, Rentals', contact: '+91-9000000012', image: 'https://images.unsplash.com/photo-1503708923145-6a3e66a8e8dc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/urbanbikers', email: 'urbanbikers@indiamart.com' },
+            { name: 'Rider Hub', category: 'bike', location: 'Chennai, Tamil Nadu', services: 'Used Bikes, Customization', contact: '+91-9000000013', image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/riderhub', email: 'riderhub@indiamart.com' },
+            { name: 'Speed Kings', category: 'bike', location: 'Hyderabad, Telangana', services: 'New Bikes, Accessories', contact: '+91-9000000014', image: 'https://images.unsplash.com/photo-1558980664-3d436c1b2c86?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/speedkings', email: 'speedkings@indiamart.com' },
+            { name: 'Bike World', category: 'bike', location: 'Kolkata, West Bengal', services: 'Motorcycle Repairs, Parts', contact: '+91-9000000015', image: 'https://images.unsplash.com/photo-1503708923145-6a3e66a8e8dc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/bikeworld', email: 'bikeworld@indiamart.com' },
+            { name: 'Cruiser Zone', category: 'bike', location: 'Ahmedabad, Gujarat', services: 'Cruiser Bikes, Servicing', contact: '+91-9000000016', image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/cruiserzone', email: 'cruiserzone@indiamart.com' },
+            { name: 'Velo Riders', category: 'bike', location: 'Jaipur, Rajasthan', services: 'New Bikes, Financing', contact: '+91-9000000017', image: 'https://images.unsplash.com/photo-1558980664-3d436c1b2c86?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/veloriders', email: 'veloriders@indiamart.com' },
+            { name: 'Moto Mania', category: 'bike', location: 'Lucknow, Uttar Pradesh', services: 'Used Bikes, Accessories', contact: '+91-9000000018', image: 'https://images.unsplash.com/photo-1503708923145-6a3e66a8e8dc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/motomania', email: 'motomania@indiamart.com' },
+            { name: 'Urban Rides', category: 'bike', location: 'Surat, Gujarat', services: 'Electric Bikes, Servicing', contact: '+91-9000000062', image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/urbanrides', email: 'urbanrides@indiamart.com' },
+            { name: 'Speed Riders', category: 'bike', location: 'Nagpur, Maharashtra', services: 'New Bikes, Customization', contact: '+91-9000000063', image: 'https://images.unsplash.com/photo-1558980664-3d436c1b2c86?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/speedriders', email: 'speedriders@indiamart.com' },
+            { name: 'Bike Masters', category: 'bike', location: 'Patna, Bihar', services: 'Motorcycle Repairs, Accessories', contact: '+91-9000000064', image: 'https://images.unsplash.com/photo-1503708923145-6a3e66a8e8dc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/bikemasters', email: 'bikemasters@indiamart.com' },
+            { name: 'City Bikers', category: 'bike', location: 'Bhopal, Madhya Pradesh', services: 'Used Bikes, Financing', contact: '+91-9000000065', image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/citybikers', email: 'citybikers@indiamart.com' },
+            { name: 'Thunder Hub', category: 'bike', location: 'Coimbatore, Tamil Nadu', services: 'Sports Bikes, Rentals', contact: '+91-9000000066', image: 'https://images.unsplash.com/photo-1558980664-3d436c1b2c86?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/thunderhub', email: 'thunderhub@indiamart.com' },
+            { name: 'Moto Kings', category: 'bike', location: 'Varanasi, Uttar Pradesh', services: 'New Bikes, Servicing', contact: '+91-9000000067', image: 'https://images.unsplash.com/photo-1503708923145-6a3e66a8e8dc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/motokings', email: 'motokings@indiamart.com' },
+            { name: 'Rider Zone', category: 'bike', location: 'Ludhiana, Punjab', services: 'Cruiser Bikes, Parts', contact: '+91-9000000068', image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/riderzone', email: 'riderzone@indiamart.com' },
+            { name: 'City Bus Services', category: 'bus', location: 'Delhi, India', services: 'Commercial Buses, Transport Solutions', contact: '+91-8000000001', image: 'https://images.unsplash.com/photo-1531750803512-5c9e5f7a6370?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/citybusservices', email: 'citybusservices@indiamart.com' },
+            { name: 'Urban Buses', category: 'bus', location: 'Hyderabad, Telangana', services: 'Bus Rentals, Fleet Maintenance', contact: '+91-9000000019', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/urbanbuses', email: 'urbanbuses@indiamart.com' },
+            { name: 'Metro Trans', category: 'bus', location: 'Mumbai, Maharashtra', services: 'Luxury Buses, Rentals', contact: '+91-9000000020', image: 'https://images.unsplash.com/photo-1531750803512-5c9e5f7a6370?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/metrotrans', email: 'metrotrans@indiamart.com' },
+            { name: 'Swift Buses', category: 'bus', location: 'Bengaluru, Karnataka', services: 'City Buses, Maintenance', contact: '+91-9000000021', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/swiftbuses', email: 'swiftbuses@indiamart.com' },
+            { name: 'Travel Easy', category: 'bus', location: 'Chennai, Tamil Nadu', services: 'Tourist Buses, Leasing', contact: '+91-9000000022', image: 'https://images.unsplash.com/photo-1531750803512-5c9e5f7a6370?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/traveleasy', email: 'traveleasy@indiamart.com' },
+            { name: 'Road King', category: 'bus', location: 'Kolkata, West Bengal', services: 'School Buses, Servicing', contact: '+91-9000000023', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/roadking', email: 'roadking@indiamart.com' },
+            { name: 'City Movers', category: 'bus', location: 'Pune, Maharashtra', services: 'Public Transport, Rentals', contact: '+91-9000000024', image: 'https://images.unsplash.com/photo-1531750803512-5c9e5f7a6370?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/citymovers', email: 'citymovers@indiamart.com' },
+            { name: 'Elite Trans', category: 'bus', location: 'Ahmedabad, Gujarat', services: 'Intercity Buses, Maintenance', contact: '+91-9000000025', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/elitetrans', email: 'elitetrans@indiamart.com' },
+            { name: 'Prime Buses', category: 'bus', location: 'Jaipur, Rajasthan', services: 'Luxury Coaches, Leasing', contact: '+91-9000000026', image: 'https://images.unsplash.com/photo-1531750803512-5c9e5f7a6370?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/primebuses', email: 'primebuses@indiamart.com' },
+            { name: 'Trans Solutions', category: 'bus', location: 'Lucknow, Uttar Pradesh', services: 'Commercial Buses, Financing', contact: '+91-9000000027', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/transsolutionsbus', email: 'transsolutionsbus@indiamart.com' },
+            { name: 'Urban Trans', category: 'bus', location: 'Surat, Gujarat', services: 'City Buses, Servicing', contact: '+91-9000000069', image: 'https://images.unsplash.com/photo-1531750803512-5c9e5f7a6370?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/urbantrans', email: 'urbantrans@indiamart.com' },
+            { name: 'City Coaches', category: 'bus', location: 'Nagpur, Maharashtra', services: 'Tourist Buses, Rentals', contact: '+91-9000000070', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/citycoaches', email: 'citycoaches@indiamart.com' },
+            { name: 'Road Masters', category: 'bus', location: 'Patna, Bihar', services: 'School Buses, Maintenance', contact: '+91-9000000071', image: 'https://images.unsplash.com/photo-1531750803512-5c9e5f7a6370?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/roadmasters', email: 'roadmasters@indiamart.com' },
+            { name: 'Elite Buses', category: 'bus', location: 'Bhopal, Madhya Pradesh', services: 'Luxury Buses, Financing', contact: '+91-9000000072', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/elitebuses', email: 'elitebuses@indiamart.com' },
+            { name: 'Swift Trans', category: 'bus', location: 'Coimbatore, Tamil Nadu', services: 'Intercity Buses, Leasing', contact: '+91-9000000073', image: 'https://images.unsplash.com/photo-1531750803512-5c9e5f7a6370?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/swifttrans', email: 'swifttrans@indiamart.com' },
+            { name: 'Travel Kings', category: 'bus', location: 'Varanasi, Uttar Pradesh', services: 'Commercial Buses, Servicing', contact: '+91-9000000074', image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/travelkings', email: 'travelkings@indiamart.com' },
+            { name: 'Metro Buses', category: 'bus', location: 'Ludhiana, Punjab', services: 'Public Transport, Rentals', contact: '+91-9000000075', image: 'https://images.unsplash.com/photo-1531750803512-5c9e5f7a6370?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/metrobuses', email: 'metrobuses@indiamart.com' },
+            { name: 'Koshi Automobiles', category: 'tractor', location: 'Supaul, Bihar', services: 'Mahindra Tractors, Farm Equipment', contact: '+91-8000000002', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/koshiautomobiles', email: 'koshiautomobiles@indiamart.com' },
+            { name: 'FarmTech', category: 'tractor', location: 'Ludhiana, Punjab', services: 'Tractor Sales, Implements', contact: '+91-9000000028', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/farmtech', email: 'farmtech@indiamart.com' },
+            { name: 'Agri Motors', category: 'tractor', location: 'Nashik, Maharashtra', services: 'John Deere Tractors, Servicing', contact: '+91-9000000029', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/agrimotors', email: 'agrimotors@indiamart.com' },
+            { name: 'Green Fields', category: 'tractor', location: 'Coimbatore, Tamil Nadu', services: 'New Tractors, Parts', contact: '+91-9000000030', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/greenfields', email: 'greenfields@indiamart.com' },
+            { name: 'Farm Power', category: 'tractor', location: 'Hisar, Haryana', services: 'Used Tractors, Financing', contact: '+91-9000000031', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/farmpower', email: 'farmpower@indiamart.com' },
+            { name: 'Agro Tech', category: 'tractor', location: 'Nagpur, Maharashtra', services: 'Tractor Repairs, Implements', contact: '+91-9000000032', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/agrotech', email: 'agrotech@indiamart.com' },
+            { name: 'Rural Motors', category: 'tractor', location: 'Patna, Bihar', services: 'Swaraj Tractors, Maintenance', contact: '+91-9000000033', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/ruralmotors', email: 'ruralmotors@indiamart.com' },
+            { name: 'Harvest Autos', category: 'tractor', location: 'Amaravati, Andhra Pradesh', services: 'New Tractors, Leasing', contact: '+91-9000000034', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/harvestautos', email: 'harvestautos@indiamart.com' },
+            { name: 'Farm King', category: 'tractor', location: 'Varanasi, Uttar Pradesh', services: 'Used Tractors, Accessories', contact: '+91-9000000035', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/farmking', email: 'farmking@indiamart.com' },
+            { name: 'Agri Solutions', category: 'tractor', location: 'Bhopal, Madhya Pradesh', services: 'Tractor Sales, Servicing', contact: '+91-9000000036', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/agrisolutions', email: 'agrisolutions@indiamart.com' },
+            { name: 'Rural Tech', category: 'tractor', location: 'Surat, Gujarat', services: 'New Tractors, Implements', contact: '+91-9000000076', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/ruraltech', email: 'ruraltech@indiamart.com' },
+            { name: 'Agri Power', category: 'tractor', location: 'Jaipur, Rajasthan', services: 'Used Tractors, Financing', contact: '+91-9000000077', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/agripower', email: 'agripower@indiamart.com' },
+            { name: 'Farm Masters', category: 'tractor', location: 'Lucknow, Uttar Pradesh', services: 'Tractor Repairs, Parts', contact: '+91-9000000078', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/farmmasters', email: 'farmmasters@indiamart.com' },
+            { name: 'Green Autos', category: 'tractor', location: 'Ahmedabad, Gujarat', services: 'New Tractors, Servicing', contact: '+91-9000000079', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/greenautos', email: 'greenautos@indiamart.com' },
+            { name: 'Harvest Tech', category: 'tractor', location: 'Kolkata, West Bengal', services: 'Swaraj Tractors, Leasing', contact: '+91-9000000080', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/harvesttech', email: 'harvesttech@indiamart.com' },
+            { name: 'Agri Kings', category: 'tractor', location: 'Hyderabad, Telangana', services: 'Used Tractors, Maintenance', contact: '+91-9000000081', image: 'https://images.unsplash.com/photo-1508709237667-1d54d33e05f7?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/agrikings', email: 'agrikings@indiamart.com' },
+            { name: 'Gati Motors Private Limited', category: 'truck', location: 'Durgapur, West Bengal', services: 'Tata Trucks, Clean Documents', contact: '+91-8000000003', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/gatimotors', email: 'gatimotors@indiamart.com' },
+            { name: 'Heavy Duty Trans', category: 'truck', location: 'Surat, Gujarat', services: 'Commercial Trucks, Maintenance', contact: '+91-9000000037', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/heavydutytrans', email: 'heavydutytrans@indiamart.com' },
+            { name: 'Road Haulers', category: 'truck', location: 'Delhi, India', services: 'Freight Trucks, Leasing', contact: '+91-9000000038', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/roadhaulers', email: 'roadhaulers@indiamart.com' },
+            { name: 'Cargo Kings', category: 'truck', location: 'Mumbai, Maharashtra', services: 'Used Trucks, Financing', contact: '+91-9000000039', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/cargokings', email: 'cargokings@indiamart.com' },
+            { name: 'Trans Solutions', category: 'truck', location: 'Chennai, Tamil Nadu', services: 'Heavy Trucks, Servicing', contact: '+91-9000000040', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/transsolutionstruck', email: 'transsolutionstruck@indiamart.com' },
+            { name: 'Freight Movers', category: 'truck', location: 'Hyderabad, Telangana', services: 'New Trucks, Parts', contact: '+91-9000000041', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/freightmovers', email: 'freightmovers@indiamart.com' },
+            { name: 'Truck Zone', category: 'truck', location: 'Bengaluru, Karnataka', services: 'Commercial Trucks, Rentals', contact: '+91-9000000042', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/truckzone', email: 'truckzone@indiamart.com' },
+            { name: 'Power Trans', category: 'truck', location: 'Pune, Maharashtra', services: 'Used Trucks, Maintenance', contact: '+91-9000000043', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/powertrans', email: 'powertrans@indiamart.com' },
+            { name: 'Logi Trucks', category: 'truck', location: 'Ahmedabad, Gujarat', services: 'Freight Trucks, Financing', contact: '+91-9000000044', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/logitrucks', email: 'logitrucks@indiamart.com' },
+            { name: 'Heavy Loaders', category: 'truck', location: 'Kolkata, West Bengal', services: 'New Trucks, Servicing', contact: '+91-9000000045', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/heavyloaders', email: 'heavyloaders@indiamart.com' },
+            { name: 'Freight Kings', category: 'truck', location: 'Jaipur, Rajasthan', services: 'Commercial Trucks, Leasing', contact: '+91-9000000082', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/freightkings', email: 'freightkings@indiamart.com' },
+            { name: 'Road Tech', category: 'truck', location: 'Lucknow, Uttar Pradesh', services: 'Used Trucks, Parts', contact: '+91-9000000083', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/roadtech', email: 'roadtech@indiamart.com' },
+            { name: 'Cargo Masters', category: 'truck', location: 'Nagpur, Maharashtra', services: 'Freight Trucks, Servicing', contact: '+91-9000000084', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/cargomasters', email: 'cargomasters@indiamart.com' },
+            { name: 'Heavy Trans', category: 'truck', location: 'Patna, Bihar', services: 'New Trucks, Financing', contact: '+91-9000000085', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/heavytrans', email: 'heavytrans@indiamart.com' },
+            { name: 'Logi Haulers', category: 'truck', location: 'Bhopal, Madhya Pradesh', services: 'Commercial Trucks, Maintenance', contact: '+91-9000000086', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/logihaulers', email: 'logihaulers@indiamart.com' },
+            { name: 'Truck Masters', category: 'truck', location: 'Coimbatore, Tamil Nadu', services: 'Used Trucks, Rentals', contact: '+91-9000000087', image: 'https://images.unsplash.com/photo-1519643381402-22cdca3cd3ed?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/truckmasters', email: 'truckmasters@indiamart.com' },
+            { name: 'Cycle Works', category: 'cycle', location: 'Chennai, Tamil Nadu', services: 'Bicycles, Electric Cycles', contact: '+91-9123456789', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/cycleworks', email: 'cycleworks@indiamart.com' },
+            { name: 'Velo City', category: 'cycle', location: 'Bengaluru, Karnataka', services: 'Bicycle Repairs, Accessories', contact: '+91-9000000046', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/velocity', email: 'velocity@indiamart.com' },
+            { name: 'Pedal Power', category: 'cycle', location: 'Mumbai, Maharashtra', services: 'New Cycles, Customization', contact: '+91-9000000047', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/pedalpower', email: 'pedalpower@indiamart.com' },
+            { name: 'Cycle Hub', category: 'cycle', location: 'Delhi, India', services: 'Electric Cycles, Rentals', contact: '+91-9000000048', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/cyclehub', email: 'cyclehub@indiamart.com' },
+            { name: 'Ride Easy', category: 'cycle', location: 'Pune, Maharashtra', services: 'Used Cycles, Servicing', contact: '+91-9000000049', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/rideeasy', email: 'rideeasy@indiamart.com' },
+            { name: 'Eco Cycles', category: 'cycle', location: 'Hyderabad, Telangana', services: 'Bicycles, Accessories', contact: '+91-9000000050', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/ecocycles', email: 'ecocycles@indiamart.com' },
+            { name: 'Urban Pedals', category: 'cycle', location: 'Kolkata, West Bengal', services: 'New Cycles, Repairs', contact: '+91-9000000051', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/urbanpedals', email: 'urbanpedals@indiamart.com' },
+            { name: 'Cycle Kings', category: 'cycle', location: 'Ahmedabad, Gujarat', services: 'Electric Cycles, Financing', contact: '+91-9000000052', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/cyclekings', email: 'cyclekings@indiamart.com' },
+            { name: 'Velo Riders', category: 'cycle', location: 'Jaipur, Rajasthan', services: 'Bicycle Sales, Servicing', contact: '+91-9000000053', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/veloriders', email: 'veloriders@indiamart.com' },
+            { name: 'Green Pedals', category: 'cycle', location: 'Lucknow, Uttar Pradesh', services: 'Used Cycles, Accessories', contact: '+91-9000000054', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/greenpedals', email: 'greenpedals@indiamart.com' },
+            { name: 'Cycle Masters', category: 'cycle', location: 'Surat, Gujarat', services: 'New Cycles, Repairs', contact: '+91-9000000088', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/cyclemasters', email: 'cyclemasters@indiamart.com' },
+            { name: 'Eco Riders', category: 'cycle', location: 'Nagpur, Maharashtra', services: 'Electric Cycles, Rentals', contact: '+91-9000000089', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/ecoriders', email: 'ecoriders@indiamart.com' },
+            { name: 'Pedal Kings', category: 'cycle', location: 'Patna, Bihar', services: 'Bicycles, Servicing', contact: '+91-9000000090', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/pedalkings', email: 'pedalkings@indiamart.com' },
+            { name: 'Urban Cycles', category: 'cycle', location: 'Bhopal, Madhya Pradesh', services: 'Used Cycles, Financing', contact: '+91-9000000091', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/urbancycles', email: 'urbancycles@indiamart.com' },
+            { name: 'Velo Masters', category: 'cycle', location: 'Coimbatore, Tamil Nadu', services: 'New Cycles, Accessories', contact: '+91-9000000092', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/velomasters', email: 'velomasters@indiamart.com' },
+            { name: 'Cycle Tech', category: 'cycle', location: 'Varanasi, Uttar Pradesh', services: 'Electric Cycles, Repairs', contact: '+91-9000000093', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/cycletech', email: 'cycletech@indiamart.com' },
+            { name: 'Green Riders', category: 'cycle', location: 'Ludhiana, Punjab', services: 'Bicycles, Customization', contact: '+91-9000000094', image: 'https://images.unsplash.com/photo-1485965127656-1b83aabc5f5f?w=100&h=100&fit=crop', profile: 'https://www.indiamart.com/greenriders', email: 'greenriders@indiamart.com' }
+        ];
+
+        const categoryDisplayNames = {
+            car: 'Cars',
+            bike: 'Bikes',
+            bus: 'Buses',
+            tractor: 'Tractors',
+            truck: 'Trucks',
+            cycle: 'Cycles'
+        };
+
+        const elements = {
+            searchInput: document.getElementById('searchInput'),
+            categoryFilter: document.getElementById('categoryFilter'),
+            sortFilter: document.getElementById('sortFilter'),
+            dealerList: document.getElementById('dealerList'),
+            noResults: document.getElementById('noResults'),
+            pagination: document.getElementById('pagination'),
+            dealerModal: document.getElementById('dealerModal'),
+            inquiryForm: document.getElementById('inquiryForm'),
+            contactSupplierBtn: document.getElementById('contactSupplier'),
+            modalTitle: document.getElementById('modalTitle'),
+            modalCategory: document.getElementById('modalCategory'),
+            modalLocation: document.getElementById('modalLocation'),
+            modalServices: document.getElementById('modalServices'),
+            modalContact: document.getElementById('modalContact'),
+            fallbackModal: document.getElementById('fallbackModal'),
+            fallbackTitle: document.getElementById('fallbackTitle'),
+            fallbackMessage: document.getElementById('fallbackMessage')
+        };
+
+        let currentDealer = null;
+
+        function renderDealers(data, page = 1, perPage = 10) {
+            const start = (page - 1) * perPage;
+            const end = start + perPage;
+            const paginatedData = data.slice(start, end);
+            const isSmallScreen = window.innerWidth <= 600;
+            elements.dealerList.innerHTML = paginatedData.map(dealer => `
+                <!-- Flexbox ensures image is on the left, text on the right -->
+                <div style="border-bottom: 1px solid #eee; padding: 15px 0; display: flex; align-items: center; flex-wrap: wrap;" data-category="${dealer.category}">
+                    <img src="${dealer.image}" alt="${dealer.name} Logo" onerror="this.src='https://via.placeholder.com/100?text=Fallback'" style="width: ${isSmallScreen ? '80px' : '100px'}; height: ${isSmallScreen ? '80px' : '100px'}; border-radius: 4px; margin-right: 20px; order: -1;">
+                    <div style="flex: 1; min-width: ${isSmallScreen ? '100%' : '200px'};">
+                        <h3 style="margin: 0; color: #007bff;">${dealer.name}</h3>
+                        <p style="margin: 5px 0; color: #555;">Category: ${categoryDisplayNames[dealer.category] || dealer.category}</p>
+                        <p style="margin: 5px 0; color: #555;">Location: ${dealer.location}</p>
+                        <p style="margin: 5px 0; color: #555;">Services: ${dealer.services}</p>
+                        <p style="margin: 5px 0; color: #555;">Contact: ${dealer.contact}</p>
+                        <button class="ask-price-btn" data-name="${dealer.name}" data-email="${dealer.email}" data-category="${dealer.category}" data-location="${dealer.location}" data-services="${dealer.services}" data-contact="${dealer.contact}" style="padding: 8px 15px; margin-right: 10px; background-color: #28a745; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Ask Price</button>
+                        <button class="contact-supplier-btn" data-name="${dealer.name}" data-email="${dealer.email}" data-contact="${dealer.contact}" style="padding: 8px 15px; margin-right: 10px; background-color: #007bff; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Contact Supplier</button>
+                    </div>
+                </div>
+            `).join('');
+            renderPagination(data.length, page);
+        }
+
+        function renderPagination(totalItems, currentPage, perPage = 10) {
+            const totalPages = Math.ceil(totalItems / perPage);
+            elements.pagination.innerHTML = Array.from({ length: totalPages }, (_, i) => i + 1).map(page => `
+                <a href="javascript:void(0)" onclick="loadPage(${page})" style="padding: 10px 20px; background-color: #007bff; color: #fff; border-radius: 4px; text-decoration: none; margin: 0 5px; ${page === currentPage ? 'opacity: 0.5; pointer-events: none;' : ''}">Page ${page}</a>
+            `).join('');
+        }
+
+        function filterAndSortDealers(page = 1) {
+            elements.noResults.textContent = 'Loading...';
+            elements.noResults.style.display = 'block';
+            try {
+                const searchTerm = elements.searchInput.value.toLowerCase();
+                const category = elements.categoryFilter.value;
+                const sort = elements.sortFilter.value;
+
+                let filteredDealers = dealersData.filter(dealer => {
+                    const matchesSearch = dealer.name.toLowerCase().includes(searchTerm) || dealer.location.toLowerCase().includes(searchTerm);
+                    const matchesCategory = category === 'all' || dealer.category === category;
+                    return matchesSearch && matchesCategory;
+                });
+
+                if (sort === 'name-asc') {
+                    filteredDealers.sort((a, b) => a.name.localeCompare(b.name));
+                } else if (sort === 'name-desc') {
+                    filteredDealers.sort((a, b) => b.name.localeCompare(b.name));
+                } else if (sort === 'location-asc') {
+                    filteredDealers.sort((a, b) => a.location.localeCompare(b.location));
+                } else if (sort === 'location-desc') {
+                    filteredDealers.sort((a, b) => b.location.localeCompare(a.location));
+                }
+
+                renderDealers(filteredDealers, page);
+                elements.noResults.style.display = filteredDealers.length > 0 && filteredDealers.slice((page - 1) * 10, page * 10).length > 0 ? 'none' : 'block';
+            } catch (e) {
+                console.error('Error filtering dealers:', e);
+                elements.noResults.textContent = 'An error occurred while filtering dealers.';
+                elements.dealerList.innerHTML = '';
+            }
+        }
+
+        function clearFilters() {
+            elements.searchInput.value = '';
+            elements.categoryFilter.value = 'all';
+            elements.sortFilter.value = 'name-asc';
+            filterAndSortDealers();
+        }
+
+        function showModal(dealer) {
+            elements.modalTitle.textContent = dealer.name || 'Unknown';
+            elements.modalCategory.textContent = `Category: ${categoryDisplayNames[dealer.category] || dealer.category}`;
+            elements.modalLocation.textContent = `Location: ${dealer.location || 'N/A'}`;
+            elements.modalServices.textContent = `Services: ${dealer.services || 'N/A'}`;
+            elements.modalContact.textContent = `Contact: ${dealer.contact || 'N/A'}`;
+            currentDealer = dealer;
+            elements.dealerModal.style.display = 'flex';
+            elements.dealerModal.querySelector('div').focus();
+        }
+
+        function closeModal() {
+            elements.dealerModal.style.display = 'none';
+            elements.inquiryForm.reset();
+            currentDealer = null;
+        }
+
+        function showFallbackModal(name, email, contact) {
+            elements.fallbackTitle.textContent = `Unable to Contact ${name}`;
+            elements.fallbackMessage.textContent = `Please contact the supplier manually:\nEmail: ${email || 'Not available'}\nPhone: ${contact || 'Not available'}`;
+            elements.fallbackModal.style.display = 'flex';
+            elements.fallbackModal.querySelector('div').focus();
+        }
+
+        function closeFallbackModal() {
+            elements.fallbackModal.style.display = 'none';
+        }
+
+        function handleContactSupplier(name, email, contact) {
+            console.log(`Attempting to contact ${name} at ${email}`); // Debug log
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                console.error(`Invalid email for ${name}: ${email}`);
+                showFallbackModal(name, 'Invalid email', contact);
+                return;
+            }
+            try {
+                // Simulate server-side contact (replace with actual API call if needed)
+                setTimeout(() => {
+                    console.log(`Simulated email sent to ${email}`);
+                    alert(`Contact request sent to ${name}! (Simulated)`);
+                }, 500);
+                // Attempt to open mailto link
+                const mailtoLink = `mailto:${email}?subject=Inquiry%20for%20${encodeURIComponent(name)}`;
+                window.location.href = mailtoLink;
+            } catch (e) {
+                console.error(`Error opening mailto for ${name}:`, e);
+                showFallbackModal(name, email, contact);
+            }
+        }
+
+        function setupEventListeners() {
+            elements.inquiryForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = elements.inquiryForm.querySelector('#inquiryName').value;
+                const email = elements.inquiryForm.querySelector('#inquiryEmail').value;
+                const message = elements.inquiryForm.querySelector('#inquiryMessage').value;
+                console.log(`Inquiry for ${elements.modalTitle.textContent}:`, { name, email, message, supplierEmail: currentDealer?.email });
+                alert('Price inquiry sent successfully! (Simulated)');
+                closeModal();
+            });
+
+            elements.searchInput.addEventListener('input', () => {
+                const sanitizedInput = elements.searchInput.value.replace(/[<>&]/g, '').slice(0, 100);
+                elements.searchInput.value = sanitizedInput;
+                filterAndSortDealers();
+            });
+
+            elements.categoryFilter.addEventListener('change', () => filterAndSortDealers());
+            elements.sortFilter.addEventListener('change', () => filterAndSortDealers());
+
+            elements.dealerModal.addEventListener('click', (e) => {
+                if (e.target === elements.dealerModal) closeModal();
+            });
+
+            elements.dealerModal.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+
+            elements.fallbackModal.addEventListener('click', (e) => {
+                if (e.target === elements.fallbackModal) closeFallbackModal();
+            });
+
+            elements.fallbackModal.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeFallbackModal();
+            });
+
+            elements.contactSupplierBtn.addEventListener('click', () => {
+                if (currentDealer) {
+                    handleContactSupplier(currentDealer.name, currentDealer.email, currentDealer.contact);
+                } else {
+                    console.error('No current dealer selected for contact');
+                    showFallbackModal('Unknown', 'No email available', 'No contact available');
+                }
+            });
+
+            elements.dealerList.addEventListener('click', (e) => {
+                if (e.target.classList.contains('ask-price-btn')) {
+                    const dealer = {
+                        name: e.target.dataset.name,
+                        email: e.target.dataset.email,
+                        category: e.target.dataset.category,
+                        location: e.target.dataset.location,
+                        services: e.target.dataset.services,
+                        contact: e.target.dataset.contact
+                    };
+                    showModal(dealer);
+                } else if (e.target.classList.contains('contact-supplier-btn')) {
+                    const name = e.target.dataset.name;
+                    const email = e.target.dataset.email;
+                    const contact = e.target.dataset.contact;
+                    handleContactSupplier(name, email, contact);
+                }
+            });
+
+            // Handle button hover effects
+            document.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('mouseover', () => {
+                    if (btn.classList.contains('ask-price-btn') || btn.classList.contains('inquiry-btn')) {
+                        btn.style.backgroundColor = '#218838';
+                    } else if (btn.classList.contains('contact-supplier-btn') || btn.classList.contains('clear-btn') || btn.classList.contains('contact-btn')) {
+                        btn.style.backgroundColor = '#0056b3';
+                    } else if (btn.classList.contains('close-btn')) {
+                        btn.style.backgroundColor = '#c82333';
+                    }
+                });
+                btn.addEventListener('mouseout', () => {
+                    if (btn.classList.contains('ask-price-btn') || btn.classList.contains('inquiry-btn')) {
+                        btn.style.backgroundColor = '#28a745';
+                    } else if (btn.classList.contains('contact-supplier-btn') || btn.classList.contains('clear-btn') || btn.classList.contains('contact-btn')) {
+                        btn.style.backgroundColor = '#007bff';
+                    } else if (btn.classList.contains('close-btn')) {
+                        btn.style.backgroundColor = '#dc3545';
+                    }
+                });
+            });
+
+            // Re-render on window resize for responsive images
+            window.addEventListener('resize', () => filterAndSortDealers(1));
+        }
+
+        function loadPage(page) {
+            filterAndSortDealers(page);
+        }
+
+        function init() {
+            try {
+                if (Object.values(elements).some(el => !el)) {
+                    console.error('One or more DOM elements not found. Check HTML IDs.');
+                    elements.noResults.textContent = 'An error occurred while loading dealers.';
+                    elements.dealerList.innerHTML = '';
+                    return;
+                }
+                setupEventListeners();
+                filterAndSortDealers(1);
+            } catch (e) {
+                console.error('Initialization error:', e);
+                elements.noResults.textContent = 'An error occurred while loading dealers.';
+                elements.dealerList.innerHTML = '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
+
+
+
+<footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+</body>
+</html>

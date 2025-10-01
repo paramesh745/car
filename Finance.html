@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+<body>
+
+
+
+  <!-- Hero Section -->
+  <div style="max-width: 1800px; margin: 40px auto; padding: 40px; background-color: #1e3a8a; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: space-between; gap: 40px; color: #ffffff; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 300px;">
+      <h2 style="font-size: 34px; margin-bottom: 20px;">Hitaishi Vehicle Finance Solutions</h2>
+      <h2 style="font-size: 25px; line-height: 1.6;">Buy your dream vehicle with <br> affordable used vehicle loans</h2>
+      <a href="javascript:void(0);" id="applyLoanBtn" style="display: inline-block; margin-top: 30px; padding: 12px 28px; background-color: white; color: #1e3a8a; font-weight: bold; font-size: 16px; text-decoration: none; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s;">Apply for Loan</a>
+      <h2 style="font-size: 13px; line-height: 1.6; margin-top: 20px;">ANY VEHICLE . ANY SELLER . ANYWHERE</h2>
+    </div>
+    <div style="flex: 1; text-align: center; min-width: 300px;">
+      <img src="finance/finance 2 image.avif" alt="Vehicle Finance" style="width: 100%; max-width: 500px; height: auto; border-radius: 12px;">
+    </div>
+  </div>
+
+  <!-- Loan Application Popup Modal -->
+  <div id="loanPopup" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #ffffff; padding: 40px; border-radius: 16px; width: 100%; max-width: 700px; max-height: 90vh; box-shadow: 0 8px 24px rgba(0,0,0,0.3); position: relative; overflow-y: auto; animation: popIn 0.3s ease-out forwards;">
+      
+      <!-- Close Button -->
+      <button onclick="closePopup()" style="position: absolute; top: 15px; right: 20px; background: none; color: #1e3a8a; font-size: 28px; border: none; cursor: pointer; font-weight: bold;">×</button>
+      <h2 style="margin-top: 0; color: #1e3a8a; text-align: center; font-size: 28px; margin-bottom: 25px;">Loan Application Form</h2>
+
+      <!-- Form Fields -->
+      <form id="loanForm" style="display: flex; flex-direction: column; gap: 15px;">
+        <input type="text" placeholder="Full Name" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <input type="tel" placeholder="Mobile Number" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <input type="email" placeholder="Email Address" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <select required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+          <option value="">Select Vehicle Type</option>
+          <option>Car</option>
+          <option>Bike</option>
+          <option>Bus</option>
+          <option>Tractor</option>
+          <option>Lorrie</option>
+          <option>Cycle</option>
+        </select>
+        <input type="number" placeholder="Loan Amount (INR)" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <input type="number" placeholder="Loan Tenure (Months)" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <select required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+          <option value="">Employment Type</option>
+          <option>Salaried</option>
+          <option>Self-Employed</option>
+          <option>Farmer</option>
+          <option>Business</option>
+        </select>
+        <input type="number" placeholder="Monthly Income (INR)" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <input type="text" placeholder="PAN Number" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <input type="text" placeholder="Aadhaar Number" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <input type="text" placeholder="Vehicle Make (e.g., Toyota)" style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <input type="text" placeholder="Vehicle Model (e.g., Corolla)" style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px;">
+        <textarea placeholder="Residential Address" required style="padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; min-height: 80px;"></textarea>
+        <label style="font-size: 14px; color: #1e3a8a;">Upload Income Proof (PDF/Image):</label>
+        <input type="file" accept=".pdf,.jpg,.jpeg,.png" required style="padding: 8px; border-radius: 8px; border: 1px solid #ccc;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <input type="checkbox" id="terms" required style="width: 18px; height: 18px;">
+          <label for="terms" style="font-size: 14px; color: #1e3a8a;">I agree to the <a href="#" style="color: #1e3a8a; text-decoration: underline;">Terms and Conditions</a></label>
+        </div>
+        <button type="submit" style="margin-top: 10px; width: 100%; padding: 14px; background-color: #1e3a8a; color: white; font-weight: bold; border: none; border-radius: 8px; font-size: 16px; cursor: pointer;">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Inline Style: Scrollbar + Animation -->
+  <style>
+    #loanPopup > div::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    #loanPopup > div::-webkit-scrollbar-track {
+      background: #f3f4f6;
+    }
+
+    #loanPopup > div::-webkit-scrollbar-thumb {
+      background-color: #1e3a8a;
+      border-radius: 6px;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+
+  <!-- JavaScript -->
+  <script>
+    const popup = document.getElementById("loanPopup");
+    const openBtn = document.getElementById("applyLoanBtn");
+    const form = document.getElementById("loanForm");
+
+    function closePopup() {
+      popup.style.display = "none";
+      form.reset();
+    }
+
+    openBtn.onclick = () => {
+      popup.style.display = "flex";
+    };
+
+    form.onsubmit = function(event) {
+      event.preventDefault();
+      alert("✅ Loan application submitted successfully!");
+      closePopup();
+    };
+  </script>
+
+
+
+
+
+ <div style="max-width: 1200px; height: 500px; overflow-y: auto; margin: 40px auto; padding: 20px; background-color: #f9fafb; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+    <div style="display: flex; align-items: flex-start; margin-bottom: 40px; cursor: pointer;" onclick="toggleStep(this)">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+        1
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">Share basic details</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Enter few personal & address details for us to check eligibility.
+        </p>
+        <div class="step-details" style="display: none; margin-top: 10px; padding: 15px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 16px; color: #374151; line-height: 1.6;">
+          Provide your full name, date of birth, contact information, and residential address. This helps us verify your identity and assess your eligibility for the loan. Ensure all details are accurate to avoid delays in processing.
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-start; margin-bottom: 40px; cursor: pointer;" onclick="toggleStep(this)">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+        2
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">Add vehicle details</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Provide required details of the vehicle for your loan.
+        </p>
+        <div class="step-details" style="display: none; margin-top: 10px; padding: 15px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 16px; color: #374151; line-height: 1.6;">
+          Submit details such as the vehicle's make, model, year of manufacture, and registration number. For used vehicles, include the current market value and any existing liens. This information determines the loan amount and terms.
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-start; margin-bottom: 40px; cursor: pointer;" onclick="toggleStep(this)">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+        3
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">Customize offer</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Personalize your loan offer with add-on service packages.
+        </p>
+        <div class="step-details" style="display: none; margin-top: 10px; padding: 15px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 16px; color: #374151; line-height: 1.6;">
+          Choose from add-ons like extended warranty, insurance packages, or flexible repayment options. Tailor the loan tenure and EMI amount to suit your financial needs, with guidance from our team.
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-start; margin-bottom: 40px; cursor: pointer;" onclick="toggleStep(this)">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+        4
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">KYC & E-sign</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Complete few digital steps of KYC & E-sign agreement.
+        </p>
+        <div class="step-details" style="display: none; margin-top: 10px; padding: 15px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 16px; color: #374151; line-height: 1.6;">
+          Complete the Know Your Customer (KYC) process by uploading documents like Aadhaar, PAN, or passport. Digitally sign the loan agreement using an OTP-based e-sign process for quick and secure approval.
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; align-items: flex-start; margin-bottom: 40px; cursor: pointer;" onclick="toggleStep(this)">
+      <div style="width: 40px; height: 40px; background-color: #1e3a8a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; margin-right: 20px;">
+        5
+      </div>
+      <div>
+        <h3 style="margin: 0; font-size: 20px; color: #1e3a8a;">Amount disbursal</h3>
+        <p style="margin-top: 5px; font-size: 16px; color: #374151;">
+          Money will be transferred to the seller’s account you provide.
+        </p>
+        <div class="step-details" style="display: none; margin-top: 10px; padding: 15px; background-color: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 16px; color: #374151; line-height: 1.6;">
+          Once the agreement is signed, the loan amount is disbursed directly to the seller’s bank account within 24 hours. You’ll receive confirmation and can proceed with the vehicle purchase.
+        </div>
+      </div>
+    </div>
+</div>
+
+<script>
+  function toggleStep(element) {
+    // Close all other step details
+    document.querySelectorAll('.step-details').forEach(detail => {
+      if (detail !== element.querySelector('.step-details')) {
+        detail.style.display = 'none';
+      }
+    });
+    // Toggle the clicked step's details
+    const details = element.querySelector('.step-details');
+    details.style.display = details.style.display === 'none' ? 'block' : 'none';
+  }
+</script>
+
+  <!-- EMI Calculator -->
+  <div style="max-width: 500px; margin: 40px auto; padding: 30px; background-color: #f3f4f6; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; font-size: 24px; color: #1e3a8a; margin-bottom: 20px;">EMI Calculator</h2>
+    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #1f2937;">Loan Amount (₹)</label>
+    <input id="loanAmount" type="number" value="500000" style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #1f2937;">Annual Interest Rate (%)</label>
+    <input id="interestRate" type="number" step="0.01" value="8.5" style="width: 100%; padding: 10px; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+    <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #1f2937;">Tenure (Years)</label>
+    <input id="loanTenure" type="number" value="5" style="width: 100%; padding: 10px; margin-bottom: 30px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px;">
+    <button onclick="calculateEMI()" style="width: 100%; background-color: #1e3a8a; color: #fff; padding: 12px; font-size: 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+      Calculate EMI
+    </button>
+    <div id="emiResult" style="margin-top: 25px; font-size: 16px; color: #1f2937; text-align: center;"></div>
+  </div>
+
+  <!-- Eligibility and Documents -->
+  <h1 style="text-align: center; font-size: 32px; color: #000; font-weight: bold; margin: 40px 0; letter-spacing: 1px;">
+    Eligibility Criteria and Documents Required for a Used Car Loan
+  </h1>
+  <div style="max-width: 1200px; margin: 40px auto; display: flex; gap: 30px; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 300px; background-color: #f3f4f6; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <h2 style="color: #1e3a8a; font-size: 24px; margin-bottom: 20px;">Eligibility Criteria</h2>
+      <ul style="color: #374151; font-size: 16px; line-height: 1.6; padding-left: 20px;">
+        <li>✔ Indian resident aged 21 to 65 years</li>
+        <li>✔ Salaried or self-employed with stable income</li>
+        <li>✔ Minimum annual income of ₹2.5 Lakhs</li>
+        <li>✔ Good credit history (CIBIL score 650+ preferred)</li>
+        <li>✔ Valid driving license</li>
+      </ul>
+    </div>
+    <div style="flex: 1; min-width: 300px; background-color: #f3f4f6; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+      <h2 style="color: #1e3a8a; font-size: 24px; margin-bottom: 20px;">Documents Required</h2>
+      <ul style="color: #374151; font-size: 16px; line-height: 1.6; padding-left: 20px;">
+        <li>✔ Identity proof (Aadhar, PAN, Passport)</li>
+        <li>✔ Address proof (Utility bill, Rent agreement)</li>
+        <li>✔ Income proof (Salary slips, ITR, bank statements)</li>
+        <li>✔ Vehicle registration certificate (RC)</li>
+        <li>✔ Passport-size photographs</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Loan Benefits Section -->
+  <div style="max-width: 1200px; margin: 40px auto; padding: 30px; background-color: #f9fafb; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+    <h2 style="text-align: center; font-size: 28px; color: #1e3a8a; margin-bottom: 30px;">Why Choose Hitaishi Loans?</h2>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Competitive Interest Rates</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">
+          Enjoy some of the lowest interest rates starting from 7.5% for premium loans, ensuring affordable EMIs.
+        </p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Flexible Tenure</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">
+          Choose loan tenures from 6 months to 7 years to suit your financial planning needs.
+        </p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Quick Approval</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">
+          Get your loan approved in as little as 2-5 business days with our streamlined digital process.
+        </p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Wide Vehicle Coverage</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">
+          Finance any vehicle type, from cars and bikes to buses, tractors, and even cycles.
+        </p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Multiple Lending Partners</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">
+          Choose from over 15 trusted financial institutions for the best loan terms.
+        </p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Transparent Process</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">
+          No hidden fees, clear terms, and full transparency throughout the loan process.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loan Comparison Table -->
+  <div style="max-width: 1200px; margin: 40px auto; padding: 30px; background-color: #f9fafb; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+    <h2 style="text-align: center; font-size: 28px; color: #1e3a8a; margin-bottom: 30px;">Compare Our Loan Options</h2>
+    <table style="width: 100%; border-collapse: collapse; font-size: 16px; color: #374151;">
+      <thead>
+        <tr style="background-color: #1e3a8a; color: #fff;">
+          <th style="padding: 15px; text-align: left; border-bottom: 2px solid #ccc;">Loan Type</th>
+          <th style="padding: 15px; text-align: left; border-bottom: 2px solid #ccc;">Interest Rate</th>
+          <th style="padding: 15px; text-align: left; border-bottom: 2px solid #ccc;">Tenure</th>
+          <th style="padding: 15px; text-align: left; border-bottom: 2px solid #ccc;">Max Loan Amount</th>
+          <th style="padding: 15px; text-align: left; border-bottom: 2px solid #ccc;">Processing Fee</th>
+          <th style="padding: 15px; text-align: left; border-bottom: 2px solid #ccc;">Eligibility</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background-color: #fff;">
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Standard Used Car Loan</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">8.5% - 12%</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">1-7 years</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Up to ₹20 Lakhs</td>
+          <td style="padding: 15px; border-bottom: 1 Rewritten-Loan: 1px solid #ccc;">1% of loan amount</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">CIBIL 650+, Income ₹2.5L</td>
+        </tr>
+        <tr style="background-color: #f3f4f6;">
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Premium Car Loan</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">7.5% - 10%</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">2-5 years</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Up to ₹50 Lakhs</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">0.5% of loan amount</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">CIBIL 700+, Income ₹5L</td>
+        </tr>
+        <tr style="background-color: #fff;">
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Two-Wheeler Loan</td>
+          <td style="padding: 15px; to: border-bottom: 1px solid #ccc;">10% - 14%</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">1-3 years</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Up to ₹3 Lakhs</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">1.5% of loan amount</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">CIBIL 600+, Income ₹1.5L</td>
+        </tr>
+        <tr style="background-color: #f3f4f6;">
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Commercial Vehicle Loan</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">9% - 13%</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">2-5 years</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Up to ₹30 Lakhs</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">1% of loan amount</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">CIBIL 650+, Income ₹3L</td>
+        </tr>
+        <tr style="background-color: #fff;">
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Cycle Loan</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">12% - 15%</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">6 months - 2 years</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">Up to ₹50,000</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">2% of loan amount</td>
+          <td style="padding: 15px; border-bottom: 1px solid #ccc;">CIBIL 600+, Income ₹1L</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Customer Testimonials -->
+  <div style="max-width: 1200px; margin: 40px auto; padding: 30px; background-color: #f9fafb; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.06); text-align: center;">
+    <h2 style="font-size: 28px; color: #1e3a8a; margin-bottom: 30px;">What Our Customers Say</h2>
+    <div style="position: relative; overflow: hidden;">
+      <div id="testimonialContainer" style="display: flex; transition: transform 0.5s ease-in-out;">
+        <div style="min-width: 100%; padding: 20px;">
+          <p style="font-size: 16px; color: #374151; line-height: 1.6;">"Hitaishi made my car purchase so easy with their quick loan approval and flexible terms!"</p>
+          <h4 style="margin: 10px 0 0; color: #1e3a8a; font-size: 18px;">- Priya Sharma</h4>
+        </div>
+        <div style="min-width: 100%; padding: 20px;">
+          <p style="font-size: 16px; color: #374151; line-height: 1.6;">"The EMI calculator helped me plan my budget, and the process was seamless."</p>
+          <h4 style="margin: 10px 0 0; color: #1e3a8a; font-size: 18px;">- Rajesh Kumar</h4>
+        </div>
+        <div style="min-width: 100%; padding: 20px;">
+          <p style="font-size: 16px; color: #374151; line-height: 1.6;">"Great service and multiple lending partners to choose from. Highly recommend!"</p>
+          <h4 style="margin: 10px 0 0; color: #1e3a8a; font-size: 18px;">- Anjali Verma</h4>
+        </div>
+        <div style="min-width: 100%; padding: 20px;">
+          <p style="font-size: 16px; color: #374151; line-height: 1.6;">"I financed my commercial vehicle with ease, thanks to Hitaishi’s support."</p>
+          <h4 style="margin: 10px 0 0; color: #1e3a8a; font-size: 18px;">- Vikram Singh</h4>
+        </div>
+        <div style="min-width: 100%; padding: 20px;">
+          <p style="font-size: 16px; color: #374151; line-height: 1.6;">"The eligibility checker was super helpful in finding the right loan for me."</p>
+          <h4 style="margin: 10px 0 0; color: #1e3a8a; font-size: 18px;">- Neha Patel</h4>
+        </div>
+      </div>
+      <button onclick="prevTestimonial()" style="position: absolute; top: 50%; left: 10px; background-color: #1e3a8a; color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; transform: translateY(-50%);">◄</button>
+      <button onclick="nextTestimonial()" style="position: absolute; top: 50%; right: 10px; background-color: #1e3a8a; color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; transform: translateY(-50%);">►</button>
+    </div>
+  </div>
+
+  <!-- FAQ Section -->
+  <div style="max-width: 1200px; margin: 40px auto; padding: 30px; background-color: #f9fafb; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+    <h2 style="text-align: center; font-size: 28px; color: #1e3a8a; margin-bottom: 30px;">Frequently Asked Questions</h2>
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+      <div style="background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin: 0; font-size: 18px; color: #1e3a8a; cursor: pointer;" onclick="toggleFAQ(this)">What is the maximum loan amount I can get?</h3>
+        <p style="display: none; margin-top: 10px; font-size: 16px; color: #374151;">The loan amount depends on your income, credit score, and the vehicle's value, typically up to 85% of the vehicle's market value.</p>
+      </div>
+      <div style="background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin: 0; font-size: 18px; color: #1e3a8a; cursor: pointer;" onclick="toggleFAQ(this)">How long does the loan approval process take?</h3>
+        <p style="display: none; margin-top: 10px; font-size: 16px; color: #374151;">Approval usually takes 2-5 business days after submitting all required documents, subject to verification.</p>
+      </div>
+      <div style="background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin: 0; font-size: 18px; color: #1e3a8a; cursor: pointer;" onclick="toggleFAQ(this)">Can I apply for a loan for any vehicle type?</h3>
+        <p style="display: none; margin-top: 10px; font-size: 16px; color: #374151;">Yes, we offer loans for cars, bikes, buses, tractors, lorries, and even cycles, subject to eligibility.</p>
+      </div>
+      <div style="background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin: 0; font-size: 18px; color: #1e3a8a; cursor: pointer;" onclick="toggleFAQ(this)">What happens if I miss an EMI payment?</h3>
+        <p style="display: none; margin-top: 10px; font-size: 16px; color: #374151;">Missing an EMI may incur penalties and affect your credit score. Contact our support team for assistance.</p>
+      </div>
+      <div style="background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin: 0; font-size: 18px; color: #1e3a8a; cursor: pointer;" onclick="toggleFAQ(this)">Can I prepay my loan?</h3>
+        <p style="display: none; margin-top: 10px; font-size: 16px; color: #374151;">Yes, most of our loans allow prepayment with minimal or no penalties, depending on the lender.</p>
+      </div>
+      <div style="background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
+        <h3 style="margin: 0; font-size: 18px; color: #1e3a8a; cursor: pointer;" onclick="toggleFAQ(this)">Do I need a guarantor for the loan?</h3>
+        <p style="display: none; margin-top: 10px; font-size: 16px; color: #374151;">A guarantor is typically not required, but it may be needed for low credit scores or high loan amounts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loan Process Timeline -->
+  <div style="max-width: 1200px; margin: 40px auto; padding: 30px; background-color: #f9fafb; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+    <h2 style="text-align: center; font-size: 28px; color: #1e3a8a; margin-bottom: 30px;">Loan Process Timeline</h2>
+    <div style="position: relative; padding-left: 40px;">
+      <div style="border-left: 4px solid #1e3a8a; padding-left: 20px; margin-bottom: 30px;">
+        <div style="background-color: #1e3a8a; color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: absolute; left: -15px; top: 0;">
+          1
+        </div>
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Application Submission</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Submit your details online, including personal, vehicle, and income information.</p>
+      </div>
+      <div style="border-left: 4px solid #1e3a8a; padding-left: 20px; margin-bottom: 30px;">
+        <div style="background-color: #1e3a8a; color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: absolute; left: -15px; top: 100px;">
+          2
+        </div>
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Document Verification</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Our team verifies your documents within 1-2 business days.</p>
+      </div>
+      <div style="border-left: 4px solid #1e3a8a; padding-left: 20px; margin-bottom: 30px;">
+        <div style="background-color: #1e3a8a; color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: absolute; left: -15px; top: 180px;">
+          3
+        </div>
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Loan Approval</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Receive approval notification within 2-5 business days.</p>
+      </div>
+      <div style="border-left: 4px solid #1e3a8a; padding-left: 20px; margin-bottom: 30px;">
+        <div style="background-color: #1e3a8a; color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: absolute; left: -15px; top: 260px;">
+          4
+        </div>
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">E-Sign Agreement</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Complete the digital KYC and e-sign the loan agreement.</p>
+      </div>
+      <div style="border-left: 4px solid #1e3a8a; padding-left: 20px; margin-bottom: 30px;">
+        <div style="background-color: #1e3a8a; color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: absolute; left: -15px; top: 340px;">
+          5
+        </div>
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Funds Disbursement</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Funds are transferred to the seller’s account within 24 hours of agreement signing.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vehicle Type Showcase -->
+  <div style="max-width: 1200px; margin: 40px auto; padding: 30px; background-color: #f9fafb; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,0.06);">
+    <h2 style="text-align: center; font-size: 28px; color: #1e3a8a; margin-bottom: 30px;">Finance Any Vehicle Type</h2>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); text-align: center;">
+        <img src="finance/finance car image.jpg" alt="Car" style="width: 100%; max-width: 200px; height: auto; border-radius: 8px; margin-bottom: 10px;">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Cars</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Finance used cars with loans up to ₹50 Lakhs and flexible tenures.</p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); text-align: center;">
+        <img src="finance/finance bike image.jpg" alt="Bike" style="width: 100%; max-width: 200px; height: auto; border-radius: 8px; margin-bottom: 10px;">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Bikes</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Affordable loans for two-wheelers with quick disbursal.</p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); text-align: center;">
+        <img src="finance/finance bus image.jpg" alt="Bus" style="width: 100%; max-width: 200px; height: auto; border-radius: 8px; margin-bottom: 10px;">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Buses</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Support your business with commercial vehicle loans up to ₹30 Lakhs.</p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); text-align: center;">
+        <img src="finance/finance tractor image.jpg" alt="Tractor" style="width: 100%; max-width: 200px; height: auto; border-radius: 8px; margin-bottom: 10px;">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Tractors</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Finance agricultural vehicles with tailored loan plans.</p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); text-align: center;">
+        <img src="finance/finance lorrie image.jpg" alt="Lorry" style="width: 100%; max-width: 200px; height: auto; border-radius: 8px; margin-bottom: 10px;">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Lorries</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Get funding for heavy vehicles to grow your transport business.</p>
+      </div>
+      <div style="flex: 1; min-width: 250px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); text-align: center;">
+        <img src="finance/finance cycle image.jpg" alt="Cycle" style="width: 100%; max-width: 200px; height: auto; border-radius: 8px; margin-bottom: 10px;">
+        <h3 style="font-size: 20px; color: #1e3a8a; margin-bottom: 10px;">Cycles</h3>
+        <p style="font-size: 16px; color: #374151; line-height: 1.6;">Eco-friendly financing for cycles with loans up to ₹50,000.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lending Partners -->
+  <h1 style="text-align: left; font-size: 32px; color: #000; font-weight: bold; margin: 40px 0 30px 40px; letter-spacing: 1px;">
+    15+ Lending Partners
+  </h1>
+  <div style="max-width: 100%; overflow: hidden; background-color: #f9fafb; padding: 20px 0; margin: 40px 0;">
+    <div style="display: flex; animation: scrollLeft 30s linear infinite; gap: 60px; padding: 10px 0; width: max-content;">
+      <img src="sbi image.jpeg" alt="SBI" style="height: 50px;">
+      <img src="finance/hdfc image.png" alt="HDFC" style="height: 50px;">
+      <img src="finance/icici image.png" alt="ICICI" style="height: 50px;">
+      <img src="finance/axis image.png" alt="Axis Bank" style="height: 50px;">
+      <img src="finance/kotak image.png" alt="Kotak" style="height: 50px;">
+      <img src="finance/bajaj image.png" alt="Bajaj Finance" style="height: 50px;">
+      <img src="finance/indusind image.jpeg" alt="IndusInd" style="height: 50px;">
+      <img src="finance/yes image.png" alt="Yes Bank" style="height: 50px;">
+      <img src="finance/idfc image.png" alt="IDFC First" style="height: 50px;">
+      <img src="finance/pnb image.png" alt="PNB" style="height: 50px;">
+      <img src="finance/bank of india image.png" alt="Bank of India" style="height: 50px;">
+      <img src="finance/union bank image.png" alt="Union Bank" style="height: 50px;">
+      <img src="finance/fedaral image.jpeg" alt="Federal Bank" style="height: 50px;">
+      <img src="finance/muthoot image.png" alt="Muthoot Finance" style="height: 50px;">
+      <img src="finance/mahindra image.png" alt="Mahindra Finance" style="height: 50px;">
+      <img src="sbi image.jpeg" alt="SBI" style="height: 50px;">
+      <img src="finance/hdfc image.png" alt="HDFC" style="height: 50px;">
+      <img src="finance/icici image.png" alt="ICICI" style="height: 50px;">
+      <img src="finance/axis image.png" alt="Axis Bank" style="height: 50px;">
+      <img src="finance/kotak image.png" alt="Kotak" style="height: 50px;">
+    </div>
+  </div>
+
+  <!-- Inline CSS -->
+  <style>
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+
+  <!-- JavaScript -->
+  <script>
+    // EMI Calculator
+    function calculateEMI() {
+      const P = parseFloat(document.getElementById('loanAmount').value);
+      const annualRate = parseFloat(document.getElementById('interestRate').value);
+      const N = parseFloat(document.getElementById('loanTenure').value) * 12;
+      const R = annualRate / 12 / 100;
+
+      if (!P || !annualRate || !N) {
+        document.getElementById('emiResult').innerHTML = "Please enter valid inputs.";
+        return;
+      }
+
+      const EMI = (P * R * Math.pow(1 + R, N)) / (Math.pow(1 + R, N) - 1);
+      const totalPayment = EMI * N;
+      const totalInterest = totalPayment - P;
+
+      document.getElementById('emiResult').innerHTML = `
+        <strong>Monthly EMI:</strong> ₹${EMI.toFixed(2)}<br>
+        <strong>Total Payment:</strong> ₹${totalPayment.toFixed(2)}<br>
+        <strong>Total Interest:</strong> ₹${totalInterest.toFixed(2)}
+      `;
+    }
+
+    // Testimonial Slider
+    let currentTestimonial = 0;
+    const testimonials = document.querySelectorAll('#testimonialContainer > div');
+    function showTestimonial(index) {
+      document.getElementById('testimonialContainer').style.transform = `translateX(-${index * 100}%)`;
+    }
+    function nextTestimonial() {
+      currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+      showTestimonial(currentTestimonial);
+    }
+    function prevTestimonial() {
+      currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+      showTestimonial(currentTestimonial);
+    }
+
+    // FAQ Toggle
+    function toggleFAQ(element) {
+      const answer = element.nextElementSibling;
+      answer.style.display = answer.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Apply Loan Button (Placeholder)
+    document.getElementById('applyLoanBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Loan application process will start here. Please visit our office or call for assistance.');
+    });
+  </script>
+
+
+<footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+  
+  
+      
+      
+    
+</body>
+</html>

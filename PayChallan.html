@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitaishi Vehicle </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<body style="background-color: white; margin: 0; padding: 0; font-family: Arial, sans-serif;">
+
+<div style="padding: 20px 60px 0 60px; margin-top: 10px; background-color:  #ffffff;">
+  <div style="display: flex; justify-content: right ; align-items: right; gap: 30px;">
+    
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/facebook.png" alt="Facebook" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Twitter -->
+    <a href="https://www.twitter.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/twitter.png" alt="Twitter" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/instagram-new.png" alt="Instagram" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/youtube-play.png" alt="YouTube" style="width: 32px; border-radius: 50%;">
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" style="display: inline-block; transition: transform 0.2s;">
+      <img src="https://img.icons8.com/color/48/000000/linkedin.png" alt="LinkedIn" style="width: 32px; border-radius: 50%;">
+    </a>
+
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav style="display: flex; align-items: center; justify-content: space-between; padding: 14px 25px; background-color: #ffffff; border-bottom: 2px solid #f0f0f0; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+    <div style="display: flex; align-items: center;">
+        <a href="index.html" style="display: flex; align-items: center; text-decoration: none;">
+            <img src="finance/logo.jpg" alt="Hitaishi Vehicle" style="width: 55px; height: 55px; border-radius: 50%; object-fit: cover; border: 2px solid #ff0000;">
+            <div style="margin-left: 10px;">
+                <div style="font-size: 20px; font-weight: 700; color: #333;">HITAISHI</div>
+                <div style="font-size: 18px; font-weight: 700; color: blue; padding-left: 30px;">VEHICLE</div>
+            </div>
+        </a>
+    </div>
+    <div style="flex: 1; display: flex; justify-content: center;">
+        <input type="text" placeholder="Search cars, models..." 
+               style="width: 420px; padding: 9px 15px; font-size: 15px; border: 1px solid #ccc; border-radius: 30px; outline: none; transition: border-color 0.3s;"
+               onfocus="this.style.borderColor='#1e90ff'" 
+               onblur="this.style.borderColor='#ccc'">
+    </div>
+    <div style="display: flex; align-items: center; gap: 18px;">
+        <select style="padding: 7px 12px; font-size: 14px; border-radius: 6px; border: 1px solid #ccc; background-color: #f9f9f9; color: #333;" onchange="handleLanguageChange(this)">
+            <option value="en">🌍 English</option>
+            <option value="hi">🌍 हिंदी</option>
+            <option value="te">🌍 తెలుగు</option>
+        </select>
+        <a href="Login.html" style="display: flex; align-items: center; color: #333; text-decoration: none; font-size: 18px; font-weight: 600;">
+            <img src="finance/ac image.png" alt="Login" style="width: 30px; height: 30px; margin-right: 6px;">
+            Login
+        </a>
+        <a href="Register.html" style="padding: 6px 12px; background-color: blue; color: white; text-decoration: none; border-radius: 5px; font-size: 16px; font-weight: bold;">
+            Register
+        </a>
+    </div>
+
+        <!-- Icon Trigger (Three vertical dots) -->
+<span onclick="toggleDropdown()" 
+style="cursor: pointer; font-size: 24px; margin-left: 20px; vertical-align: middle;">
+⋮
+</span>
+
+<!-- Dropdown Menu -->
+<div id="dotDropdown" 
+style="display: none; position: absolute; background: white; border: 1px solid #ccc; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15); right: 10px; top: 40px; 
+      font-family: Arial; z-index: 100; min-width: 200px; border-radius: 6px;">
+
+<a href="NotificationPreferences.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+🛎️ <span>Notification Preferences</span>
+</a>
+
+<a href="CustomerCare.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                   color: black; text-decoration: none;">
+📞 <span>24x7 Customer Care</span>
+</a>
+
+<a href="Advertise.html" style="display: flex; align-items: center; gap: 10px; padding: 10px; 
+                        color: black; text-decoration: none;">
+📢 <span>Advertise</span>
+</a>
+</div>
+
+<!-- JavaScript to toggle dropdown -->
+<script>
+function toggleDropdown() {
+const dropdown = document.getElementById("dotDropdown");
+dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Close when clicking outside
+window.addEventListener("click", function(event) {
+const dropdown = document.getElementById("dotDropdown");
+if (!event.target.closest('#dotDropdown') && !event.target.matches('span')) {
+dropdown.style.display = "none";
+}
+});
+</script>
+</nav>
+
+<script>
+function handleLanguageChange(selectElement) {
+    var selectedLanguage = selectElement.value;
+    switch(selectedLanguage) {
+        case 'en':
+            alert("Language changed to English (demo only)");
+            break;
+        case 'te':
+            alert("భాష తెలుగు కు మార్చబడింది");
+            break;
+        case 'hi':
+            alert("भाषा हिंदी में बदल गई");
+            break;
+        default:
+            alert("Please select a language.");
+    }
+}
+</script>
+
+
+
+   <body style="font-family:'Poppins', sans-serif; line-height:1.6; color:#333; max-width:1200px; margin:0 auto; padding:20px; background-color:#f9f9f9;">
+
+    <!-- HERO SECTION -->
+    <div style="background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color:#fff; padding:40px; border-radius:10px; margin-bottom:30px; text-align:center;">
+      <h1 style="margin:0; font-size:2.5em; font-weight:600;">Quick & Easy Traffic Challan Payment</h1>
+      <p style="margin-top:15px; font-size:1.1em; max-width:700px; margin-left:auto; margin-right:auto;">Check and pay your traffic fines in minutes. Avoid penalties and keep your driving record clean.</p>
+      <div style="margin-top:30px;">
+        <a href="#check-challan" style="display:inline-block; background-color:#fff; color:#2563eb; padding:12px 30px; border-radius:50px; text-decoration:none; font-weight:600; font-size:1.1em; box-shadow:0 4px 6px rgba(0,0,0,0.1); transition:transform 0.2s;">Check Now</a>
+      </div>
+    </div>
+  
+
+  <!-- SEARCH SECTION -->
+  <div id="check-challan" style="background:#fff; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05); padding:30px; margin-bottom:40px; max-width:800px; margin-left:auto; margin-right:auto;">
+    <h2 style="margin-top:0; color:#1e40af; text-align:center; font-weight:600;">Check Your Challan Status</h2>
+    <form id="challan-form" style="margin-top:25px;">
+      <div style="display:flex; gap:15px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:200px;">
+          <label for="state" style="display:block; margin-bottom:8px; font-weight:500;">Select State</label>
+          <select id="state" style="width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; background-color:#f8fafc;" required>
+            <option value="">Select your state</option>
+            <option value="AN">Andaman and Nicobar Islands</option>
+            <option value="AP">Andhra Pradesh</option>
+            <option value="AR">Arunachal Pradesh</option>
+            <option value="AS">Assam</option>
+            <option value="BR">Bihar</option>
+            <option value="CH">Chandigarh</option>
+            <option value="CT">Chhattisgarh</option>
+            <option value="DN">Dadra and Nagar Haveli and Daman and Diu</option>
+            <option value="DL">Delhi</option>
+            <option value="GA">Goa</option>
+            <option value="GJ">Gujarat</option>
+            <option value="HR">Haryana</option>
+            <option value="HP">Himachal Pradesh</option>
+            <option value="JK">Jammu and Kashmir</option>
+            <option value="JH">Jharkhand</option>
+            <option value="KA">Karnataka</option>
+            <option value="KL">Kerala</option>
+            <option value="LA">Ladakh</option>
+            <option value="LD">Lakshadweep</option>
+            <option value="MP">Madhya Pradesh</option>
+            <option value="MH">Maharashtra</option>
+            <option value="MN">Manipur</option>
+            <option value="ML">Meghalaya</option>
+            <option value="MZ">Mizoram</option>
+            <option value="NL">Nagaland</option>
+            <option value="OD">Odisha</option>
+            <option value="PY">Puducherry</option>
+            <option value="PB">Punjab</option>
+            <option value="RJ">Rajasthan</option>
+            <option value="SK">Sikkim</option>
+            <option value="TN">Tamil Nadu</option>
+            <option value="TS">Telangana</option>
+            <option value="TR">Tripura</option>
+            <option value="UP">Uttar Pradesh</option>
+            <option value="UT">Uttarakhand</option>
+            <option value="WB">West Bengal</option>
+          </select>
+        </div>
+        <div style="flex:2; min-width:300px;">
+          <label for="vehicle-number" style="display:block; margin-bottom:8px; font-weight:500;">Vehicle Number</label>
+          <div style="display:flex;">
+            <input type="text" id="vehicle-number" placeholder="DL 01 AB 1234" required
+                   style="flex:1; padding:12px; border:1px solid #ddd; border-radius:8px 0 0 8px; border-right:none; background-color:#f8fafc; cursor:pointer;" />
+            <button type="submit" style="background-color:#2563eb; color:#fff; padding:0 25px; border-radius:0 8px 8px 0; font-weight:600; border:none; cursor:pointer; transition:background-color 0.2s;">Search</button>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div style="margin-top:20px; text-align:center; color:#64748b;">
+      <p>Example: DL 01 AB 1234 or DL01AB1234</p>
+    </div>
+    <div id="result" style="margin-top:20px; text-align:center; color:#1e40af;"></div>
+  </div>
+
+  <script>
+    // Function to simulate API call (replace with real API)
+    async function checkChallanStatus(state, vehicleNumber) {
+      // Placeholder for real API call
+      // Example: const response = await fetch(`https://api.example.com/challan?state=${state}&vehicle=${vehicleNumber}`);
+      // For demonstration, return mock data
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          resolve({
+            status: "success",
+            data: {
+              vehicleNumber: vehicleNumber,
+              state: state,
+              challans: [
+                {
+                  challanId: "CH123456",
+                  date: "2025-06-15",
+                  violation: "Speeding",
+                  amount: "500",
+                  status: "Pending"
+                },
+                {
+                  challanId: "CH789012",
+                  date: "2025-05-20",
+                  violation: "Red Light Violation",
+                  amount: "1000",
+                  status: "Paid"
+                }
+              ]
+            }
+          });
+        }, 1000);
+      });
+    }
+
+    // Handle click on vehicle number input
+    document.getElementById('vehicle-number').addEventListener('click', async function() {
+      const state = document.getElementById('state').value;
+      const vehicleNumber = document.getElementById('vehicle-number').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      // Clear previous result
+      resultDiv.innerHTML = '';
+
+      // Validation
+      if (!state) {
+        resultDiv.innerHTML = '<p style="color:#dc2626;">Please select a state.</p>';
+        return;
+      }
+
+      const vehicleRegex = /^[A-Z]{2}\s?\d{1,2}\s?[A-Z]{1,2}\s?\d{1,4}$/;
+      if (!vehicleNumber || !vehicleRegex.test(vehicleNumber)) {
+        resultDiv.innerHTML = '<p style="color:#dc2626;">Please enter a valid vehicle number (e.g., DL 01 AB 1234 or DL01AB1234).</p>';
+        return;
+      }
+
+      // Show loading state
+      resultDiv.innerHTML = '<p>Loading challan status for vehicle ' + vehicleNumber + ' in ' + state + '...</p>';
+
+      try {
+        // Call the API (simulated)
+        const response = await checkChallanStatus(state, vehicleNumber);
+
+        // Process response
+        if (response.status === "success" && response.data.challans.length > 0) {
+          let resultHTML = '<h3 style="color:#1e40af;">Challan Details for ' + vehicleNumber + '</h3>';
+          resultHTML += '<ul style="list-style:none; padding:0;">';
+          response.data.challans.forEach(challan => {
+            resultHTML += `
+              <li style="border-bottom:1px solid #ddd; padding:10px 0;">
+                <strong>Challan ID:</strong> ${challan.challanId}<br>
+                <strong>Date:</strong> ${challan.date}<br>
+                <strong>Violation:</strong> ${challan.violation}<br>
+                <strong>Amount:</strong> ₹${challan.amount}<br>
+                <strong>Status:</strong> ${challan.status}
+              </li>
+            `;
+          });
+          resultHTML += '</ul>';
+          resultDiv.innerHTML = resultHTML;
+        } else {
+          resultDiv.innerHTML = '<p>No challans found for vehicle ' + vehicleNumber + ' in ' + state + '.</p>';
+        }
+      } catch (error) {
+        resultDiv.innerHTML = '<p style="color:#dc2626;">Error fetching challan status. Please try again later.</p>';
+      }
+    });
+
+    // Handle form submission (optional)
+    document.getElementById('challan-form').addEventListener('submit', async function(event) {
+      event.preventDefault();
+      
+      const state = document.getElementById('state').value;
+      const vehicleNumber = document.getElementById('vehicle-number').value.trim();
+      const resultDiv = document.getElementById('result');
+
+      // Clear previous result
+      resultDiv.innerHTML = '';
+
+      // Validation
+      if (!state) {
+        resultDiv.innerHTML = '<p style="color:#dc2626;">Please select a state.</p>';
+        return;
+      }
+
+      const vehicleRegex = /^[A-Z]{2}\s?\d{1,2}\s?[A-Z]{1,2}\s?\d{1,4}$/;
+      if (!vehicleNumber || !vehicleRegex.test(vehicleNumber)) {
+        resultDiv.innerHTML = '<p style="color:#dc2626;">Please enter a valid vehicle number (e.g., DL 01 AB 1234 or DL01AB1234).</p>';
+        return;
+      }
+
+      // Show loading state
+      resultDiv.innerHTML = '<p>Loading challan status for vehicle ' + vehicleNumber + ' in ' + state + '...</p>';
+
+      try {
+        // Call the API (simulated)
+        const response = await checkChallanStatus(state, vehicleNumber);
+
+        // Process response
+        if (response.status === "success" && response.data.challans.length > 0) {
+          let resultHTML = '<h3 style="color:#1e40af;">Challan Details for ' + vehicleNumber + '</h3>';
+          resultHTML += '<ul style="list-style:none; padding:0;">';
+          response.data.challans.forEach(challan => {
+            resultHTML += `
+              <li style="border-bottom:1px solid #ddd; padding:10px 0;">
+                <strong>Challan ID:</strong> ${challan.challanId}<br>
+                <strong>Date:</strong> ${challan.date}<br>
+                <strong>Violation:</strong> ${challan.violation}<br>
+                <strong>Amount:</strong> ₹${challan.amount}<br>
+                <strong>Status:</strong> ${challan.status}
+              </li>
+            `;
+          });
+          resultHTML += '</ul>';
+          resultDiv.innerHTML = resultHTML;
+        } else {
+          resultDiv.innerHTML = '<p>No challans found for vehicle ' + vehicleNumber + ' in ' + state + '.</p>';
+        }
+      } catch (error) {
+        resultDiv.innerHTML = '<p style="color:#dc2626;">Error fetching challan status. Please try again later.</p>';
+      }
+    });
+  </script>
+
+  
+    <!-- FEATURES -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:20px; margin-bottom:40px;">
+      <div style="background:#fff; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05); padding:25px; text-align:center;">
+        <div style="background-color:#dbeafe; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+          <span style="font-size:1.8em; color:#2563eb;">✓</span>
+        </div>
+        <h3 style="margin:0 0 15px; color:#1e293b;">Instant Verification</h3>
+        <p style="margin:0; color:#64748b;">Real-time checking of your challan status directly with government databases</p>
+      </div>
+      <div style="background:#fff; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05); padding:25px; text-align:center;">
+        <div style="background-color:#dbeafe; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+          <span style="font-size:1.8em; color:#2563eb;">⌚</span>
+        </div>
+        <h3 style="margin:0 0 15px; color:#1e293b;">24/7 Availability</h3>
+        <p style="margin:0; color:#64748b;">Check and pay your challans anytime, anywhere without visiting government offices</p>
+      </div>
+      <div style="background:#fff; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05); padding:25px; text-align:center;">
+        <div style="background-color:#dbeafe; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px;">
+          <span style="font-size:1.8em; color:#2563eb;">🔒</span>
+        </div>
+        <h3 style="margin:0 0 15px; color:#1e293b;">Secure Payments</h3>
+        <p style="margin:0; color:#64748b;">Bank-grade security for all transactions with multiple payment options</p>
+      </div>
+    </div>
+  
+    <!-- HOW IT WORKS -->
+    <div style="background:#fff; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05); padding:30px; margin-bottom:40px;">
+      <h2 style="margin-top:0; color:#1e40af; text-align:center; font-weight:600;">How It Works</h2>
+      <div style="display:flex; justify-content:center; margin-top:30px; flex-wrap:wrap; gap:30px;">
+        <div style="text-align:center; max-width:200px;">
+          <div style="background-color:#2563eb; color:#fff; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; font-weight:600; font-size:1.2em;">1</div>
+          <h3 style="margin:0 0 10px; color:#1e293b; font-size:1.1em;">Enter Details</h3>
+          <p style="margin:0; color:#64748b; font-size:0.9em;">Provide your vehicle number and state</p>
+        </div>
+        <div style="text-align:center; max-width:200px;">
+          <div style="background-color:#2563eb; color:#fff; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; font-weight:600; font-size:1.2em;">2</div>
+          <h3 style="margin:0 0 10px; color:#1e293b; font-size:1.1em;">View Challans</h3>
+          <p style="margin:0; color:#64748b; font-size:0.9em;">See all pending fines with details</p>
+        </div>
+        <div style="text-align:center; max-width:200px;">
+          <div style="background-color:#2563eb; color:#fff; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; font-weight:600; font-size:1.2em;">3</div>
+          <h3 style="margin:0 0 10px; color:#1e293b; font-size:1.1em;">Make Payment</h3>
+          <p style="margin:0; color:#64748b; font-size:0.9em;">Pay securely using your preferred method</p>
+        </div>
+        <div style="text-align:center; max-width:200px;">
+          <div style="background-color:#2563eb; color:#fff; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 15px; font-weight:600; font-size:1.2em;">4</div>
+          <h3 style="margin:0 0 10px; color:#1e293b; font-size:1.1em;">Get Receipt</h3>
+          <p style="margin:0; color:#64748b; font-size:0.9em;">Download payment confirmation instantly</p>
+        </div>
+      </div>
+    </div>
+  
+    <!-- PAYMENT OPTIONS -->
+    <div style="background:#fff; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05); padding:30px; margin-bottom:40px;">
+      <h2 style="margin-top:0; color:#1e40af; text-align:center; font-weight:600;">Multiple Payment Options</h2>
+      <div style="display:flex; justify-content:center; gap:20px; margin-top:25px; flex-wrap:wrap;">
+        <div style="border:1px solid #e2e8f0; border-radius:8px; padding:15px; text-align:center; min-width:120px;">
+          <div style="font-size:2em; margin-bottom:10px;">💳</div>
+          <div style="font-weight:500;">Credit Card</div>
+        </div>
+        <div style="border:1px solid #e2e8f0; border-radius:8px; padding:15px; text-align:center; min-width:120px;">
+          <div style="font-size:2em; margin-bottom:10px;">🏦</div>
+          <div style="font-weight:500;">Debit Card</div>
+        </div>
+        <div style="border:1px solid #e2e8f0; border-radius:8px; padding:15px; text-align:center; min-width:120px;">
+          <div style="font-size:2em; margin-bottom:10px;">📱</div>
+          <div style="font-weight:500;">UPI</div>
+        </div>
+        <div style="border:1px solid #e2e8f0; border-radius:8px; padding:15px; text-align:center; min-width:120px;">
+          <div style="font-size:2em; margin-bottom:10px;">🏛️</div>
+          <div style="font-weight:500;">Net Banking</div>
+        </div>
+        <div style="border:1px solid #e2e8f0; border-radius:8px; padding:15px; text-align:center; min-width:120px;">
+          <div style="font-size:2em; margin-bottom:10px;">💰</div>
+          <div style="font-weight:500;">Wallets</div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- FAQ -->
+    <div style="background:#fff; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.05); padding:30px; margin-bottom:40px;">
+      <h2 style="margin-top:0; color:#1e40af; text-align:center; font-weight:600;">Frequently Asked Questions</h2>
+      <div style="margin-top:25px;">
+        <div style="border-bottom:1px solid #e2e8f0; padding:15px 0;">
+          <h3 style="margin:0; color:#1e293b; font-size:1.1em;">How can I check if I have any pending traffic challans?</h3>
+          <p style="margin:10px 0 0; color:#64748b;">Simply enter your vehicle registration number above and select your state. Our system will check government databases and display any pending challans.</p>
+        </div>
+        <div style="border-bottom:1px solid #e2e8f0; padding:15px 0;">
+          <h3 style="margin:0; color:#1e293b; font-size:1.1em;">What payment methods are accepted?</h3>
+          <p style="margin:10px 0 0; color:#64748b;">We accept all major credit/debit cards, UPI payments, net banking, and popular digital wallets.</p>
+        </div>
+        <div style="border-bottom:1px solid #e2e8f0; padding:15px 0;">
+          <h3 style="margin:0; color:#1e293b; font-size:1.1em;">How long does it take for payment to reflect?</h3>
+          <p style="margin:10px 0 0; color:#64748b;">Payments are typically processed instantly, and the status is updated in government systems within 24-48 hours.</p>
+        </div>
+        <div style="padding:15px 0;">
+          <h3 style="margin:0; color:#1e293b; font-size:1.1em;">Is there any service charge for paying through this portal?</h3>
+          <p style="margin:10px 0 0; color:#64748b;">No, we don't charge any additional fees. You only pay the actual challan amount.</p>
+        </div>
+      </div>
+    </div>
+  
+    <!-- CTA -->
+    <div style="background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color:#fff; padding:40px; border-radius:10px; margin-bottom:30px; text-align:center;">
+      <h2 style="margin:0; font-size:1.8em; font-weight:600;">Ready to Check Your Challan Status?</h2>
+      <p style="margin-top:15px; font-size:1.1em; max-width:600px; margin-left:auto; margin-right:auto;">Avoid penalties and late fees by paying your traffic fines today.</p>
+      <div style="margin-top:25px;">
+        <a href="#check-challan" style="display:inline-block; background-color:#fff; color:#2563eb; padding:12px 30px; border-radius:50px; text-decoration:none; font-weight:600; font-size:1.1em; box-shadow:0 4px 6px rgba(0,0,0,0.1); transition:transform 0.2s;">Check Now For Free</a>
+      </div>
+    </div>
+  
+  </body>
+
+  <footer style="background: #222; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+
+  <!-- Company Logo and Name -->
+  <div style="display: flex; align-items: center; margin-bottom: 30px;">
+    <img src="finance/logo.jpg" alt="Car Icon" style="width: 32px; height: 32px; margin-right: 10px;">
+    <h3 style="margin: 0; font-size: 28px;">
+      Hitaishi | <span style="font-size: 18px; color: #aaa;">better drives, better lives</span>
+    </h3>
+  </div>
+
+  <!-- Main Footer Content -->
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+
+    <!-- Company Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Company</h3>
+      <p style="margin: 6px 0;">About Us</p>
+      <p style="margin: 6px 0;">Careers</p>
+      <p style="margin: 6px 0;">Press Kit</p>
+      <p style="margin: 6px 0;">Blog</p>
+      <p style="margin: 6px 0;">Article</p>
+      <p style="margin: 6px 0;">News</p>
+      <p style="margin: 6px 0;">Privacy Policy</p>
+      <p style="margin: 6px 0;">Sustainability</p>
+      <p style="margin: 6px 0;">Testimonials</p>
+    </div>
+
+    <!-- Discover Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Discover</h3>
+      <p style="margin: 6px 0;">Buy Used Vehicle</p>
+      <p style="margin: 6px 0;">Sell Used Vehicle</p>
+      <p style="margin: 6px 0;">Vehicle Valuation</p>
+      <p style="margin: 6px 0;">Motor Insurance</p>
+      <p style="margin: 6px 0;">Check & Pay Challan</p>
+      <p style="margin: 6px 0;">Check Vehicle Details</p>
+      <p style="margin: 6px 0;">Explore New Vehicles</p>
+      <p style="margin: 6px 0;">Scrap Your Vehicle</p>
+    </div>
+
+    <!-- Help & Support Section -->
+    <div style="flex: 1; min-width: 180px;">
+      <h3 style="margin-bottom: 10px;">Help & Support</h3>
+      <p style="margin: 6px 0;">FAQs</p>
+      <p style="margin: 6px 0;">Security</p>
+      <p style="margin: 6px 0;">Contact Us</p>
+      <p style="margin: 6px 0;">Become a Partner</p>
+      <p style="margin: 6px 0;">RC Transfer Status</p>
+      <p style="margin: 6px 0;">Terms & Conditions</p>
+    </div>
+
+    <!-- Contact Section -->
+    <div style="flex: 1; min-width: 200px;">
+      <h3 style="margin-bottom: 10px;">Contact</h3>
+      <p style="margin: 6px 0;">985, Pragathi Nagar</p>
+      <p style="margin: 6px 0;">Hyderabad - 500090, INDIA</p>
+      <p style="margin: 6px 0;"><strong>Phone:</strong> +91 91879 01705 25</p>
+      <p style="margin: 6px 0;"><strong>Email:</strong> spltechnologycorp@gmail.com</p>
+    </div>
+  </div>
+
+  <!-- Social Media Icons Centered -->
+  <div style="text-align: center; margin: 30px 0;">
+    <h3 style="margin-bottom: 10px;">Follow Us</h3>
+    <div style="display: inline-flex; gap: 20px;">
+      <a href="https://www.facebook.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/facebook-new.png" alt="Facebook">
+      </a>
+      <a href="https://www.twitter.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/twitter.png" alt="Twitter">
+      </a>
+      <a href="https://www.instagram.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/instagram-new.png" alt="Instagram">
+      </a>
+      <a href="https://www.youtube.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/youtube-play.png" alt="YouTube">
+      </a>
+      <a href="https://www.linkedin.com/" target="_blank">
+        <img src="https://img.icons8.com/ios-filled/30/ffffff/linkedin.png" alt="LinkedIn">
+      </a>
+    </div>
+  </div>
+
+  <!-- Bottom Footer Line -->
+  <div style="margin-top: 20px; border-top: 1px solid #444; padding-top: 20px; text-align: center; font-size: 14px; color: #aaa;">
+    © 2025 Hitaishi Vehicle, All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>
